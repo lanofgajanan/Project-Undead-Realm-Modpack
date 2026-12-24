@@ -13,6 +13,7 @@
 #    [loot]           - 4-tier vanilla + modded structure loot & raider cash
 #    [trades]         - Survivor Cash / Stack villager trades & gun buyback
 #    [bloodmoon]      - Timezone-aware Saturday Blood Moon Siege
+#    [supply_drop]    - Coordinate-selectable Normal & Super supply drops
 #  Changes hot-reload automatically via ModConfigEvent.Reloading.
 #==============================================================================
 [general]
@@ -458,3 +459,40 @@
 	maxContractsPerDay = 3
 	#Show a compact 3-line sitrep briefing when a player logs in. Default: true
 	enableLoginBriefing = true
+
+#------------------------------------------------------------------------------
+# [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)
+# Normal Drop (10 Cash Stacks): Safe gear crate, ZERO Spore mobs.
+# Super Drop  (15 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!
+#------------------------------------------------------------------------------
+[supply_drop]
+	#Enable coordinate-selectable /supplydrop and /drop commands. Default: true
+	enableSupplyDrops = true
+	#Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 10
+	# Default: 10
+	# Range: 1 ~ 64
+	normalDropCostStacks = 10
+	#Cost in Survivor Cash Stacks (9 Cash each) for a Super Supply Drop. Default: 15
+	# Default: 15
+	# Range: 1 ~ 64
+	superDropCostStacks = 15
+	#Per-player cooldown in seconds between supply drop calls. Default: 300
+	# Default: 300
+	# Range: 0 ~ 3600
+	dropCooldownSeconds = 300
+	#Max horizontal distance (blocks) from the caller to the target coordinates. Default: 250
+	# Default: 250
+	# Range: 16 ~ 1000
+	maxDropDistance = 250
+	#Seconds between calling a drop and crate touchdown. Default: 15
+	# Default: 15
+	# Range: 3 ~ 120
+	dropDelaySeconds = 15
+	#Number of Spore mobs spawned in a ring around a Super Supply Drop on landing. Default: 10
+	# Default: 10
+	# Range: 1 ~ 40
+	superDropSporeMobCount = 10
+	#Max concurrent inbound supply drops allowed server-wide. Default: 3
+	# Default: 3
+	# Range: 1 ~ 10
+	maxPendingDrops = 3

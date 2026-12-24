@@ -262,7 +262,7 @@ You can only pick ONE class. Choose wisely.
 
 ---
 
-## Server Systems & Commands (v1.2.0)
+## Server Systems & Commands (v1.2.2 / Ballistics 1.1.0)
 
 ### Supply Radio (Black Market Terminal)
 - **5 Channels** (`Sneak + Right-click` empty-handed to cycle channels 1–5):
@@ -271,7 +271,10 @@ You can only pick ONE class. Choose wisely.
   3. Medic, Food & Defense
   4. Industrial, Oil & Vehicles
   5. Salvage & Cash Exchange
-- **Gun Appraisal & Buyback:** Hold any TaCZ gun and `Right-click` the radio to appraise. `Sneak + Right-click` **twice within 5 seconds** to confirm the sale. Guns with installed attachments are locked from sale as a safety guard.
+- **Gun Appraisal & Buyback (ADS-Free!):**
+  - **Method 1 — Channel 5 (1-Click UI):** Open a Supply Radio tuned to **Channel 5 (`107.6 MHz • Salvage`)** with an **empty hand**. Every un-modded TaCZ gun in your inventory automatically appears at the top of the trade list for 1-click sale!
+  - **Method 2 — Command:** Stand within 8 blocks of any Supply Radio while holding a TaCZ gun and run `/appraise` or `/sellgun` (then `/sellgun confirm` within 10s).
+  - Guns with installed attachments stay locked from sale as a safety guard — detach mods first.
 
 ### Ballistics Manual
 - Starter kits include a Ballistics Manual (or craft one with rotten flesh / mutated fiber / biomass + any bullet + book).
@@ -310,3 +313,13 @@ You can only pick ONE class. Choose wisely.
 - Random Enhanced Celestials Blood Moons are disabled.
 - Server-wide Blood Moon Sieges run on **Saturdays 18:00–22:00 IST** (survive + hit the kill threshold for Dawn Siege Rewards).
 
+### Orbital Supply Drops (v1.2.2)
+- `/supplydrop` *(alias `/drop`)* — Show costs, cooldown, and usage.
+- `/supplydrop status` — List inbound drops & your remaining cooldown.
+- `/supplydrop normal [x z]` — **10 Cash Stacks** — Safe gear crate (loaded T2/T3 gun, ammo + matching bonus ammo, attachment, 4x medkits, 2x plates, food & grenades). **Zero Spore mobs.**
+- `/supplydrop super [x z]` — **15 Cash Stacks** — Heavy drop (loaded T3/T4 primary + secondary gun, rare FMJ/HP/HE/I ammo mod, silencer/optic, 6x medkits, 4x plates, enchanted gapple, C4, steel & diesel bucket). **Spawns 10 Spore mobs (30% elite)!**
+- Overworld only, max `250m` from caller, `300s` cooldown, `15s` flare smoke descent, auto-refunds if no safe empty block is found.
+
+### Atmospheric Radio & Live Dispatches (v1.2.2)
+- 26 informative radio broadcasts covering AP thresholds, melee Armor-Crack/Slayer Momentum, Supply Drops, class recipes, Gunsmith ammo bonuses, orbital projects, and squad tools.
+- Every 3rd broadcast rotates through **4 live telemetry dispatches**: Active Goal, Market/Chapter Discounts, Bio-Sat & Relay Status, and Tower Fuel + Blood Moon Countdown.

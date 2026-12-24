@@ -654,7 +654,7 @@ public final class CommTowerHandler {
         return null;
     }
 
-    private static boolean tryDeductCash(ServerPlayer player, int needed) {
+    static boolean tryDeductCash(ServerPlayer player, int needed) {
         int available = 0;
         var inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {

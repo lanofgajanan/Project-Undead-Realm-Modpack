@@ -5,25 +5,27 @@ I've been working on it for a long time — it's got everything you'd want in an
 
 ---
 
-## Download (v1.2.1)
+## Download (v1.2.2)
 
 Grab the latest release from the [Releases page](https://github.com/lanofgajanan/Project-Undead-Realm-Modpack/releases/latest):
 
 | File | Size | Best For |
 |---|---:|---|
-| **`UNDEAD_REALM_MODPACK_V1.2.1.mrpack`** *(recommended)* | ~101 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 106 Modrinth mods directly from CDN) |
-| **`UNDEAD_REALM_MODPACK_V1.2.1.zip`** | ~456 MB | **TLauncher / manual / offline installs** — self-contained with all 156 mods |
+| **`UNDEAD_REALM_MODPACK_V1.2.2.mrpack`** *(recommended)* | ~101 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 106 Modrinth mods directly from CDN) |
+| **`UNDEAD_REALM_MODPACK_V1.2.2.zip`** | ~456 MB | **TLauncher / manual / offline installs** — self-contained with all 156 mods |
+| **`undead_realm_ballistics-1.1.0.jar`** | ~258 KB | Standalone custom gameplay mod (already bundled inside both modpacks above) |
 
 > See [`INSTALL_README.txt`](INSTALL_README.txt) for step-by-step setup and recommended Java 21 ZGC flags, and [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) for gameplay mechanics, commands, and sorted keybinds.
 
 ---
 
-## What's New in v1.2.1
+## What's New in v1.2.2 (`undead_realm_ballistics` v1.1.0)
 
-- **Pre-sorted zero-conflict keybinds (`options.txt`)** — resolved 30+ colliding keys across TaCZ, Xaero's Map, Voice Chat, Sophisticated Backpacks, Aircraft, and tech mods (unbound useless debug/creative junk).
-- **Much smaller downloads** — removed the duplicate pre-extracted `tacz/` folder (~58 MB / 4,421 files), bloat/server-only jars (`CrashAssistant`, `ftbbackups2`, `immersive_optimization`), and caches; added `.mrpack` distribution (~80% smaller than v1.1.0).
-- **Unified `undead-realm-ballistics` mod** — Spore AP armor gating, Dead Island 2 melee/noise loop, Survivor Cash economy, 5-channel Supply Radio (loaded guns, attachment safety lock, double-sneak sell confirmation), fixed live **Ballistics Manual** (70 guns), **Orbital Bio-Satellite** (`/bio-satellite`), **Black Market Orbital Relay** (`/relay`, `/resupply`), **Co-op Outpost Comm Towers** (`/tower`), **Squad Tools & Daily Contracts** (`/sos`, `/ping`, `/lastdeath`, `/contract`, `/stats`, `/sitrep`), and scheduled **Saturday Blood Moon Sieges** (`18:00–22:00 IST`).
-- **Synced configs & bug fixes** — disabled random Enhanced Celestials Blood Moons, fixed Gunsmith ammo bonus dupe exploit, discount arbitrage, Blood Moon dimension safety, TaCZ friendly fire/sound anger, SecurityCraft team ownership, Lootr blast resistance, and PlayerRevive glowing downed teammates.
+- **Coordinate-Selectable Orbital Supply Drops (`/supplydrop`, `/drop`)** — call a safe **Normal Supply Drop** (`10` Cash Stacks, zero Spore mobs) or a high-risk **Super Supply Drop** (`15` Cash Stacks, T3/T4 rifles + rare ammo mod + C4 + steel/fuel, spawns `10` Spore mobs) to your chosen Overworld `(x, z)` with flare smoke descent and auto-refund protection.
+- **ADS-Free Gun Selling** — fixes TaCZ right-click aiming blocking gun sales: open any Supply Radio on **Channel 5 (`107.6 MHz • Salvage`)** with an empty hand for 1-click inventory buyback offers, or stand within 8 blocks and use **`/appraise`** / **`/sellgun [confirm]`**.
+- **Expanded Informative Atmospheric Radio** — `26` lore & mechanics broadcasts plus `4` rotating live telemetry dispatches (Active Goal, Chapter/Market Discounts, Orbital Grid, and Tower Fuel + Blood Moon Countdown).
+- **Server & Client Sync** — Distant Horizons upgraded to `3.5.0` (server tuned with `savedLodsOnly=true` to eliminate live chunk-gen lag spikes), JEI (+ MezzConfig) synced on server & client, Simple Voice Chat configured on `24454/udp` over Tailscale.
+- **Includes everything from v1.2.1** — pre-sorted zero-conflict keybinds (`options.txt`), trimmed pack size (removed duplicate `tacz/` folder & bloat jars), Spore AP armor gating, Dead Island 2 melee/noise loop, fixed Ballistics Manual, Bio-Satellite, Orbital Relay, Comm Towers, Squad Tools, and Saturday Blood Moon Sieges.
 
 ---
 

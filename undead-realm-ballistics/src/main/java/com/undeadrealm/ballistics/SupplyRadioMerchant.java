@@ -3,6 +3,8 @@ package com.undeadrealm.ballistics;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.resource.index.CommonGunIndex;
+import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -15,11 +17,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -64,7 +68,7 @@ public final class SupplyRadioMerchant implements Merchant {
 
     private SupplyRadioMerchant(Player player, int channel, int chapter, boolean discounted, boolean relayUnlocked) {
         this.tradingPlayer = player;
-        this.offers = buildOffers(channel, chapter, discounted, relayUnlocked, BallisticsConfig.RADIO_MAX_USES_PER_SESSION.get());
+        this.offers = buildOffers(player, channel, chapter, discounted, relayUnlocked, BallisticsConfig.RADIO_MAX_USES_PER_SESSION.get());
     }
 
     public static String getChannelTitle(int channel) {
@@ -149,14 +153,14 @@ public final class SupplyRadioMerchant implements Merchant {
         }
     }
 
-    private static MerchantOffers buildOffers(int channel, int chapter, boolean discounted, boolean relay, int maxUses) {
+    private static MerchantOffers buildOffers(Player player, int channel, int chapter, boolean discounted, boolean relay, int maxUses) {
         MerchantOffers list = new MerchantOffers();
         switch (channel) {
             case 0 -> buildArmsAndAmmo(list, chapter, discounted, relay, maxUses);
             case 1 -> buildAttachments(list, chapter, discounted, relay, maxUses);
             case 2 -> buildMedicFoodAndDefense(list, chapter, discounted, relay, maxUses);
             case 3 -> buildIndustrialOilAndVehicles(list, chapter, discounted, relay, maxUses);
-            default -> buildSalvageAndSupplies(list, chapter, discounted, relay, maxUses);
+            default -> buildSalvageAndSupplies(player, list, chapter, discounted, relay, maxUses);
         }
         return list;
     }
@@ -302,7 +306,64 @@ public final class SupplyRadioMerchant implements Merchant {
         }
     }
 
-    private static void buildSalvageAndSupplies(MerchantOffers list, int chapter, boolean disc, boolean relay, int maxUses) {
+    private static final class GunBuybackGroup {
+        final ItemStack sample;
+        int count;
+
+        GunBuybackGroup(ItemStack sample) {
+            this.sample = sample;
+            this.count = 1;
+        }
+    }
+
+    private static void buildSalvageAndSupplies(Player player, MerchantOffers list, int chapter, boolean disc, boolean relay, int maxUses) {
+        // Dynamic 1-click gun buyback offers from the player's inventory (ADS-free!)
+        if (BallisticsConfig.ENABLE_RADIO_GUN_BUYBACK.get() && player instanceof ServerPlayer sp) {
+            Map<CustomData, GunBuybackGroup> groups = new LinkedHashMap<>();
+            int skippedAttached = 0;
+            var inv = sp.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack stack = inv.getItem(i);
+                if (stack.isEmpty() || !(stack.getItem() instanceof IGun)) continue;
+                if (SupplyRadioBlock.hasAnyAttachment(sp.serverLevel(), stack)) {
+                    skippedAttached++;
+                    continue;
+                }
+                CustomData cd = stack.get(DataComponents.CUSTOM_DATA);
+                if (cd == null) continue;
+                GunBuybackGroup existing = groups.get(cd);
+                if (existing != null) {
+                    existing.count++;
+                } else {
+                    groups.put(cd, new GunBuybackGroup(stack.copyWithCount(1)));
+                }
+            }
+            for (Map.Entry<CustomData, GunBuybackGroup> entry : groups.entrySet()) {
+                CustomData cd = entry.getKey();
+                GunBuybackGroup group = entry.getValue();
+                int value = appraiseGun(group.sample, relay);
+                ItemStack payout;
+                if (value % 9 == 0) {
+                    payout = new ItemStack(ModItems.CASH_BUNDLE.get(), Math.min(64, Math.max(1, value / 9)));
+                } else if (value <= 64) {
+                    payout = new ItemStack(ModItems.CASH.get(), Math.max(1, value));
+                } else {
+                    payout = new ItemStack(ModItems.CASH_BUNDLE.get(), Math.min(64, Math.max(1, (value + 4) / 9)));
+                }
+                DataComponentPredicate pred = DataComponentPredicate.builder()
+                        .expect(DataComponents.CUSTOM_DATA, cd)
+                        .build();
+                ItemCost gunCost = new ItemCost(group.sample.getItemHolder(), 1, pred, group.sample);
+                addOffer(list, gunCost, payout, group.count);
+            }
+            if (skippedAttached > 0) {
+                sp.displayClientMessage(
+                        Component.literal("\u00A7e[Supply Radio] " + skippedAttached + " gun(s) with attachments hidden by safety lock. Detach mods to sell them."),
+                        false
+                );
+            }
+        }
+
         // Valuables -> Survivor Cash (never discounted)
         addOffer(list, new ItemCost(Items.GOLD_INGOT, 1), new ItemStack(ModItems.CASH.get(), 2), maxUses);
         addOffer(list, new ItemCost(Items.EMERALD, 1), new ItemStack(ModItems.CASH.get(), 3), maxUses);

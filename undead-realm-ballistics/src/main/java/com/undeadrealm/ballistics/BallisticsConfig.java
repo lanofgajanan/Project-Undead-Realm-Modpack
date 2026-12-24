@@ -156,6 +156,16 @@ public final class BallisticsConfig {
     public static final ModConfigSpec.IntValue MAX_CONTRACTS_PER_DAY;
     public static final ModConfigSpec.BooleanValue ENABLE_LOGIN_BRIEFING;
 
+    // [supply_drop]
+    public static final ModConfigSpec.BooleanValue ENABLE_SUPPLY_DROPS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_NORMAL_COST_STACKS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_SUPER_COST_STACKS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_COOLDOWN_SECONDS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_MAX_DISTANCE;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_DELAY_SECONDS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_SUPER_MOB_COUNT;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_MAX_PENDING;
+
     public static final ModConfigSpec SPEC;
 
     static {
@@ -175,6 +185,7 @@ public final class BallisticsConfig {
                 "    [loot]           - 4-tier vanilla + modded structure loot & raider cash",
                 "    [trades]         - Survivor Cash / Stack villager trades & gun buyback",
                 "    [bloodmoon]      - Timezone-aware Saturday Blood Moon Siege",
+                "    [supply_drop]    - Coordinate-selectable Normal & Super supply drops",
                 "  Changes hot-reload automatically via ModConfigEvent.Reloading.",
                 "=============================================================================="
         ).push("general");
@@ -689,6 +700,40 @@ public final class BallisticsConfig {
         ENABLE_LOGIN_BRIEFING = BUILDER
                 .comment("Show a compact 3-line sitrep briefing when a player logs in. Default: true")
                 .define("enableLoginBriefing", true);
+        BUILDER.pop();
+
+        // ------------------------------------------------------------------
+        BUILDER.comment(
+                "------------------------------------------------------------------------------",
+                " [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)",
+                " Normal Drop (10 Cash Stacks): Safe gear crate, ZERO Spore mobs.",
+                " Super Drop  (15 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!",
+                "------------------------------------------------------------------------------"
+        ).push("supply_drop");
+        ENABLE_SUPPLY_DROPS = BUILDER
+                .comment("Enable coordinate-selectable /supplydrop and /drop commands. Default: true")
+                .define("enableSupplyDrops", true);
+        SUPPLY_DROP_NORMAL_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 10")
+                .defineInRange("normalDropCostStacks", 10, 1, 64);
+        SUPPLY_DROP_SUPER_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Super Supply Drop. Default: 15")
+                .defineInRange("superDropCostStacks", 15, 1, 64);
+        SUPPLY_DROP_COOLDOWN_SECONDS = BUILDER
+                .comment("Per-player cooldown in seconds between supply drop calls. Default: 300")
+                .defineInRange("dropCooldownSeconds", 300, 0, 3600);
+        SUPPLY_DROP_MAX_DISTANCE = BUILDER
+                .comment("Max horizontal distance (blocks) from the caller to the target coordinates. Default: 250")
+                .defineInRange("maxDropDistance", 250, 16, 1000);
+        SUPPLY_DROP_DELAY_SECONDS = BUILDER
+                .comment("Seconds between calling a drop and crate touchdown. Default: 15")
+                .defineInRange("dropDelaySeconds", 15, 3, 120);
+        SUPPLY_DROP_SUPER_MOB_COUNT = BUILDER
+                .comment("Number of Spore mobs spawned in a ring around a Super Supply Drop on landing. Default: 10")
+                .defineInRange("superDropSporeMobCount", 10, 1, 40);
+        SUPPLY_DROP_MAX_PENDING = BUILDER
+                .comment("Max concurrent inbound supply drops allowed server-wide. Default: 3")
+                .defineInRange("maxPendingDrops", 3, 1, 10);
         BUILDER.pop();
 
         SPEC = BUILDER.build();

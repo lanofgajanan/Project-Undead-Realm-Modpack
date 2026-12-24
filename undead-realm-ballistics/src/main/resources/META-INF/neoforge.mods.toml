@@ -4,14 +4,16 @@ license="MIT"
 
 [[mods]]
 modId="undead_realm_ballistics"
-version="1.0.0"
+version="1.1.0"
 displayName="Undead Realm Ballistics"
 authors="Project Undead Realm"
 description='''
 Unified core gameplay mod for Project Undead Realm:
 - Caliber/AP armor penetration gating against Spore's real entity hierarchy + multipart bosses
 - Dead Island 2 loop: ammo-based gunshot noise aggro (silencers -75%), melee Armor-Crack, Slayer Momentum
-- Survivor Cash & Cash Stack economy with Bountiful contracts, gun buyback, and pre-war chest loot
+- Survivor Cash & Cash Stack economy with Bountiful contracts, ADS-free Ch.5 / /sellgun buyback, and pre-war chest loot
+- Coordinate-selectable Normal (10 stacks, safe) & Super (15 stacks, Spore ambush) Supply Drops (/supplydrop, /drop)
+- Expanded informative atmospheric radio with 4 live telemetry dispatches (Goal, Market, Orbital Grid, Towers/Blood Moon)
 - True cheaper class-exclusive recipes + TaCZ Gunsmith Table ammo bonuses with class overlap
 - Reworked 4-tier vanilla + modded structure loot (CTOV, YUNG's, Spore, IE, SuperbWarfare)
 - Saturday Blood Moon siege (timezone-aware, ground-surface spawning, admin commands)

@@ -48,6 +48,7 @@ public final class UndeadRealmBallistics {
         NeoForge.EVENT_BUS.register(new BioSatelliteHandler());
         NeoForge.EVENT_BUS.register(new CommTowerHandler());
         NeoForge.EVENT_BUS.register(new SquadSystemsHandler());
+        NeoForge.EVENT_BUS.register(new SupplyDropHandler());
         NeoForge.EVENT_BUS.register(new UndeadRealmCommands());
 
         LOGGER.info("[Undead Realm Ballistics] Unified mod initialized. Configure via config/undead_realm_ballistics.toml");
