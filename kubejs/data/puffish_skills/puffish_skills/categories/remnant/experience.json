@@ -24,6 +24,9 @@
                 "type": "get_killed_living_entity"
               },
               {
+                "type": "get_type"
+              },
+              {
                 "type": "puffish_skills:test",
                 "data": {
                   "entity_type": "minecraft:player"

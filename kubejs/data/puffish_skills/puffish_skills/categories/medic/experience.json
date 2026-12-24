@@ -24,6 +24,9 @@
                 "type": "get_killed_living_entity"
               },
               {
+                "type": "get_type"
+              },
+              {
                 "type": "puffish_skills:test",
                 "data": {
                   "entity_type": "minecraft:player"
@@ -56,6 +59,9 @@
                 "type": "get_damaged_living_entity"
               },
               {
+                "type": "get_type"
+              },
+              {
                 "type": "puffish_skills:test",
                 "data": {
                   "entity_type": "dummmmmmy:target_dummy"
@@ -67,6 +73,9 @@
             "operations": [
               {
                 "type": "get_damaged_living_entity"
+              },
+              {
+                "type": "get_type"
               },
               {
                 "type": "puffish_skills:test",
