@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "undead_realm_ballistics:supply_radio"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "undead_realm_ballistics:blocks/supply_radio"
+}

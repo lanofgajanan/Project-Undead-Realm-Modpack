@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "undead_realm_ballistics:cash_bundle"
+    }
+  ],
+  "result": {
+    "id": "undead_realm_ballistics:cash",
+    "count": 9
+  }
+}

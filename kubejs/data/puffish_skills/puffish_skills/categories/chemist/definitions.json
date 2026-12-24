@@ -1,7 +1,7 @@
 {
   "ch_ac1": {
     "title": "Acidic Touch",
-    "description": "+2 Attack Damage. Your gloves are soaked in corrosive. Flesh melts on contact.",
+    "description": "+4% Armor Shred. Your gloves are soaked in corrosive. Flesh melts on contact.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -18,8 +18,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -28,7 +28,7 @@
   },
   "ch_ac2a": {
     "title": "Meltdown",
-    "description": "+3 Attack Damage. Concentrated acid that dissolves bone. Nothing organic resists your formula.",
+    "description": "+5% Armor Shred. Concentrated acid that dissolves bone. Nothing organic resists your formula.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -45,8 +45,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -55,7 +55,7 @@
   },
   "ch_ac2b": {
     "title": "Dissolve",
-    "description": "+1 Attack Damage, +0.4 Attack Speed. Fast acid application. Each rapid strike adds another layer of corrosion.",
+    "description": "+5% Toughness Shred. 4 Attack Speed. Fast acid application. Each rapid strike adds another layer of corrosion.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -72,16 +72,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "attribute": "puffish_attributes:toughness_shred",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -90,7 +82,7 @@
   },
   "ch_ac3aa": {
     "title": "Total Dissolution",
-    "description": "+5 Attack Damage. Your acid eats through EVERYTHING. Chitin, bone, fungal armor  -  all dissolve equally.",
+    "description": "+6% Armor Shred. Your acid eats through EVERYTHING. Chitin, bone, fungal armor  -  all dissolve equally.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -107,8 +99,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 5,
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -117,7 +109,7 @@
   },
   "ch_ac3ab": {
     "title": "Corrosive Wave",
-    "description": "+3 Attack Damage, +0.3 Attack Speed. Spray and melt. Wide dispersal acid that catches groups.",
+    "description": "+6% Prot Shred. 3 Attack Speed. Spray and melt. Wide dispersal acid that catches groups.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -134,16 +126,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
+          "attribute": "apothic_attributes:prot_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -152,7 +136,7 @@
   },
   "ch_ac3ba": {
     "title": "Speed Dissolve",
-    "description": "+0.6 Attack Speed. Rapid acid application technique. Dip, slash, dip, slash  -  relentless chemical assault.",
+    "description": "+6% Toughness Shred. 6 Attack Speed. Rapid acid application technique. Dip, slash, dip, slash  -  relentless chemical assault.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -169,8 +153,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.6,
+          "attribute": "puffish_attributes:toughness_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -179,7 +163,7 @@
   },
   "ch_ac3bb": {
     "title": "Molecular Breakdown",
-    "description": "+3 Attack Damage, +0.4 Attack Speed. Your strikes disassemble matter at the molecular level. Pure entropy.",
+    "description": "+6% Armor Shred, +6% Prot Shred. 4 Attack Speed. Your strikes disassemble matter at the molecular level. Pure entropy.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -196,16 +180,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "attribute": "apothic_attributes:prot_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -214,7 +198,7 @@
   },
   "ch_al1": {
     "title": "Alchemist",
-    "description": "+2 Luck. Turn lead into gold  -  or junk into medicine. Everything has hidden value.",
+    "description": "+0.5 Luck. Turn lead into gold  -  or junk into medicine. Everything has hidden value.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -232,7 +216,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "value": 0.5,
           "operation": "addition"
         }
       }
@@ -241,7 +225,7 @@
   },
   "ch_al2a": {
     "title": "Philosopher",
-    "description": "+3 Luck. The deepest secrets of matter reveal themselves to you. Rare becomes common in your hands.",
+    "description": "+6% XP Gained. The deepest secrets of matter reveal themselves to you. Rare becomes common in your hands.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -258,9 +242,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -268,7 +252,7 @@
   },
   "ch_al2b": {
     "title": "Gold Touch",
-    "description": "+1 Luck, +2 Attack Damage. Everything you touch has value  -  or suffers. Usually both.",
+    "description": "+0.25 Fortune. Everything you touch has value  -  or suffers. Usually both.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -285,16 +269,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -303,7 +279,7 @@
   },
   "ch_al3aa": {
     "title": "Philosopher's Stone",
-    "description": "+4 Luck. You've cracked the ultimate formula. Reality bends to your chemical will.",
+    "description": "+10% XP Gained. You've cracked the ultimate formula. Reality bends to your chemical will.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -320,9 +296,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -330,7 +306,7 @@
   },
   "ch_al3ab": {
     "title": "Transmutation Master",
-    "description": "+2 Luck, +2 Attack Damage. Transform matter and enemies alike. Chemistry at its most fundamental.",
+    "description": "+1 Luck. Transform matter and enemies alike. Chemistry at its most fundamental.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -348,15 +324,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -365,7 +333,7 @@
   },
   "ch_al3ba": {
     "title": "Venomous Fortune",
-    "description": "+3 Attack Damage. Luck favors the poisoner. Better loot from chemically weakened prey.",
+    "description": "+8% Use/Consume Speed. Luck favors the poisoner. Better loot from chemically weakened prey.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -382,9 +350,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -392,7 +360,7 @@
   },
   "ch_al3bb": {
     "title": "Midas Poison",
-    "description": "+2 Attack Damage, +2 Luck. Golden venom. Kills yield treasures. The ultimate synthesis of greed and death.",
+    "description": "+0.5 Fortune, +1 Luck. Golden venom. Kills yield treasures. The ultimate synthesis of greed and death.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -409,8 +377,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.5,
           "operation": "addition"
         }
       },
@@ -418,7 +386,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -427,7 +395,7 @@
   },
   "ch_cap1": {
     "title": "Mad Scientist",
-    "description": "+2 Attack Damage, +2 Max Health, +1 Luck. Genius or madness  -  the line blurred years ago.",
+    "description": "+5% Magic Damage, +4% Cooldown Reduction. Genius or madness  -  the line blurred years ago.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -444,33 +412,26 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.04,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_spent_points": 10
   },
   "ch_cap2a": {
     "title": "Genius Chemist",
-    "description": "+4 Attack Damage, +4 Max Health. Your formulas defy physics. Each concoction more deadly than the last.",
+    "description": "+1.5 Fire Damage, +1.5 Cold Damage. Your formulas defy physics. Each concoction more deadly than the last.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -487,16 +448,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 1.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -505,7 +466,7 @@
   },
   "ch_cap2b": {
     "title": "Chaotic Formula",
-    "description": "+5 Attack Damage, +0.4 Attack Speed. Unstable, dangerous, uncontrollable  -  and devastatingly effective.",
+    "description": "+6% Magic Resist Shred, +1.5 Prot Pierce. 4 Attack Speed. Unstable, dangerous, uncontrollable  -  and devastatingly effective.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -522,16 +483,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 5,
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "attribute": "apothic_attributes:prot_pierce",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -540,7 +501,7 @@
   },
   "ch_cap3aa": {
     "title": "Nobel Prize",
-    "description": "+6 Attack Damage, +3 Max Health. Your life's work condensed into lethal perfection. The magnum opus.",
+    "description": "+8% Magic Damage, +6% Cooldown Reduction. Your life's work condensed into lethal perfection. The magnum opus.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -557,16 +518,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -575,7 +536,7 @@
   },
   "ch_cap3ab": {
     "title": "Chemical Supremacy",
-    "description": "+4 Attack Damage, +2 Luck, +0.01 Movement Speed. Master of all compounds. The periodic table bows to you.",
+    "description": "+2 Fire Damage, +2 Cold Damage. 01 Movement Speed. Master of all compounds. The periodic table bows to you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -592,24 +553,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 2.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -618,7 +571,7 @@
   },
   "ch_cap3ba": {
     "title": "Extinction Agent",
-    "description": "+5 Attack Damage, +0.5 Attack Speed. Speed and lethality beyond measurement. One-man mass extinction.",
+    "description": "+2% Current HP Damage, +6% Armor Shred. 5 Attack Speed. Speed and lethality beyond measurement. One-man mass extinction.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -635,16 +588,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 5,
+          "attribute": "apothic_attributes:current_hp_damage",
+          "value": 0.02,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.5,
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -653,7 +606,7 @@
   },
   "ch_cap3bb": {
     "title": "Omega Formula",
-    "description": "+4 Attack Damage, +4 Max Health, +2 Luck. The final synthesis. Every attribute enhanced. The perfect weapon.",
+    "description": "+10% Magic Damage, +2 Fire Damage, +2 Cold Damage. The final synthesis. Every attribute enhanced. The perfect weapon.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -670,24 +623,24 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 2.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -696,7 +649,7 @@
   },
   "ch_es1": {
     "title": "Experimental Serum",
-    "description": "+2 Max Health, +1 Attack Damage. Self-injected prototype. Risky? Yes. Worth it? Absolutely.",
+    "description": "+6% Use/Consume Speed. Self-injected prototype. Risky? Yes. Worth it? Absolutely.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -713,17 +666,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -731,7 +676,7 @@
   },
   "ch_es2a": {
     "title": "Enhanced",
-    "description": "+3 Max Health, +2 Attack Damage. Version 2.0 of your serum. Stronger, cleaner, fewer side effects.",
+    "description": "+4% Cooldown Reduction. Version 2.0 of your serum. Stronger, cleaner, fewer side effects.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -748,16 +693,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -766,7 +703,7 @@
   },
   "ch_es2b": {
     "title": "Overcharged",
-    "description": "+1 Max Health, +3 Attack Damage, +0.2 Attack Speed. Maximum potency. Your body screams but your blade sings.",
+    "description": "+2 Ghost Health. 2 Attack Speed. Maximum potency. Your body screams but your blade sings.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -783,24 +720,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -809,7 +730,7 @@
   },
   "ch_es3aa": {
     "title": "Super Soldier",
-    "description": "+5 Max Health, +3 Attack Damage. The perfect formula. Peak human performance without the drawbacks.",
+    "description": "+10% Use/Consume Speed. The perfect formula. Peak human performance without the drawbacks.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -826,17 +747,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -844,7 +757,7 @@
   },
   "ch_es3ab": {
     "title": "Refined Serum",
-    "description": "+4 Max Health, +2 Attack Damage, +0.008 Movement Speed. Balanced formula. Enhancement without compromise.",
+    "description": "+6% Cooldown Reduction. 008 Movement Speed. Balanced formula. Enhancement without compromise.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -861,24 +774,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -887,7 +784,7 @@
   },
   "ch_es3ba": {
     "title": "Berserker Serum",
-    "description": "+4 Attack Damage, +0.3 Attack Speed. All limiters removed. Pain is irrelevant. Only killing matters.",
+    "description": "+3 Ghost Health. 3 Attack Speed. All limiters removed. Pain is irrelevant. Only killing matters.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -904,16 +801,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 3.0,
           "operation": "addition"
         }
       }
@@ -922,7 +811,7 @@
   },
   "ch_es3bb": {
     "title": "Apex Predator Formula",
-    "description": "+3 Attack Damage, +0.4 Attack Speed, +2 Max Health. The ultimate combat enhancement. Nothing survives your onslaught.",
+    "description": "+10% Use/Consume Speed, +6% Cooldown Reduction. 4 Attack Speed, +2 Max Health. The ultimate combat enhancement. Nothing survives your onslaught.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -939,24 +828,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -965,7 +846,7 @@
   },
   "ch_ft1": {
     "title": "Fortitude",
-    "description": "+3 Max Health. Your body is accustomed to toxins. What kills others barely registers in your bloodstream.",
+    "description": "+4% Magic Resist. Your body is accustomed to toxins. What kills others barely registers in your bloodstream.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -982,9 +863,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -992,7 +873,7 @@
   },
   "ch_ft2a": {
     "title": "Antibodies",
-    "description": "+4 Max Health, +0.1 Knockback Resistance. Your immune system is overclocked. Nothing foreign survives in you.",
+    "description": "+6% Healing Received. 1 Knockback Resistance. Your immune system is overclocked. Nothing foreign survives in you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1009,17 +890,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1027,7 +900,7 @@
   },
   "ch_ft2b": {
     "title": "Mutagen",
-    "description": "+2 Max Health, +0.008 Movement Speed, +1 Attack Damage. Self-experimentation. The mutations are... mostly beneficial.",
+    "description": "+6% Natural Regen. 008 Movement Speed, +1 Attack Damage. Self-experimentation. The mutations are... mostly beneficial.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1044,25 +917,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1070,7 +927,7 @@
   },
   "ch_ft3aa": {
     "title": "Chemical Immunity",
-    "description": "+6 Max Health. Total biological resistance. Your cells reject all foreign agents  -  spore included.",
+    "description": "+6% Magic Resist. Total biological resistance. Your cells reject all foreign agents  -  spore included.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1087,9 +944,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1097,7 +954,7 @@
   },
   "ch_ft3ab": {
     "title": "Hardened Cells",
-    "description": "+4 Max Health, +0.15 Knockback Resistance. Cell walls reinforced through exposure. You're harder to damage than concrete.",
+    "description": "+2 Max Health. 15 Knockback Resistance. Cell walls reinforced through exposure. You're harder to damage than concrete.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1115,15 +972,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -1132,7 +981,7 @@
   },
   "ch_ft3ba": {
     "title": "Adaptive Mutation",
-    "description": "+0.012 Movement Speed, +2 Attack Damage. Your mutations keep evolving. Faster, stronger, more lethal each day.",
+    "description": "+8% Healing Received. 012 Movement Speed, +2 Attack Damage. Your mutations keep evolving. Faster, stronger, more lethal each day.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1149,17 +998,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1167,7 +1008,7 @@
   },
   "ch_ft3bb": {
     "title": "Transcendence",
-    "description": "+3 Max Health, +1 Attack Damage, +0.008 Movement Speed. Beyond human chemistry. You've rewritten your own biology.",
+    "description": "+6% Magic Resist, +8% Natural Regen. 008 Movement Speed. Beyond human chemistry. You've rewritten your own biology.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1184,25 +1025,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1210,7 +1043,7 @@
   },
   "ch_ls1": {
     "title": "Lab Safety",
-    "description": "+4 Max Health. Hazmat protocols burned into muscle memory. You survive your own experiments.",
+    "description": "+1 Oxygen Bonus. Hazmat protocols burned into muscle memory. You survive your own experiments.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1227,8 +1060,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1237,7 +1070,7 @@
   },
   "ch_ls2a": {
     "title": "Hazmat Rated",
-    "description": "+5 Max Health. Full chemical protection. Your body is sealed against splash damage  -  your own and theirs.",
+    "description": "+4% Magic Resist. Full chemical protection. Your body is sealed against splash damage  -  your own and theirs.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1254,9 +1087,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1264,7 +1097,7 @@
   },
   "ch_ls2b": {
     "title": "Chemical Resistance",
-    "description": "+2 Max Health, +0.15 Knockback Resistance. Your body adapted to toxins. Hits that should corrode you just bounce off.",
+    "description": "+2.5% Damage Resist. 15 Knockback Resistance. Your body adapted to toxins. Hits that should corrode you just bounce off.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1281,17 +1114,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.025,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1299,7 +1124,7 @@
   },
   "ch_ls3aa": {
     "title": "Contamination Proof",
-    "description": "+7 Max Health. Nothing toxic touches you. You walk through clouds of death like they're morning mist.",
+    "description": "+1.5 Oxygen Bonus. Nothing toxic touches you. You walk through clouds of death like they're morning mist.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1316,8 +1141,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 7,
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1326,7 +1151,7 @@
   },
   "ch_ls3ab": {
     "title": "Reinforced Suit",
-    "description": "+4 Max Health, +0.15 Knockback Resistance. Military-grade protection with chemical lining. Tough inside AND out.",
+    "description": "+1.5 Armor. 15 Knockback Resistance. Military-grade protection with chemical lining. Tough inside AND out.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1343,16 +1168,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1361,7 +1178,7 @@
   },
   "ch_ls3ba": {
     "title": "Toxin Immunity",
-    "description": "+0.2 Knockback Resistance. Your cells are immune to everything. The spore itself can't latch onto your biology.",
+    "description": "+6% Magic Resist. 2 Knockback Resistance. Your cells are immune to everything. The spore itself can't latch onto your biology.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1378,9 +1195,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1388,7 +1205,7 @@
   },
   "ch_ls3bb": {
     "title": "Walking Biohazard",
-    "description": "+3 Max Health, +0.1 Knockback Resistance, +1 Attack Damage. YOU are the contamination. Everything near you suffers.",
+    "description": "+6% Magic Resist, +3% Damage Resist. 1 Knockback Resistance, +1 Attack Damage. YOU are the contamination. Everything near you suffers.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1405,25 +1222,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1431,7 +1240,7 @@
   },
   "ch_mb1": {
     "title": "Light Feet",
-    "description": "+0.01 Movement Speed. Quick and quiet. You move between workstations and killzones with equal efficiency.",
+    "description": "+3% Sprint Speed. 01 Movement Speed. Quick and quiet. You move between workstations and killzones with equal efficiency.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1448,9 +1257,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1458,7 +1267,7 @@
   },
   "ch_mb2a": {
     "title": "Stimulant",
-    "description": "+0.015 Movement Speed. Self-administered performance enhancers. The side effects are worth the speed.",
+    "description": "+6% Use/Consume Speed. 015 Movement Speed. Self-administered performance enhancers. The side effects are worth the speed.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1475,9 +1284,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1485,7 +1294,7 @@
   },
   "ch_mb2b": {
     "title": "Chemical Rush",
-    "description": "+0.008 Movement Speed, +2 Attack Damage. Adrenaline cocktail. Faster AND stronger  -  temporarily permanent.",
+    "description": "+4% Sprint Speed. 008 Movement Speed, +2 Attack Damage. Adrenaline cocktail. Faster AND stronger  -  temporarily permanent.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1502,17 +1311,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1520,7 +1321,7 @@
   },
   "ch_mb3aa": {
     "title": "Overdrive",
-    "description": "+0.02 Movement Speed. Maximum chemical enhancement. Your nervous system fires at superhuman frequency.",
+    "description": "+5% Cooldown Reduction. 02 Movement Speed. Maximum chemical enhancement. Your nervous system fires at superhuman frequency.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1537,8 +1338,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.02,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -1547,7 +1348,7 @@
   },
   "ch_mb3ab": {
     "title": "Combat Stims",
-    "description": "+0.01 Movement Speed, +2 Attack Damage. Field-tested combat drugs. Side effect: everything around you dies.",
+    "description": "+8% Use/Consume Speed. 01 Movement Speed, +2 Attack Damage. Field-tested combat drugs. Side effect: everything around you dies.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1564,17 +1365,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1582,7 +1375,7 @@
   },
   "ch_mb3ba": {
     "title": "Toxic Cloud Runner",
-    "description": "+3 Attack Damage. Leave a trail of death wherever you sprint. Motion disperses your chemicals.",
+    "description": "+5% Sprint Speed. Leave a trail of death wherever you sprint. Motion disperses your chemicals.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1599,9 +1392,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1609,7 +1402,7 @@
   },
   "ch_mb3bb": {
     "title": "Methane Sprint",
-    "description": "+0.012 Movement Speed, +1 Attack Damage, +1 Luck. Volatile and fast. You ARE a chemical weapon in transit.",
+    "description": "+5% Sprint Speed, +8% Stamina. 012 Movement Speed, +1 Attack Damage, +1 Luck. Volatile and fast. You ARE a chemical weapon in transit.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1626,25 +1419,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1652,7 +1437,7 @@
   },
   "ch_pd1": {
     "title": "Plague Doctor",
-    "description": "+1 Attack Damage, +1 Luck. Knowledge of disease is knowledge of death. Both serve you equally.",
+    "description": "+0.75 Cold Damage. Knowledge of disease is knowledge of death. Both serve you equally.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1669,16 +1454,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 0.75,
           "operation": "addition"
         }
       }
@@ -1687,7 +1464,7 @@
   },
   "ch_pd2a": {
     "title": "Epidemic",
-    "description": "+2 Attack Damage, +1 Luck. Your strikes spread infection through the horde. One cut, many casualties.",
+    "description": "+1 Cold Damage. Your strikes spread infection through the horde. One cut, many casualties.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1704,16 +1481,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1722,7 +1491,7 @@
   },
   "ch_pd2b": {
     "title": "Quarantine",
-    "description": "+3 Max Health, +2 Luck. Isolate the threat, study it, exploit it. Knowledge protects and enriches.",
+    "description": "+5% Magic Resist Shred. Isolate the threat, study it, exploit it. Knowledge protects and enriches.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1739,16 +1508,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -1757,7 +1518,7 @@
   },
   "ch_pd3aa": {
     "title": "Pandemic",
-    "description": "+4 Attack Damage. Weaponized plague. Your chemicals cascade through connected organisms, destroying everything.",
+    "description": "+1.5 Cold Damage. Weaponized plague. Your chemicals cascade through connected organisms, destroying everything.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1774,8 +1535,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1784,7 +1545,7 @@
   },
   "ch_pd3ab": {
     "title": "Contagion Master",
-    "description": "+2 Attack Damage, +2 Luck. Every kill yields samples. Every sample improves your next formula.",
+    "description": "+6% Magic Damage. Every kill yields samples. Every sample improves your next formula.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1801,17 +1562,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1819,7 +1572,7 @@
   },
   "ch_pd3ba": {
     "title": "Specimen Collector",
-    "description": "+3 Luck. Rare compounds from rare creatures. The more exotic the kill, the better your reagents.",
+    "description": "+7% Magic Resist Shred. Rare compounds from rare creatures. The more exotic the kill, the better your reagents.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1836,8 +1589,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 3,
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.07,
           "operation": "addition"
         }
       }
@@ -1846,7 +1599,7 @@
   },
   "ch_pd3bb": {
     "title": "Patient Zero",
-    "description": "+3 Attack Damage, +1 Luck. You are the origin point of something terrible. Everything radiating from you decays.",
+    "description": "+1.5 Cold Damage, +6% Magic Damage. You are the origin point of something terrible. Everything radiating from you decays.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1863,17 +1616,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 1.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1881,7 +1634,7 @@
   },
   "ch_tx1": {
     "title": "Reactive Agent",
-    "description": "+2 Attack Damage. Your blade is coated in something foul. Every cut burns worse than it should.",
+    "description": "+4% Magic Damage. Your blade is coated in something foul. Every cut burns worse than it should.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1898,9 +1651,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1908,7 +1661,7 @@
   },
   "ch_tx2a": {
     "title": "Concentrated Dose",
-    "description": "+3 Attack Damage. Triple-distilled venom. A single drop eats through flesh like acid through paper.",
+    "description": "+1 Prot Pierce. Triple-distilled venom. A single drop eats through flesh like acid through paper.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1925,8 +1678,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "apothic_attributes:prot_pierce",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1935,7 +1688,7 @@
   },
   "ch_tx2b": {
     "title": "Slow Burn",
-    "description": "+1 Attack Damage, +0.3 Attack Speed. Fast application, slow death. They don't realize they're dead for seconds.",
+    "description": "+1.5% Current HP Damage. 3 Attack Speed. Fast application, slow death. They don't realize they're dead for seconds.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1952,16 +1705,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
+          "attribute": "apothic_attributes:current_hp_damage",
+          "value": 0.015,
           "operation": "addition"
         }
       }
@@ -1970,7 +1715,7 @@
   },
   "ch_tx3aa": {
     "title": "Lethal Injection",
-    "description": "+4 Attack Damage. One precise dose of pure death. Injected directly where it hurts most.",
+    "description": "+7% Magic Damage. One precise dose of pure death. Injected directly where it hurts most.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1987,9 +1732,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1997,7 +1742,7 @@
   },
   "ch_tx3ab": {
     "title": "Necrotic Wound",
-    "description": "+3 Attack Damage, +1 Luck. Wounds that refuse to close. The infected rot faster where your blade touches.",
+    "description": "+1.5 Prot Pierce. Wounds that refuse to close. The infected rot faster where your blade touches.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2014,16 +1759,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "apothic_attributes:prot_pierce",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -2032,7 +1769,7 @@
   },
   "ch_tx3ba": {
     "title": "Rapid Application",
-    "description": "+0.5 Attack Speed. Apply toxins faster than they can react. Coat, cut, coat, cut  -  machine-like efficiency.",
+    "description": "+2% Current HP Damage. 5 Attack Speed. Apply toxins faster than they can react. Coat, cut, coat, cut  -  machine-like efficiency.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2049,8 +1786,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.5,
+          "attribute": "apothic_attributes:current_hp_damage",
+          "value": 0.02,
           "operation": "addition"
         }
       }
@@ -2059,7 +1796,7 @@
   },
   "ch_tx3bb": {
     "title": "Catalyst",
-    "description": "+2 Attack Damage, +0.4 Attack Speed. Each strike accelerates the reaction. Faster and more lethal with every swing.",
+    "description": "+7% Magic Damage, +1.5 Prot Pierce. 4 Attack Speed. Each strike accelerates the reaction. Faster and more lethal with every swing.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2076,16 +1813,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "attribute": "apothic_attributes:prot_pierce",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -2094,7 +1831,7 @@
   },
   "ch_vc1": {
     "title": "Volatile Compounds",
-    "description": "+0.3 Attack Speed. Unstable mixtures in your veins. They make you jittery  -  and deadly fast.",
+    "description": "+0.75 Fire Damage. 3 Attack Speed. Unstable mixtures in your veins. They make you jittery  -  and deadly fast.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2111,8 +1848,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 0.75,
           "operation": "addition"
         }
       }
@@ -2121,7 +1858,7 @@
   },
   "ch_vc2a": {
     "title": "Chain Reaction",
-    "description": "+0.5 Attack Speed. One strike triggers a cascade. Your chemistry amplifies each subsequent blow.",
+    "description": "+1 Fire Damage. 5 Attack Speed. One strike triggers a cascade. Your chemistry amplifies each subsequent blow.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2138,8 +1875,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.5,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -2148,7 +1885,7 @@
   },
   "ch_vc2b": {
     "title": "Measured Pour",
-    "description": "+0.2 Attack Speed, +2 Attack Damage. Precision dosing. Not faster  -  more effective per application.",
+    "description": "+5% Projectile Damage. 2 Attack Speed, +2 Attack Damage. Precision dosing. Not faster  -  more effective per application.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2165,17 +1902,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "apothic_attributes:projectile_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -2183,7 +1912,7 @@
   },
   "ch_vc3aa": {
     "title": "Exothermic",
-    "description": "+0.7 Attack Speed. Your compounds generate heat on contact. The reaction is violent and instant.",
+    "description": "+1.5 Fire Damage. 7 Attack Speed. Your compounds generate heat on contact. The reaction is violent and instant.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2200,8 +1929,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.7,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -2210,7 +1939,7 @@
   },
   "ch_vc3ab": {
     "title": "Combustion",
-    "description": "+0.4 Attack Speed, +2 Attack Damage. Strikes that ignite on impact. Chemistry weaponized to its purest form.",
+    "description": "+1.5 Fire Damage, +1 Armor Pierce. 4 Attack Speed, +2 Attack Damage. Strikes that ignite on impact. Chemistry weaponized to its purest form.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2227,16 +1956,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 1.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -2245,7 +1974,7 @@
   },
   "ch_vc3ba": {
     "title": "Potent Formula",
-    "description": "+3 Attack Damage. Raw chemical power condensed into every strike. Maximum payload per hit.",
+    "description": "+7% Projectile Damage. Raw chemical power condensed into every strike. Maximum payload per hit.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2262,9 +1991,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "apothic_attributes:projectile_damage",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -2272,7 +2001,7 @@
   },
   "ch_vc3bb": {
     "title": "Unstable Genius",
-    "description": "+2 Attack Damage, +0.3 Attack Speed, +1 Luck. Chaotic brilliance. Your mixtures shouldn't work  -  but they do.",
+    "description": "+2 Fire Damage, +6% Projectile Damage. 3 Attack Speed, +1 Luck. Chaotic brilliance. Your mixtures shouldn't work  -  but they do.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2289,25 +2018,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 2.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "apothic_attributes:projectile_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],

@@ -1,0 +1,51 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="undead_realm_ballistics"
+version="1.0.0"
+displayName="Undead Realm Ballistics"
+authors="Project Undead Realm"
+description='''
+Unified core gameplay mod for Project Undead Realm:
+- Caliber/AP armor penetration gating against Spore's real entity hierarchy + multipart bosses
+- Dead Island 2 loop: ammo-based gunshot noise aggro (silencers -75%), melee Armor-Crack, Slayer Momentum
+- Survivor Cash & Cash Stack economy with Bountiful contracts, gun buyback, and pre-war chest loot
+- True cheaper class-exclusive recipes + TaCZ Gunsmith Table ammo bonuses with class overlap
+- Reworked 4-tier vanilla + modded structure loot (CTOV, YUNG's, Spore, IE, SuperbWarfare)
+- Saturday Blood Moon siege (timezone-aware, ground-surface spawning, admin commands)
+- Live-generated in-game Ballistics Manual handbook
+- Native SuperbWarfare firearm/part recipe removal
+'''
+
+[[mixins]]
+config="undead_realm_ballistics.mixins.json"
+
+[[dependencies.undead_realm_ballistics]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.undead_realm_ballistics]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.undead_realm_ballistics]]
+modId="tacz"
+type="required"
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.undead_realm_ballistics]]
+modId="spore"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:lpg",
+      "required": false
+    },
+    {
+      "id": "tfmg:flowing_lpg",
+      "required": false
+    }
+  ]
+}

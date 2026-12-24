@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "undead_realm_ballistics:bonus_iron_ore",
+    "undead_realm_ballistics:bonus_copper_ore",
+    "undead_realm_ballistics:bonus_coal_ore",
+    "undead_realm_ballistics:bonus_gold_ore",
+    "undead_realm_ballistics:bonus_redstone_ore",
+    "undead_realm_ballistics:bonus_diamond_ore"
+  ],
+  "step": "underground_ores"
+}

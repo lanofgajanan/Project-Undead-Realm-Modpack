@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/aluminum"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 1000,
+      "tag": "c:gasoline"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "tfmg:napalm"
+    }
+  ]
+}

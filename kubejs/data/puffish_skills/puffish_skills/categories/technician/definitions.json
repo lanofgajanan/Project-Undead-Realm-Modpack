@@ -1,7 +1,7 @@
 {
   "t_au1": {
     "title": "Automation",
-    "description": "+1 Block Break Speed, +1 Luck. Why do it yourself when machines can? Your setups multiply your output.",
+    "description": "+0.25 Block Reach. Why do it yourself when machines can? Your setups multiply your output.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -18,16 +18,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -36,7 +28,7 @@
   },
   "t_au2a": {
     "title": "Machine Tender",
-    "description": "+2 Luck. Your machines produce more because you maintain them perfectly. Greased gears, clean filters.",
+    "description": "-6% Repair Cost. Your machines produce more because you maintain them perfectly. Greased gears, clean filters.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -53,9 +45,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -63,7 +55,7 @@
   },
   "t_au2b": {
     "title": "Conveyor Boss",
-    "description": "+2 Block Break Speed, +0.005 Movement Speed. Keep the line moving. Efficiency is measured in blocks per minute.",
+    "description": "+0.35 Block Reach. 005 Movement Speed. Keep the line moving. Efficiency is measured in blocks per minute.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -80,16 +72,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.35,
           "operation": "addition"
         }
       }
@@ -98,7 +82,7 @@
   },
   "t_au3aa": {
     "title": "Self-Sustaining",
-    "description": "+3 Luck. Your systems feed themselves. The loop is closed, the output is pure profit.",
+    "description": "+8% XP Gained. Your systems feed themselves. The loop is closed, the output is pure profit.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -115,9 +99,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -125,7 +109,7 @@
   },
   "t_au3ab": {
     "title": "Yield Optimizer",
-    "description": "+2 Luck, +2 Max Health. Maximum output, minimum input. Your body has adopted the same efficiency.",
+    "description": "+0.35 Fortune. Maximum output, minimum input. Your body has adopted the same efficiency.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -142,16 +126,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.35,
           "operation": "addition"
         }
       }
@@ -160,7 +136,7 @@
   },
   "t_au3ba": {
     "title": "Speed Factory",
-    "description": "+4 Block Break Speed. Industrial automation applied to your own hands. Break speeds that rival machines.",
+    "description": "+8% Breaking Speed. Industrial automation applied to your own hands. Break speeds that rival machines.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -177,9 +153,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -187,7 +163,7 @@
   },
   "t_au3bb": {
     "title": "Full Automation",
-    "description": "+3 Block Break Speed, +0.008 Movement Speed. Human-machine hybrid workflow. You ARE the factory now.",
+    "description": "+0.4 Block Reach, -8% Repair Cost. 008 Movement Speed. Human-machine hybrid workflow. You ARE the factory now.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -204,17 +180,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.4,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -222,7 +198,7 @@
   },
   "t_cap1": {
     "title": "Master Engineer Initiate",
-    "description": "+1 Block Break Speed, +2 Max Health. The foundation of mastery  -  strength to endure, skill to build.",
+    "description": "+0.3 Block Reach, +6% Mining Speed. The foundation of mastery  -  strength to endure, skill to build.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -239,25 +215,26 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.3,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_spent_points": 10
   },
   "t_cap2a": {
     "title": "Industrial Savant",
-    "description": "+3 Block Break Speed, +1 Luck. Knowledge meets execution. Every project you touch exceeds expectations.",
+    "description": "+0.4 Fortune, +8% XP Gained. Knowledge meets execution. Every project you touch exceeds expectations.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -274,17 +251,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.4,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -292,7 +269,7 @@
   },
   "t_cap2b": {
     "title": "Enduring Craftsman",
-    "description": "+4 Max Health, +0.005 Movement Speed. Years of dangerous work hardened your body. You build and you survive.",
+    "description": "-10% Repair Cost, +1.5 Armor Toughness. 005 Movement Speed. Years of dangerous work hardened your body. You build and you survive.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -309,16 +286,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -327,7 +304,7 @@
   },
   "t_cap3aa": {
     "title": "Architect Supreme",
-    "description": "+4 Block Break Speed, +2 Luck. The master of all trades. Build empires from ash, extract gold from dust.",
+    "description": "+0.5 Block Reach, +10% Breaking Speed. The master of all trades. Build empires from ash, extract gold from dust.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -344,17 +321,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 4,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -362,7 +339,7 @@
   },
   "t_cap3ab": {
     "title": "Infrastructure God",
-    "description": "+5 Block Break Speed, +0.008 Movement Speed. Civilization restarts with you. Unstoppable construction incarnate.",
+    "description": "+6% Bonus Ammo Chance, +8% Reload Ammo Save. 008 Movement Speed. Civilization restarts with you. Unstoppable construction incarnate.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -379,16 +356,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 5,
+          "attribute": "tacz_attributes:bonus_ammo_chance",
+          "value": 0.06,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.08,
           "operation": "addition"
         }
       }
@@ -397,7 +374,7 @@
   },
   "t_cap3ba": {
     "title": "Immortal Foreman",
-    "description": "+6 Max Health, +0.1 Knockback Resistance. The last builder standing. Unkillable, unstoppable, always working.",
+    "description": "+4% Damage Resist, +15% Explosion KB Resist. 1 Knockback Resistance. The last builder standing. Unkillable, unstoppable, always working.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -414,16 +391,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.15,
           "operation": "addition"
         }
       }
@@ -432,7 +409,7 @@
   },
   "t_cap3bb": {
     "title": "Grand Engineer",
-    "description": "+3 Block Break Speed, +3 Max Health, +0.15 Knockback Resistance. The pinnacle of human industry. A one-person civilization.",
+    "description": "+0.5 Block Reach, +0.5 Fortune, -10% Repair Cost. 15 Knockback Resistance. The pinnacle of human industry. A one-person civilization.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -449,25 +426,25 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -475,7 +452,7 @@
   },
   "t_df1": {
     "title": "Defensive Build",
-    "description": "+3 Max Health. You build walls for others  -  and one for yourself, inside your own body.",
+    "description": "+1 Armor. You build walls for others  -  and one for yourself, inside your own body.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -492,8 +469,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -502,7 +479,7 @@
   },
   "t_df2a": {
     "title": "Reinforced Hull",
-    "description": "+5 Max Health. Layers of protective plating applied to your own biology. You are your best construction.",
+    "description": "+1 Armor Toughness. Layers of protective plating applied to your own biology. You are your best construction.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -519,8 +496,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -529,7 +506,7 @@
   },
   "t_df2b": {
     "title": "Reactive Shielding",
-    "description": "+2 Max Health, +0.1 Knockback Resistance. Impact-reactive materials woven into your gear. Hits bounce off.",
+    "description": "+2.5% Damage Reflection. 1 Knockback Resistance. Impact-reactive materials woven into your gear. Hits bounce off.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -546,16 +523,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.025,
           "operation": "addition"
         }
       }
@@ -564,7 +533,7 @@
   },
   "t_df3aa": {
     "title": "Hardened Bunker",
-    "description": "+7 Max Health. Your body is a bunker. Reinforced, layered, nearly indestructible.",
+    "description": "+2 Armor. Your body is a bunker. Reinforced, layered, nearly indestructible.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -581,8 +550,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 7,
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -591,7 +560,7 @@
   },
   "t_df3ab": {
     "title": "Shock Absorbers",
-    "description": "+4 Max Health, +0.1 Knockback Resistance. Industrial shock dampeners built into your frame. Nothing rocks you.",
+    "description": "+15% Explosion KB Resist. 1 Knockback Resistance. Industrial shock dampeners built into your frame. Nothing rocks you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -608,16 +577,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.15,
           "operation": "addition"
         }
       }
@@ -626,7 +587,7 @@
   },
   "t_df3ba": {
     "title": "Wall Protocol",
-    "description": "+0.15 Knockback Resistance. Plant yourself like a wall you built. Immovable, unshakeable, permanent.",
+    "description": "+8% Tamed Resist. 15 Knockback Resistance. Plant yourself like a wall you built. Immovable, unshakeable, permanent.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -643,9 +604,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "puffish_attributes:tamed_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -653,7 +614,7 @@
   },
   "t_df3bb": {
     "title": "Fortress Protocol",
-    "description": "+3 Max Health, +0.15 Knockback Resistance. Maximum defensive engineering applied to biology. You ARE the fortification.",
+    "description": "+4% Damage Reflection, +10% Tamed Resist. 15 Knockback Resistance. Maximum defensive engineering applied to biology. You ARE the fortification.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -670,17 +631,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.04,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "puffish_attributes:tamed_resistance",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -688,7 +649,7 @@
   },
   "t_ef1": {
     "title": "Efficiency",
-    "description": "+2 Block Break Speed. You strip resources from ruins like a human jackhammer. Every swing counts.",
+    "description": "+6% Pickaxe Speed. You strip resources from ruins like a human jackhammer. Every swing counts.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -705,9 +666,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -715,7 +676,7 @@
   },
   "t_ef2a": {
     "title": "Power Swing",
-    "description": "+3 Block Break Speed. Concrete crumbles under your pick. Walls that took years to build fall in minutes.",
+    "description": "+8% Pickaxe Speed. Concrete crumbles under your pick. Walls that took years to build fall in minutes.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -732,9 +693,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -742,7 +703,7 @@
   },
   "t_ef2b": {
     "title": "Methodical Mining",
-    "description": "+2 Block Break Speed, +1 Luck. Precision over brute force. You extract more from every block you break.",
+    "description": "+8% Shovel Speed. Precision over brute force. You extract more from every block you break.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -759,17 +720,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -777,7 +730,7 @@
   },
   "t_ef3aa": {
     "title": "Demolition Expert",
-    "description": "+5 Block Break Speed. Buildings aren't obstacles  -  they're resource caches waiting to be opened. Fast.",
+    "description": "+10% Breaking Speed. Buildings aren't obstacles  -  they're resource caches waiting to be opened. Fast.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -794,9 +747,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -804,7 +757,7 @@
   },
   "t_ef3ab": {
     "title": "Structural Analyst",
-    "description": "+4 Block Break Speed, +2 Max Health. You know load-bearing points. Hit them and everything comes down safe  -  for you.",
+    "description": "+25% Underwater Mining. You know load-bearing points. Hit them and everything comes down safe  -  for you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -821,16 +774,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "minecraft:player.submerged_mining_speed",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -839,7 +784,7 @@
   },
   "t_ef3ba": {
     "title": "Lucky Salvage",
-    "description": "+2 Luck. The ruins give up their treasures to you willingly. Every rubble pile hides something useful.",
+    "description": "+0.35 Fortune. The ruins give up their treasures to you willingly. Every rubble pile hides something useful.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -856,8 +801,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.35,
           "operation": "addition"
         }
       }
@@ -866,7 +811,7 @@
   },
   "t_ef3bb": {
     "title": "Strip Miner",
-    "description": "+3 Block Break Speed, +1 Luck. Systematic, thorough, profitable. You leave nothing behind worth taking.",
+    "description": "+10% Pickaxe Speed, +10% Shovel Speed. Systematic, thorough, profitable. You leave nothing behind worth taking.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -883,17 +828,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -901,7 +846,7 @@
   },
   "t_en1": {
     "title": "Engineering",
-    "description": "+2 Block Break Speed. Proper technique makes all the difference. You break with knowledge, not just force.",
+    "description": "-5% Repair Cost. Proper technique makes all the difference. You break with knowledge, not just force.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -918,9 +863,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -928,7 +873,7 @@
   },
   "t_en2a": {
     "title": "Mechanical Genius",
-    "description": "+3 Block Break Speed. You understand how things fit together  -  and more importantly, how they come apart.",
+    "description": "+6% XP Gained. You understand how things fit together  -  and more importantly, how they come apart.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -945,9 +890,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -955,7 +900,7 @@
   },
   "t_en2b": {
     "title": "Blueprint Mind",
-    "description": "+1 Block Break Speed, +2 Max Health. You see the blueprints in everything. Knowledge protects as much as armor.",
+    "description": "+8% Tamed Damage. You see the blueprints in everything. Knowledge protects as much as armor.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -972,17 +917,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:tamed_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -990,7 +927,7 @@
   },
   "t_en3aa": {
     "title": "Overclocked Tools",
-    "description": "+5 Block Break Speed. Your modified tools shred through material at inhuman speeds. Engineering at its finest.",
+    "description": "+8% Mining Speed. Your modified tools shred through material at inhuman speeds. Engineering at its finest.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1007,9 +944,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1017,7 +954,7 @@
   },
   "t_en3ab": {
     "title": "Calculated Precision",
-    "description": "+3 Block Break Speed, +1 Luck. Every angle computed, every strike optimal. Mathematics applied to destruction.",
+    "description": "-8% Repair Cost. Every angle computed, every strike optimal. Mathematics applied to destruction.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1034,17 +971,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1052,7 +981,7 @@
   },
   "t_en3ba": {
     "title": "Structural Integrity",
-    "description": "+4 Max Health. You built yourself like you build your machines  -  redundant, reinforced, reliable.",
+    "description": "+1.5 Armor Toughness. You built yourself like you build your machines  -  redundant, reinforced, reliable.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1069,8 +998,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1079,7 +1008,7 @@
   },
   "t_en3bb": {
     "title": "Master Builder",
-    "description": "+2 Block Break Speed, +3 Max Health. Build it strong, break it fast. The complete engineer  -  creator and destroyer.",
+    "description": "+0.35 Block Reach, +10% Tamed Damage. Build it strong, break it fast. The complete engineer  -  creator and destroyer.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1096,17 +1025,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.35,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:tamed_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1114,7 +1043,7 @@
   },
   "t_ft1": {
     "title": "Fortune",
-    "description": "+1 Luck. Lady luck favors the prepared. Your scavenging runs always turn up something good.",
+    "description": "+0.25 Fortune. Lady luck favors the prepared. Your scavenging runs always turn up something good.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1131,8 +1060,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -1141,7 +1070,7 @@
   },
   "t_ft2a": {
     "title": "Scrap Magnet",
-    "description": "+2 Luck. Useful parts gravitate toward you. Others find junk  -  you find components.",
+    "description": "+0.5 Luck. Useful parts gravitate toward you. Others find junk  -  you find components.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1159,7 +1088,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "value": 0.5,
           "operation": "addition"
         }
       }
@@ -1168,7 +1097,7 @@
   },
   "t_ft2b": {
     "title": "Prospector's Eye",
-    "description": "+1 Luck, +1 Block Break Speed. See value where others see rubble. Dig fast, find fast.",
+    "description": "+0.3 Fortune. See value where others see rubble. Dig fast, find fast.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1185,16 +1114,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.3,
           "operation": "addition"
         }
       }
@@ -1203,7 +1124,7 @@
   },
   "t_ft3aa": {
     "title": "Midas Touch",
-    "description": "+3 Luck. Everything you touch yields more than expected. The apocalypse is your goldmine.",
+    "description": "+1 Luck. Everything you touch yields more than expected. The apocalypse is your goldmine.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1221,7 +1142,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 3,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1230,7 +1151,7 @@
   },
   "t_ft3ab": {
     "title": "Treasure Hunter",
-    "description": "+2 Luck, +2 Max Health. You've survived enough ruin dives to know where the good stuff hides  -  and the traps.",
+    "description": "+5% Bonus Ammo Chance. You've survived enough ruin dives to know where the good stuff hides  -  and the traps.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1247,16 +1168,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "tacz_attributes:bonus_ammo_chance",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -1265,7 +1178,7 @@
   },
   "t_ft3ba": {
     "title": "Speed Loot",
-    "description": "+2 Block Break Speed. Crack open containers and walls at blinding speed. In and out before the horde arrives.",
+    "description": "+8% XP Gain. Crack open containers and walls at blinding speed. In and out before the horde arrives.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1282,9 +1195,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:experience",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1292,7 +1205,7 @@
   },
   "t_ft3bb": {
     "title": "Jackpot",
-    "description": "+2 Luck, +1 Block Break Speed. Every dig hits paydirt. Fast hands, fat loot. The scavenger's dream.",
+    "description": "+0.5 Fortune, +0.75 Luck. Every dig hits paydirt. Fast hands, fat loot. The scavenger's dream.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1309,16 +1222,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
+          "attribute": "minecraft:generic.luck",
+          "value": 0.75,
           "operation": "addition"
         }
       }
@@ -1327,7 +1240,7 @@
   },
   "t_hh1": {
     "title": "Hard Hat",
-    "description": "+2 Max Health. Helmet on, head down, work through the danger. Construction site rules saved more lives than bunkers.",
+    "description": "+10% Explosion KB Resist. Helmet on, head down, work through the danger. Construction site rules saved more lives than bunkers.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1344,8 +1257,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -1354,7 +1267,7 @@
   },
   "t_hh2a": {
     "title": "Reinforced Frame",
-    "description": "+4 Max Health. Steel-toed boots, kevlar lining, and enough padding to survive a building collapse.",
+    "description": "+1.5 Armor. Steel-toed boots, kevlar lining, and enough padding to survive a building collapse.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1371,8 +1284,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1381,7 +1294,7 @@
   },
   "t_hh2b": {
     "title": "Impact Absorber",
-    "description": "+2 Max Health, +0.1 Knockback Resistance. Shock-mounted joints and padded armor. Impacts disperse harmlessly.",
+    "description": "+10% Fall Reduction. 1 Knockback Resistance. Shock-mounted joints and padded armor. Impacts disperse harmlessly.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1398,17 +1311,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
+          "attribute": "puffish_attributes:fall_reduction",
           "value": 0.1,
-          "operation": "addition"
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1416,7 +1321,7 @@
   },
   "t_hh3aa": {
     "title": "Bunker Body",
-    "description": "+6 Max Health. You're built like the shelters you construct  -  reinforced, layered, nearly indestructible.",
+    "description": "+2 Max Health. You're built like the shelters you construct  -  reinforced, layered, nearly indestructible.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1434,7 +1339,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -1443,7 +1348,7 @@
   },
   "t_hh3ab": {
     "title": "Safety Engineer",
-    "description": "+4 Max Health, +0.005 Movement Speed. OSHA compliant even in the apocalypse. Safe AND efficient.",
+    "description": "+4% Ranged Resist. 005 Movement Speed. OSHA compliant even in the apocalypse. Safe AND efficient.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1460,17 +1365,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1478,7 +1375,7 @@
   },
   "t_hh3ba": {
     "title": "Blast Resistant",
-    "description": "+0.15 Knockback Resistance. Explosions, impacts, charging infected  -  nothing moves you from your worksite.",
+    "description": "+15% Explosion KB Resist. 15 Knockback Resistance. Explosions, impacts, charging infected  -  nothing moves you from your worksite.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1495,7 +1392,7 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
           "value": 0.15,
           "operation": "addition"
         }
@@ -1505,7 +1402,7 @@
   },
   "t_hh3bb": {
     "title": "Foreman's Endurance",
-    "description": "+3 Max Health, +0.1 Knockback Resistance. Years of hard labor forged an unbreakable constitution. You outlast everything.",
+    "description": "+15% Explosion KB Resist, +1.5 Armor. 1 Knockback Resistance. Years of hard labor forged an unbreakable constitution. You outlast everything.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1522,16 +1419,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.15,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1540,7 +1437,7 @@
   },
   "t_in1": {
     "title": "Industrial",
-    "description": "+1 Block Break Speed, +0.005 Movement Speed. Factory discipline  -  fast pace, efficient motions, zero downtime.",
+    "description": "+6% Mining Speed. 005 Movement Speed. Factory discipline  -  fast pace, efficient motions, zero downtime.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1557,17 +1454,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1575,7 +1464,7 @@
   },
   "t_in2a": {
     "title": "Assembly Line",
-    "description": "+3 Block Break Speed. Repetition breeds perfection. Your arms move with mechanical precision.",
+    "description": "+7% Breaking Speed. Repetition breeds perfection. Your arms move with mechanical precision.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1592,9 +1481,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1602,7 +1491,7 @@
   },
   "t_in2b": {
     "title": "Factory Floor",
-    "description": "+1 Block Break Speed, +0.01 Movement Speed. Work fast, move fast. The assembly never stops.",
+    "description": "+8% Mining Speed. 01 Movement Speed. Work fast, move fast. The assembly never stops.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1619,17 +1508,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1637,7 +1518,7 @@
   },
   "t_in3aa": {
     "title": "Wrecking Ball",
-    "description": "+6 Block Break Speed. You ARE the demolition machine. Walls, floors, ceilings  -  nothing withstands your onslaught.",
+    "description": "+10% Breaking Speed. You ARE the demolition machine. Walls, floors, ceilings  -  nothing withstands your onslaught.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1654,9 +1535,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1664,7 +1545,7 @@
   },
   "t_in3ab": {
     "title": "Production Line",
-    "description": "+4 Block Break Speed, +1 Luck. Industrial output at maximum. Every block yields something, every second counts.",
+    "description": "+8% Mining Speed. Industrial output at maximum. Every block yields something, every second counts.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1681,17 +1562,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "apothic_attributes:mining_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1699,7 +1572,7 @@
   },
   "t_in3ba": {
     "title": "Marathon Worker",
-    "description": "+0.012 Movement Speed. Twelve-hour shifts with no break. Your body runs on pure work ethic.",
+    "description": "+8% Stamina. 012 Movement Speed. Twelve-hour shifts with no break. Your body runs on pure work ethic.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1716,9 +1589,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1726,7 +1599,7 @@
   },
   "t_in3bb": {
     "title": "Perpetual Engine",
-    "description": "+2 Block Break Speed, +0.008 Movement Speed. A machine that never stops. Fueled by purpose in a purposeless world.",
+    "description": "+10% Mining Speed, +8% Stamina. 008 Movement Speed. A machine that never stops. Fueled by purpose in a purposeless world.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1743,17 +1616,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1761,7 +1634,7 @@
   },
   "t_mb1": {
     "title": "Mobility",
-    "description": "+0.008 Movement Speed. Quick feet on the job site. You navigate scaffolding and rubble like a mountain goat.",
+    "description": "+0.25 Step Height. 008 Movement Speed. Quick feet on the job site. You navigate scaffolding and rubble like a mountain goat.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1778,8 +1651,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -1788,7 +1661,7 @@
   },
   "t_mb2a": {
     "title": "Site Runner",
-    "description": "+0.012 Movement Speed. Sprint between projects without breaking a sweat. Time is resources.",
+    "description": "+4% Sprint Speed. 012 Movement Speed. Sprint between projects without breaking a sweat. Time is resources.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1805,9 +1678,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1815,7 +1688,7 @@
   },
   "t_mb2b": {
     "title": "Hauler",
-    "description": "+0.005 Movement Speed, +2 Max Health. Move heavy loads without slowing. Your spine is reinforced steel.",
+    "description": "+8% Mount Speed. 005 Movement Speed, +2 Max Health. Move heavy loads without slowing. Your spine is reinforced steel.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1832,17 +1705,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1850,7 +1715,7 @@
   },
   "t_mb3aa": {
     "title": "Parkour Engineer",
-    "description": "+0.015 Movement Speed. You designed the routes, now you run them. Urban terrain is your playground.",
+    "description": "+6% Jump Height. 015 Movement Speed. You designed the routes, now you run them. Urban terrain is your playground.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1867,9 +1732,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
+          "attribute": "puffish_attributes:jump",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1877,7 +1742,7 @@
   },
   "t_mb3ab": {
     "title": "Supply Runner",
-    "description": "+0.01 Movement Speed, +1 Luck. Fast delivery, lucky finds. The supply chain is your bloodline.",
+    "description": "+5% Sprint Speed. 01 Movement Speed, +1 Luck. Fast delivery, lucky finds. The supply chain is your bloodline.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1894,17 +1759,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1912,7 +1769,7 @@
   },
   "t_mb3ba": {
     "title": "Pack Mule",
-    "description": "+4 Max Health. Carry the weight of the world on your back and keep walking. Unbreakable workhorse.",
+    "description": "+8% Stamina. Carry the weight of the world on your back and keep walking. Unbreakable workhorse.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1929,9 +1786,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1939,7 +1796,7 @@
   },
   "t_mb3bb": {
     "title": "Logistics Master",
-    "description": "+0.008 Movement Speed, +2 Max Health. The perfect courier  -  fast, tough, and always on schedule.",
+    "description": "+10% Mount Speed, +0.25 Step Height. 008 Movement Speed, +2 Max Health. The perfect courier  -  fast, tough, and always on schedule.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1956,16 +1813,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -1974,7 +1831,7 @@
   },
   "t_sa1": {
     "title": "Salvage",
-    "description": "+1 Luck. One man's trash is your base's next wall. You see value in everything discarded.",
+    "description": "+4% Ammo Recovery Chance. One man's trash is your base's next wall. You see value in everything discarded.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1991,8 +1848,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -2001,7 +1858,7 @@
   },
   "t_sa2a": {
     "title": "Scrap Genius",
-    "description": "+2 Luck. Turn worthless debris into vital components. Your workshop turns garbage into gold.",
+    "description": "+5% Reload Ammo Save. Turn worthless debris into vital components. Your workshop turns garbage into gold.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2018,8 +1875,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -2028,7 +1885,7 @@
   },
   "t_sa2b": {
     "title": "Disassembly",
-    "description": "+1 Luck, +2 Block Break Speed. Take things apart faster and find more useful bits inside. Surgical deconstruction.",
+    "description": "+6% XP Gain. Take things apart faster and find more useful bits inside. Surgical deconstruction.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2045,17 +1902,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:experience",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -2063,7 +1912,7 @@
   },
   "t_sa3aa": {
     "title": "Recycler Supreme",
-    "description": "+4 Luck. Nothing is wasted. You extract value from what others would burn for warmth.",
+    "description": "+6% Ammo Recovery Chance. Nothing is wasted. You extract value from what others would burn for warmth.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2080,8 +1929,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 4,
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -2090,7 +1939,7 @@
   },
   "t_sa3ab": {
     "title": "Component Finder",
-    "description": "+3 Luck, +2 Max Health. Experience taught you where parts hide  -  and how to survive getting to them.",
+    "description": "+5% Bonus Ammo Chance. Experience taught you where parts hide  -  and how to survive getting to them.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2107,16 +1956,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "tacz_attributes:bonus_ammo_chance",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -2125,7 +1966,7 @@
   },
   "t_sa3ba": {
     "title": "Rapid Salvage",
-    "description": "+3 Block Break Speed. Rip apart machines and structures with practiced speed. Every second in the open is dangerous.",
+    "description": "+8% Breaking Speed. Rip apart machines and structures with practiced speed. Every second in the open is dangerous.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2142,9 +1983,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -2152,7 +1993,7 @@
   },
   "t_sa3bb": {
     "title": "Master Scrapper",
-    "description": "+2 Luck, +2 Block Break Speed. The ultimate junkyard artist. Fast hands, keen eyes, maximum yield.",
+    "description": "+6% Ammo Recovery Chance, +6% Reload Ammo Save. The ultimate junkyard artist. Fast hands, keen eyes, maximum yield.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2169,16 +2010,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.06,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:player.block_break_speed",
-          "value": 2,
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.06,
           "operation": "addition"
         }
       }

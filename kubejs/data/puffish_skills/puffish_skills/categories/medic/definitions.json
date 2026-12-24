@@ -1,7 +1,7 @@
 {
   "m_cap1": {
     "title": "Chief Medical Officer",
-    "description": "+4 Max Health, +0.008 Movement Speed. You command the field hospital. Authority earned through blood and competence.",
+    "description": "+6% Healing, +6% Healing Received. 008 Movement Speed. You command the field hospital. Authority earned through blood and competence.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -18,25 +18,26 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_spent_points": 10
   },
   "m_cap2a": {
     "title": "Legendary Medic",
-    "description": "+8 Max Health, +0.01 Movement Speed. Survivors whisper your name. You've pulled people back from the abyss a hundred times.",
+    "description": "+10% Natural Regen, +5% Overheal. 01 Movement Speed. Survivors whisper your name. You've pulled people back from the abyss a hundred times.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -53,16 +54,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 8,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -71,7 +72,7 @@
   },
   "m_cap2b": {
     "title": "Living Legend",
-    "description": "+6 Max Health, +0.012 Movement Speed, +2 Attack Damage. The complete medic. Heals, fights, survives. Everything the apocalypse needs.",
+    "description": "+10% Use/Consume Speed, +5% Cooldown Reduction. 012 Movement Speed, +2 Attack Damage. The complete medic. Heals, fights, survives. Everything the apocalypse needs.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -88,24 +89,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -114,7 +107,7 @@
   },
   "m_cap3aa": {
     "title": "Immortal Resolve",
-    "description": "+10 Max Health. You've stared death in the face so many times it stopped trying. Maximum vitality achieved.",
+    "description": "+3 Ghost Health, +8% Healing. You've stared death in the face so many times it stopped trying. Maximum vitality achieved.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -131,9 +124,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 10,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 3.0,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -141,7 +142,7 @@
   },
   "m_cap3ab": {
     "title": "Guardian Angel",
-    "description": "+6 Max Health, +0.2 Knockback Resistance. Nothing reaches the people behind you. An immovable shield of flesh and will.",
+    "description": "+8% Overheal, +4% Damage Resist. 2 Knockback Resistance. Nothing reaches the people behind you. An immovable shield of flesh and will.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -158,17 +159,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.08,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -176,7 +177,7 @@
   },
   "m_cap3ba": {
     "title": "Apex Healer",
-    "description": "+4 Attack Damage, +4 Max Health. The medic who also happens to be the deadliest fighter in the squad.",
+    "description": "+10% Healing, +10% Healing Received. The medic who also happens to be the deadliest fighter in the squad.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -193,17 +194,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -211,7 +212,7 @@
   },
   "m_cap3bb": {
     "title": "God Complex",
-    "description": "+6 Max Health, +0.015 Movement Speed, +0.15 Knockback Resistance. You decide who lives and who dies. And you always live.",
+    "description": "+12% Natural Regen, +8% Overheal, +3 Ghost Health. 015 Movement Speed, +0.15 Knockback Resistance. You decide who lives and who dies. And you always live.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -228,24 +229,24 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.08,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 3.0,
           "operation": "addition"
         }
       }
@@ -254,7 +255,7 @@
   },
   "m_cm1": {
     "title": "Combat Medic",
-    "description": "+2 Attack Damage. Scalpels work on the living and the dead. You know where to cut to stop anything.",
+    "description": "+5% Reload Speed. Scalpels work on the living and the dead. You know where to cut to stop anything.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -271,9 +272,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -281,7 +282,7 @@
   },
   "m_cm2a": {
     "title": "Surgical Strike",
-    "description": "+3 Attack Damage. Target nerve clusters and arterial junctions. Medical knowledge weaponized.",
+    "description": "+2.5% Crit Chance. Target nerve clusters and arterial junctions. Medical knowledge weaponized.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -298,8 +299,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.025,
           "operation": "addition"
         }
       }
@@ -308,7 +309,7 @@
   },
   "m_cm2b": {
     "title": "Defensive Blade",
-    "description": "+1 Attack Damage, +4 Max Health. Fight to survive, not to kill. Every swing buys time for the real weapon: medicine.",
+    "description": "+5% Sword Damage. Fight to survive, not to kill. Every swing buys time for the real weapon: medicine.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -325,17 +326,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sword_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -343,7 +336,7 @@
   },
   "m_cm3aa": {
     "title": "Anatomist",
-    "description": "+4 Attack Damage. You know every tendon, every joint, every weakness. The dead fall apart with surgical efficiency.",
+    "description": "+1.5 Armor Pierce. You know every tendon, every joint, every weakness. The dead fall apart with surgical efficiency.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -360,8 +353,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -370,7 +363,7 @@
   },
   "m_cm3ab": {
     "title": "Mercy Kill",
-    "description": "+3 Attack Damage, +0.01 Movement Speed. End suffering fast. Close distance, one clean cut, move on.",
+    "description": "+2.5% Life Steal. 01 Movement Speed. End suffering fast. Close distance, one clean cut, move on.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -387,16 +380,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.025,
           "operation": "addition"
         }
       }
@@ -405,7 +390,7 @@
   },
   "m_cm3ba": {
     "title": "Unbreakable Resolve",
-    "description": "+6 Max Health. The will to save others makes you harder to kill. Purpose is the best armor.",
+    "description": "+4% Melee Resist. The will to save others makes you harder to kill. Purpose is the best armor.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -422,9 +407,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -432,7 +417,7 @@
   },
   "m_cm3bb": {
     "title": "Warrior Healer",
-    "description": "+2 Attack Damage, +4 Max Health. You heal AND you hurt. The complete combat medic  -  feared by the infected.",
+    "description": "+2.5% Life Steal, +6% Semi-Auto Damage. You heal AND you hurt. The complete combat medic  -  feared by the infected.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -449,17 +434,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.025,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "tacz_attributes:semi_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -467,7 +452,7 @@
   },
   "m_fs1": {
     "title": "Field Surgery",
-    "description": "+0.2 Attack Speed. Steady hands, fast hands. You operate under conditions that would make surgeons faint.",
+    "description": "+5% Healing. 2 Attack Speed. Steady hands, fast hands. You operate under conditions that would make surgeons faint.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -484,9 +469,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -494,7 +479,7 @@
   },
   "m_fs2a": {
     "title": "Precision Cuts",
-    "description": "+0.3 Attack Speed, +1 Attack Damage. Every incision deliberate, every strike lethal. Anatomy is your weapon.",
+    "description": "+6% Use/Consume Speed. 3 Attack Speed, +1 Attack Damage. Every incision deliberate, every strike lethal. Anatomy is your weapon.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -511,17 +496,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -529,7 +506,7 @@
   },
   "m_fs2b": {
     "title": "Calm Under Pressure",
-    "description": "+0.2 Attack Speed, +3 Max Health. When chaos erupts, you get calmer. Slow pulse, fast hands, clear head.",
+    "description": "+4% Cooldown Reduction. 2 Attack Speed, +3 Max Health. When chaos erupts, you get calmer. Slow pulse, fast hands, clear head.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -546,16 +523,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -564,7 +533,7 @@
   },
   "m_fs3aa": {
     "title": "Nerve Surgeon",
-    "description": "+0.5 Attack Speed, +2 Attack Damage. Target nerve bundles with machine precision. The dead drop instantly.",
+    "description": "+8% Healing. 5 Attack Speed, +2 Attack Damage. Target nerve bundles with machine precision. The dead drop instantly.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -581,17 +550,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -599,7 +560,7 @@
   },
   "m_fs3ab": {
     "title": "Trauma Specialist",
-    "description": "+0.3 Attack Speed, +4 Max Health. You specialize in trauma  -  both inflicting it and surviving it.",
+    "description": "+8% Healing Received. 3 Attack Speed, +4 Max Health. You specialize in trauma  -  both inflicting it and surviving it.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -616,17 +577,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -634,7 +587,7 @@
   },
   "m_fs3ba": {
     "title": "Bone Setter",
-    "description": "+5 Max Health. Know how bones fit together means knowing how to keep yours intact. Structural mastery.",
+    "description": "+8% Use/Consume Speed. Know how bones fit together means knowing how to keep yours intact. Structural mastery.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -651,9 +604,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -661,7 +614,7 @@
   },
   "m_fs3bb": {
     "title": "Master Surgeon",
-    "description": "+0.4 Attack Speed, +2 Attack Damage, +2 Max Health. The complete package. Fast, lethal, nearly unkillable.",
+    "description": "+8% Healing, +6% Cooldown Reduction. 4 Attack Speed, +2 Attack Damage, +2 Max Health. The complete package. Fast, lethal, nearly unkillable.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -678,24 +631,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -704,7 +649,7 @@
   },
   "m_im1": {
     "title": "Immunity",
-    "description": "+3 Max Health. Enhanced immune system. The spore can't get a foothold in your bloodstream.",
+    "description": "+4% Magic Resist. Enhanced immune system. The spore can't get a foothold in your bloodstream.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -721,9 +666,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -731,7 +676,7 @@
   },
   "m_im2a": {
     "title": "Disease Resistant",
-    "description": "+5 Max Health. Your white blood cells are monsters themselves. Nothing foreign survives inside you.",
+    "description": "+5% Magic Resist. Your white blood cells are monsters themselves. Nothing foreign survives inside you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -748,9 +693,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -758,7 +703,7 @@
   },
   "m_im2b": {
     "title": "Adaptive Biology",
-    "description": "+2 Max Health, +1 Luck. Your body learns from every encounter. Even bad luck teaches your cells something.",
+    "description": "+3% Damage Resist. Your body learns from every encounter. Even bad luck teaches your cells something.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -775,17 +720,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -793,7 +730,7 @@
   },
   "m_im3aa": {
     "title": "Antibody Factory",
-    "description": "+7 Max Health. Your immune system mass-produces countermeasures. Every threat met and neutralized.",
+    "description": "+7% Magic Resist. Your immune system mass-produces countermeasures. Every threat met and neutralized.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -810,9 +747,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 7,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -820,7 +757,7 @@
   },
   "m_im3ab": {
     "title": "Mutant Resilience",
-    "description": "+4 Max Health, +0.1 Knockback Resistance. Your biology adapted to the apocalypse. Stronger, tougher, inhuman.",
+    "description": "+8% Natural Regen. 1 Knockback Resistance. Your biology adapted to the apocalypse. Stronger, tougher, inhuman.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -837,17 +774,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -855,7 +784,7 @@
   },
   "m_im3ba": {
     "title": "Lucky Survivor",
-    "description": "+2 Luck. You always find medicine when you need it. The universe owes you for all you've endured.",
+    "description": "+0.75 Luck. You always find medicine when you need it. The universe owes you for all you've endured.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -873,7 +802,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 2,
+          "value": 0.75,
           "operation": "addition"
         }
       }
@@ -882,7 +811,7 @@
   },
   "m_im3bb": {
     "title": "Phoenix Blood",
-    "description": "+4 Max Health, +1 Luck. Your blood contains the cure to things that shouldn't have cures. Lucky AND immortal.",
+    "description": "+3 Ghost Health, +6% Magic Resist. Your blood contains the cure to things that shouldn't have cures. Lucky AND immortal.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -899,17 +828,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 3.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -917,7 +846,7 @@
   },
   "m_rc1": {
     "title": "Recovery",
-    "description": "+3 Max Health. You bounce back from injuries that would hospitalize others. Built different.",
+    "description": "+5% Natural Regen. You bounce back from injuries that would hospitalize others. Built different.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -934,9 +863,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -944,7 +873,7 @@
   },
   "m_rc2a": {
     "title": "Rapid Healing",
-    "description": "+5 Max Health. Wounds close in hours, not days. Your metabolism is a furnace burning through damage.",
+    "description": "+7% Natural Regen. Wounds close in hours, not days. Your metabolism is a furnace burning through damage.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -961,9 +890,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -971,7 +900,7 @@
   },
   "m_rc2b": {
     "title": "Pain Management",
-    "description": "+2 Max Health, +0.01 Movement Speed. Control the pain, control the body. Keep moving regardless of wounds.",
+    "description": "+6% Healing Received. 01 Movement Speed. Control the pain, control the body. Keep moving regardless of wounds.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -988,17 +917,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1006,7 +927,7 @@
   },
   "m_rc3aa": {
     "title": "Regeneration Factor",
-    "description": "+8 Max Health. Your cells divide at superhuman rates. What kills others barely slows you down.",
+    "description": "+10% Natural Regen. Your cells divide at superhuman rates. What kills others barely slows you down.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1023,9 +944,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 8,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1033,7 +954,7 @@
   },
   "m_rc3ab": {
     "title": "Second Wind",
-    "description": "+4 Max Health, +0.012 Movement Speed. Hit the wall? Push through it. Your body finds reserves that don't exist.",
+    "description": "+2.5 Ghost Health. 012 Movement Speed. Hit the wall? Push through it. Your body finds reserves that don't exist.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1050,16 +971,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.5,
           "operation": "addition"
         }
       }
@@ -1068,7 +981,7 @@
   },
   "m_rc3ba": {
     "title": "Endorphin Rush",
-    "description": "+0.015 Movement Speed. Pain triggers speed. The worse you hurt, the faster you move. Biology's last defense.",
+    "description": "+8% Healing Received. 015 Movement Speed. Pain triggers speed. The worse you hurt, the faster you move. Biology's last defense.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1085,9 +998,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1095,7 +1008,7 @@
   },
   "m_rc3bb": {
     "title": "Undying Constitution",
-    "description": "+5 Max Health, +0.008 Movement Speed. Your body simply refuses to quit. Death gets tired of trying.",
+    "description": "+10% Natural Regen, +6% Overheal. 008 Movement Speed. Your body simply refuses to quit. Death gets tired of trying.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1112,16 +1025,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -1130,7 +1043,7 @@
   },
   "m_rs1": {
     "title": "Steady Stance",
-    "description": "+0.15 Knockback Resistance. Planted feet, steady hands. You don't flinch when the infected charge.",
+    "description": "+6% Knockback Resist. 15 Knockback Resistance. Planted feet, steady hands. You don't flinch when the infected charge.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1148,7 +1061,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -1157,7 +1070,7 @@
   },
   "m_rs2a": {
     "title": "Unshakeable",
-    "description": "+0.2 Knockback Resistance. Medical staff don't panic. You've seen worse in the field hospital  -  stay rooted.",
+    "description": "+8% Knockback Resist. 2 Knockback Resistance. Medical staff don't panic. You've seen worse in the field hospital  -  stay rooted.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1175,7 +1088,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
+          "value": 0.08,
           "operation": "addition"
         }
       }
@@ -1184,7 +1097,7 @@
   },
   "m_rs2b": {
     "title": "Reactive Guard",
-    "description": "+0.1 Knockback Resistance, +3 Max Health. Absorb impact, heal damage. A self-repairing wall.",
+    "description": "+3% Ranged Resist. 1 Knockback Resistance, +3 Max Health. Absorb impact, heal damage. A self-repairing wall.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1201,17 +1114,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1219,7 +1124,7 @@
   },
   "m_rs3aa": {
     "title": "Immovable Object",
-    "description": "+0.3 Knockback Resistance. You ARE the rallying point. The squad forms up behind you because nothing moves you.",
+    "description": "+10% Knockback Resist. 3 Knockback Resistance. You ARE the rallying point. The squad forms up behind you because nothing moves you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1237,7 +1142,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.3,
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -1246,7 +1151,7 @@
   },
   "m_rs3ab": {
     "title": "Fortress Medic",
-    "description": "+0.15 Knockback Resistance, +4 Max Health. Rooted deep with vitality to spare. The anchor of any team.",
+    "description": "+5% Ranged Resist. 15 Knockback Resistance, +4 Max Health. Rooted deep with vitality to spare. The anchor of any team.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1263,17 +1168,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1281,7 +1178,7 @@
   },
   "m_rs3ba": {
     "title": "Regenerative Tank",
-    "description": "+6 Max Health. Your body regenerates so fast that what pushes you back just fuels more growth.",
+    "description": "+5% Overheal. Your body regenerates so fast that what pushes you back just fuels more growth.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1298,8 +1195,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -1308,7 +1205,7 @@
   },
   "m_rs3bb": {
     "title": "Living Barricade",
-    "description": "+4 Max Health, +0.15 Knockback Resistance. Part healer, part wall. The infected pile up against you uselessly.",
+    "description": "+5% Ranged Resist, +1.5 Armor. 15 Knockback Resistance. Part healer, part wall. The infected pile up against you uselessly.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1325,16 +1222,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1343,7 +1240,7 @@
   },
   "m_sr1": {
     "title": "Swift Response",
-    "description": "+0.01 Movement Speed. Every second counts in triage. You sprint to the wounded before they bleed out.",
+    "description": "+3% Sprint Speed. 01 Movement Speed. Every second counts in triage. You sprint to the wounded before they bleed out.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1360,9 +1257,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1370,7 +1267,7 @@
   },
   "m_sr2a": {
     "title": "Emergency Sprint",
-    "description": "+0.015 Movement Speed. Adrenaline-fueled bursts carry you across the battlefield in heartbeats.",
+    "description": "+4% Sprint Speed. 015 Movement Speed. Adrenaline-fueled bursts carry you across the battlefield in heartbeats.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1387,9 +1284,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1397,7 +1294,7 @@
   },
   "m_sr2b": {
     "title": "Nimble Healer",
-    "description": "+0.008 Movement Speed, +3 Max Health. Fast enough to dodge, tough enough to take a hit. Perfect field medic.",
+    "description": "+6% Stamina. 008 Movement Speed, +3 Max Health. Fast enough to dodge, tough enough to take a hit. Perfect field medic.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1414,17 +1311,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1432,7 +1321,7 @@
   },
   "m_sr3aa": {
     "title": "First Responder",
-    "description": "+0.02 Movement Speed. You arrive before the screaming stops. Speed saves more lives than any drug.",
+    "description": "+5% Sprint Speed. 02 Movement Speed. You arrive before the screaming stops. Speed saves more lives than any drug.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1449,9 +1338,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.02,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1459,7 +1348,7 @@
   },
   "m_sr3ab": {
     "title": "Ambulance",
-    "description": "+0.012 Movement Speed, +4 Max Health. Mobile medical unit. You carry the hospital on your back at full sprint.",
+    "description": "+5% Gun Move Speed. 012 Movement Speed, +4 Max Health. Mobile medical unit. You carry the hospital on your back at full sprint.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1476,17 +1365,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1494,7 +1375,7 @@
   },
   "m_sr3ba": {
     "title": "Trauma Response",
-    "description": "+5 Max Health. Your body learned to prepare for damage before it arrives. Pre-emptive resilience.",
+    "description": "+8% Use/Consume Speed. Your body learned to prepare for damage before it arrives. Pre-emptive resilience.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1511,9 +1392,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1521,7 +1402,7 @@
   },
   "m_sr3bb": {
     "title": "Field Marathon",
-    "description": "+0.01 Movement Speed, +3 Max Health. Run all day carrying wounded. Your endurance is legend among survivors.",
+    "description": "+5% Sprint Speed, +8% Stamina. 01 Movement Speed, +3 Max Health. Run all day carrying wounded. Your endurance is legend among survivors.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1538,17 +1419,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1556,7 +1437,7 @@
   },
   "m_tg1": {
     "title": "Toughness",
-    "description": "+4 Max Health. Dense bones and thick skin. You take hits like a heavy bag  -  and hit back.",
+    "description": "+1 Armor. Dense bones and thick skin. You take hits like a heavy bag  -  and hit back.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1573,8 +1454,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1583,7 +1464,7 @@
   },
   "m_tg2a": {
     "title": "Unbreakable",
-    "description": "+6 Max Health. What doesn't kill you makes you harder. And nothing has killed you yet.",
+    "description": "+1 Armor Toughness. What doesn't kill you makes you harder. And nothing has killed you yet.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1600,8 +1481,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1610,7 +1491,7 @@
   },
   "m_tg2b": {
     "title": "Flexible Frame",
-    "description": "+2 Max Health, +0.008 Movement Speed, +0.1 Knockback Resistance. Bend don't break. Absorb, redirect, survive.",
+    "description": "+3% Melee Resist. 008 Movement Speed, +0.1 Knockback Resistance. Bend don't break. Absorb, redirect, survive.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1627,25 +1508,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1653,7 +1518,7 @@
   },
   "m_tg3aa": {
     "title": "Adamantine Body",
-    "description": "+8 Max Health. Your body density rivals steel. The infected shatter their own fists punching you.",
+    "description": "+1.5 Armor Toughness. Your body density rivals steel. The infected shatter their own fists punching you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1670,8 +1535,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 8,
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1680,7 +1545,7 @@
   },
   "m_tg3ab": {
     "title": "Vitality Engine",
-    "description": "+5 Max Health, +0.1 Knockback Resistance. A biological powerplant. Energy to heal, mass to absorb.",
+    "description": "+6% Healing. 1 Knockback Resistance. A biological powerplant. Energy to heal, mass to absorb.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1697,17 +1562,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1715,7 +1572,7 @@
   },
   "m_tg3ba": {
     "title": "Natural Armor",
-    "description": "+0.2 Knockback Resistance. Your body grew its own protection. Calcium deposits harder than any plate carrier.",
+    "description": "+2 Armor. 2 Knockback Resistance. Your body grew its own protection. Calcium deposits harder than any plate carrier.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1732,8 +1589,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -1742,7 +1599,7 @@
   },
   "m_tg3bb": {
     "title": "Living Fortress",
-    "description": "+4 Max Health, +0.15 Knockback Resistance. The ultimate medic tank. Unkillable, unmovable, unstoppable.",
+    "description": "+2 Armor, +4% Melee Resist. 15 Knockback Resistance. The ultimate medic tank. Unkillable, unmovable, unstoppable.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1759,17 +1616,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1777,7 +1634,7 @@
   },
   "m_tr1": {
     "title": "Triage",
-    "description": "+3 Max Health. First rule of field medicine: keep yourself alive so you can keep others alive.",
+    "description": "+6% Use/Consume Speed. First rule of field medicine: keep yourself alive so you can keep others alive.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1794,9 +1651,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1804,7 +1661,7 @@
   },
   "m_tr2a": {
     "title": "Emergency Protocol",
-    "description": "+5 Max Health. When vitals crash, your training takes over. Body stabilizes through pure medical instinct.",
+    "description": "+4% Cooldown Reduction. When vitals crash, your training takes over. Body stabilizes through pure medical instinct.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1821,8 +1678,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -1831,7 +1688,7 @@
   },
   "m_tr2b": {
     "title": "Quick Patch",
-    "description": "+2 Max Health, +0.2 Attack Speed. Patch wounds in combat. Fast hands save lives  -  including your own.",
+    "description": "+8% Use/Consume Speed. 2 Attack Speed. Patch wounds in combat. Fast hands save lives  -  including your own.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1848,17 +1705,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1866,7 +1715,7 @@
   },
   "m_tr3aa": {
     "title": "Critical Care",
-    "description": "+7 Max Health. You stabilize the unstabilizable. Death has to work harder when you're around.",
+    "description": "+7% Healing. You stabilize the unstabilizable. Death has to work harder when you're around.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1883,9 +1732,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 7,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1893,7 +1742,7 @@
   },
   "m_tr3ab": {
     "title": "Adrenaline Surge",
-    "description": "+4 Max Health, +0.01 Movement Speed. Emergency hormones flood your system. Faster, stronger, harder to kill.",
+    "description": "+6% Cooldown Reduction. 01 Movement Speed. Emergency hormones flood your system. Faster, stronger, harder to kill.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1910,16 +1759,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -1928,7 +1769,7 @@
   },
   "m_tr3ba": {
     "title": "Surgical Speed",
-    "description": "+0.4 Attack Speed. Your hands move with surgical precision at inhuman speed. Scalpel or machete  -  same technique.",
+    "description": "+10% Use/Consume Speed. 4 Attack Speed. Your hands move with surgical precision at inhuman speed. Scalpel or machete  -  same technique.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1945,9 +1786,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1955,7 +1796,7 @@
   },
   "m_tr3bb": {
     "title": "Combat Surgeon",
-    "description": "+3 Max Health, +0.3 Attack Speed. Operate under fire. Stitch wounds between swings. The ultimate field medic.",
+    "description": "+8% Healing, +8% Use/Consume Speed. 3 Attack Speed. Operate under fire. Stitch wounds between swings. The ultimate field medic.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1972,17 +1813,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:healing",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1990,7 +1831,7 @@
   },
   "m_vt1": {
     "title": "Healthy Body",
-    "description": "+4 Max Health. Clean living in a dirty world. You take care of yourself when nobody else will.",
+    "description": "+2 Max Health. Clean living in a dirty world. You take care of yourself when nobody else will.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2008,7 +1849,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -2017,7 +1858,7 @@
   },
   "m_vt2a": {
     "title": "Peak Condition",
-    "description": "+6 Max Health. Your body is a temple built for survival. Every organ optimized, every system tuned.",
+    "description": "+2 Max Health. Your body is a temple built for survival. Every organ optimized, every system tuned.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2035,7 +1876,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -2044,7 +1885,7 @@
   },
   "m_vt2b": {
     "title": "Balanced Vitality",
-    "description": "+3 Max Health, +0.008 Movement Speed. Health AND agility. The best medics arrive fast and stay standing.",
+    "description": "+4% Overheal. 008 Movement Speed. Health AND agility. The best medics arrive fast and stay standing.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2061,16 +1902,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -2079,7 +1912,7 @@
   },
   "m_vt3aa": {
     "title": "Pinnacle",
-    "description": "+8 Max Health. Medical knowledge turned inward. You've engineered your own body beyond natural limits.",
+    "description": "+2 Max Health. Medical knowledge turned inward. You've engineered your own body beyond natural limits.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2097,7 +1930,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 8,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -2106,7 +1939,7 @@
   },
   "m_vt3ab": {
     "title": "Cardiovascular Elite",
-    "description": "+4 Max Health, +0.01 Movement Speed. A heart that won't quit and legs that carry you through hell.",
+    "description": "+8% Stamina. 01 Movement Speed. A heart that won't quit and legs that carry you through hell.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2123,17 +1956,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -2141,7 +1966,7 @@
   },
   "m_vt3ba": {
     "title": "Iron Blood",
-    "description": "+0.15 Knockback Resistance. Fortified circulatory system. Impacts that stagger others barely register.",
+    "description": "+2.5 Ghost Health. 15 Knockback Resistance. Fortified circulatory system. Impacts that stagger others barely register.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2158,8 +1983,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.5,
           "operation": "addition"
         }
       }
@@ -2168,7 +1993,7 @@
   },
   "m_vt3bb": {
     "title": "Bio-Fortress",
-    "description": "+4 Max Health, +0.1 Knockback Resistance. Your biology is a fortress. Pathogens bounce off, impacts absorbed.",
+    "description": "+2 Max Health, +6% Overheal. 1 Knockback Resistance. Your biology is a fortress. Pathogens bounce off, impacts absorbed.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2186,15 +2011,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "value": 2.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.06,
           "operation": "addition"
         }
       }

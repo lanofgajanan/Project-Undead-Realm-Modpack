@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "undead_realm_ballistics:cash"
+    }
+  },
+  "result": {
+    "id": "undead_realm_ballistics:cash_bundle",
+    "count": 1
+  }
+}

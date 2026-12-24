@@ -1,0 +1,19 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "priority": 10,
+      "spawn_requirements": {
+        "rules": [
+          {
+            "type": "enhancedcelestials2core:valid_moon_phase",
+            "settings": {
+              "valid_moon_phases": []
+            }
+          }
+        ],
+        "weight": 0
+      }
+    }
+  },
+  "lunar_event": "enhancedcelestials2defaultlunarevents:blood_moon"
+}

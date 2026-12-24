@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:coal_coke",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:coal_coke",
+      "required": false
+    }
+  ]
+}

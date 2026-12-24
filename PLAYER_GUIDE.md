@@ -1,355 +1,312 @@
 # THE UNDEAD REALM — Player Guide
 
+## Welcome to the End of the World
+
+You wake up in a world overrun by parasitic infection. Cities are ruins. The dead walk. The living are scarce. Your only options: adapt, fight, and survive.
+
+---
+
 ## Getting Started
 
-When you spawn into the world, you'll receive a basic **Drifter Kit** (wooden tools, bread). Open the **Skills Menu** by pressing **K** to choose your class and start building your character.
+### Your First Minutes
+1. You spawn as a **Drifter** — no class, basic gear
+2. Kill your first mob to start earning skill points
+3. Open the **Skills screen** (keybind in controls) to see the skill tree
+4. Pick a class from the center hub — this is PERMANENT
+
+### The Skill Tree
+- One massive tree visible from the start
+- **Center**: Class selection (8 options around a star)
+- **Remnant branch** (right side): General buffs anyone can unlock
+- **Class branches**: Extend outward from your chosen class pick
 
 ---
 
-## Time & Day Cycle
+## Classes
 
-The day/night cycle in The Undead Realm is **not standard Minecraft**.
+You can only pick ONE class. Choose wisely.
 
-| Phase | Duration | Total |
-|-------|----------|-------|
-| Daytime | 30 minutes (real time) | |
-| Nighttime | 30 minutes (real time) | |
-| **Full Day** | **1 hour (real time)** | 72,000 ticks |
-
-Nights are just as long as days. Prepare accordingly — you'll spend half your time in darkness. Stock up on ammo, torches, and food before sunset.
-
----
-
-## Seasons (Ecliptic Seasons)
-
-The world has a **full 4-season cycle** that affects gameplay:
-
-### Season Calendar
-
-| Season | Duration | Effect |
-|--------|----------|--------|
-| **Spring** | 18 MC days (~18 hours) | Normal days, crops grow normally |
-| **Summer** | 18 MC days (~18 hours) | Longer days, shorter nights. Heatstroke in hot biomes at noon |
-| **Autumn** | 18 MC days (~18 hours) | Days get shorter, leaves change |
-| **Winter** | 18 MC days (~18 hours) | Short days, long nights. Snow covers the world |
-
-Each season has 6 Solar Terms (3 MC days each). You'll get a chat notification when the term changes.
-
-### How Seasons Affect You
-
-- **Crops**: Plants only grow in their compatible seasons. Bone meal can fail if the season is wrong
-- **Daylight**: Summer has up to 15,000 ticks of daylight, Winter drops to 9,000
-- **Snow**: Visual snow covers blocks in Winter, even in normally warm biomes
-- **Weather**: Rain is more frequent in certain seasons
-- **Greenhouses**: Build enclosed glass structures to grow crops year-round
-
-### Building a Greenhouse
-
-If you want crops in the wrong season, build a greenhouse:
-- Enclosed glass/solid block structure (max 32x32x10)
-- Use a **Humidifier** block to control internal humidity
-- Use a **Season Core** block (15-block radius) to override seasonal restrictions
+| Class | Specialty | Starter Kit |
+|-------|-----------|-------------|
+| **Gunner** | Firearms expert. Gun damage, recoil control, reload speed | M700 sniper + Glock 17 + ammo |
+| **Brawler** | Melee monster. Attack damage, attack speed, tankiness | Shotgun + Iron sword + Iron armor |
+| **Technician** | Engineer. Mining speed, luck, crafting bonuses | Uzi + Pickaxe + IE Hammer + materials |
+| **Medic** | Healer tank. Massive health pool | MP5 + Golden apples + Healing potions |
+| **Ghost** | Stealth assassin. Speed and dagger damage | M1911 + Iron dagger + Night vision |
+| **Chemist** | Poison specialist. Brewing and DoT | Rhino 357 + Brewing stand + Bottles |
+| **Recon** | Scout/sniper. Mobility and precision | M700 + Uzi + Elytra + Slow falling |
+| **Breacher** | Demolitions. Explosives and heavy armor | Shotgun + M1911 + TNT + Iron armor |
 
 ---
 
-## Temperature & Thirst (Tough As Nails)
+## Combat System
 
-### Thirst
+### Guns (TACZ)
+- Guns deal projectile damage with penetration and headshot multipliers
+- Different calibers are effective against different enemy tiers
+- Ammo is scarce — make every round count
+- Heavier guns slow you down
 
-You have a **thirst bar** alongside hunger. It depletes as you move and fight.
+### Melee
+- Melee weapons deal bonus damage against infected
+- Higher tier melee = more damage multiplier
+- Brawler class gets the biggest melee buffs
+- Melee ALWAYS works against any enemy (no armor blocking)
 
-- **Hand drinking**: Right-click water sources to drink (restores 3 thirst)
-- **Canteen**: Craftable container to carry water
-- **When thirsty**: You can't sprint, and health won't regenerate
-- Purified water is better — dirty water can give negative effects
+### Armor Penetration
+- Infected have armor that can BLOCK bullets entirely
+- Small caliber guns (pistols) are useless against evolved infected
+- You need rifles for hyper-evolved, and anti-materiel rounds for bosses
+- Explosives bypass all armor
+
+### Enemy Tiers
+| Tier | Examples | What Hurts Them |
+|------|---------|-----------------|
+| Fodder | Inf. Human, Drowned | Anything |
+| Evolved | Knight, Howler, Slasher | Pistols+, all melee |
+| Hyper | Brute, Wendigo, Ogre | Rifles+, iron melee+ |
+| Calamity | Sieger, Hohlfresser, Howitzer | AP sniper, netherite melee, explosives |
+
+---
+
+## Survival
+
+### Thirst (Tough As Nails)
+- You get thirsty over time
+- Being thirsty prevents sprinting and health regen
+- Drink from water sources by hand (or use a canteen)
+- Thirst drains slowly — not a major threat
 
 ### Temperature
+- Extreme heat/cold damages you after ~2 minutes exposure
+- Respawn gives 90 seconds of temperature immunity
+- Find shelter, wear appropriate gear, or craft heating/cooling items
 
-Your body temperature matters. Extreme heat or cold will damage you.
+### Food Spoilage
+- Food rots over time (about 2 in-game days for most food)
+- Store food underground for slower spoilage
+- Summer makes food rot faster, winter preserves it
+- Golden apples never spoil
 
-- **Biome-based**: Deserts are hot, tundras are cold
-- **Altitude**: High up = colder, deep underground = warmer
-- **Season-linked**: Winter makes everything colder, Summer adds heatstroke
-- **Armor**: Wearing armor affects temperature (leather = warm, iron = cold)
-- **Climate Clemency**: After respawning, you get ~15 minutes of temperature immunity
-
-**Tips:**
-- Carry a campfire or torch for warmth in Winter
-- Don't wear heavy armor in the Desert during Summer
-- Build shelter — being indoors moderates temperature
-
----
-
-## Food Spoiling
-
-Food has a **spoil timer**. Raw meat and cooked food will rot over time. Check item tooltips for spoil time remaining.
-
-- **Cooked food**: Lasts longer than raw
-- **Dried/preserved food**: Lasts the longest (Farmers Delight recipes)
-- **Storage**: Keep food in cold areas to slow spoiling (ice nearby helps)
+### Seasons (Ecliptic Seasons)
+- Full year = ~72 hours of gameplay
+- Spring: crops grow well
+- Summer: hot, food spoils fast, long days
+- Autumn: mild
+- Winter: cold, short days, snow
 
 ---
 
-## Guns & Combat (TACZ)
+## The Infected (Spore Mod)
 
-### Gun Basics
+### How They Work
+- Vanilla zombies get converted into Spore infected
+- Infected evolve over time by killing things
+- After enough kills, basic infected transform into evolved forms
+- Evolved infected can further become hyper-evolved
+- A Hivemind can form and start coordinating raids
 
+### Progression (Slowed for Balance)
+- Evolution takes 10 minutes + 3 kills minimum
+- Hyper evolution needs 15 kills
+- Calamities require 200 biomass to summon
+- Raids happen infrequently (1.5% chance per check)
+
+### Raid System
+- **Level 1**: Basic infected swarm
+- **Level 2**: Mixed evolved + basic
+- **Level 3**: Full evolved + hyper evolved + specials
+- Survive the raid for valuable Spore crafting materials
+
+### Boss Fights (Calamities)
+- Sieger: 450 HP, 25 armor, 70 damage cap per hit
+- Hohlfresser: 375 HP, 25 armor, 50 damage cap
+- Howitzer: 750 HP, ranged + melee, drops bombs
+- These are TEAM fights — coordinate with friends or use explosives
+
+---
+
+## Day/Night Cycle
+
+- One Minecraft day = **1 real hour**
+- Daytime: 30 minutes (safe-ish, Spore doesn't spawn)
+- Nighttime: 30 minutes (infected spawn, raids can happen)
+- Blood Moons happen randomly — massive horde spawns
+
+---
+
+## Base Building
+
+### Key Mods
+- **Immersive Engineering** — generators, machines, wires
+- **Create** — automation, conveyors, mechanical power
+- **TFMG** — oil refining, industrial processing
+- **SecurityCraft** — reinforced blocks, cameras, mines
+
+### Tips
+- Build underground for food preservation bonus
+- SecurityCraft reinforced blocks resist Spore block infection
+- Use the Cryogenic Machine (Spore) to cleanse infected blocks
+- Iron Golems get corrupted by Spore (70% chance) — use SecurityCraft instead
+
+---
+
+## Multiplayer
+
+- **Voice Chat**: Built-in proximity voice chat
+- **Teams**: FTB Teams for team management
+- **Corpse System**: Your body stays where you died (never despawns, anyone can loot)
+- **Sleeping**: Only one player needs to sleep (percentage system)
+
+---
+
+## Tips for Survival
+
+1. **Kill your first zombie immediately** — you need skill points to pick a class
+2. **Pick your class early** — the starter kit is crucial for early survival
+3. **Conserve ammo** — melee is free, bullets aren't
+4. **Don't fight evolved infected with pistols** — they literally bounce off
+5. **Night is dangerous** — have a shelter ready by the 30 minute mark
+6. **Spore structures appear naturally** — biomass towers, hospitals, prisons contain loot
+7. **Craft Spore bio-weapons** — they're some of the strongest melee in the game
+8. **Blood Moons are death** — if you see red, get inside
+9. **Temperature is forgiving** — you have 2 minutes before taking damage
+10. **Food lasts longer underground** — build your storage below Y=53
+
+---
+
+## Controls Quick Reference (Pre-Sorted in v1.2.1)
+
+### Combat & TaCZ Firearms
 | Action | Key |
 |--------|-----|
-| Aim Down Sights | Right Click (hold) |
-| Fire | Left Click |
-| Reload | R |
-| Switch Fire Mode | B (SEMI/AUTO/BURST) |
-| Inspect Weapon | ? |
+| Shoot / Aim | Left Click / Right Click |
+| Reload / Unload | `R` / `Alt + R` |
+| Fire Select | `G` |
+| Inspect Gun | `H` |
+| Gun Refit (Attachments) | `Z` |
+| Gun Melee | `V` |
+| Crawl / Sit | `C` / `Alt + C` |
+| TaCZ Interact | `Mouse 4` |
+| Zoom (Ok Zoomer) | `Mouse 5` |
+| TaCZ Config | `Alt + T` |
+| Reload Shaders (Iris) | `Ctrl + R` |
 
-### Getting Guns
+### Skills, Gear, Teams & Storage
+| Action | Key |
+|--------|-----|
+| Skills Tree | `K` |
+| Open Backpack | `B` |
+| Backpack Inv. Interact | `Shift + B` |
+| Toggle Backpack Upgrades 1/2 | `Alt + Z` / `Alt + X` |
+| Curios Slots | `I` |
+| FTB Teams GUI | `O` |
+| Corpse Death History | `Alt + U` |
+| Toggle TrashSlot | `Shift + T` |
+| Transfer To Storage / Inv | `[` / `]` |
 
-There are several ways to obtain firearms:
+### Map & Waypoints (Xaero's)
+| Action | Key |
+|--------|-----|
+| World Map | `M` |
+| Waypoints | `U` |
+| New Waypoint | `Alt + B` |
+| Instant Waypoint | `Numpad +` |
+| Enlarge Minimap | `J` |
+| Minimap / World Map Settings | `Y` / `Alt + M` |
 
-1. **Class starter kit** — your first gun, given when you choose a class
-2. **Loot chests** — guns spawn in structure chests (tiered by difficulty)
-3. **Villager trades** — Weaponsmiths sell guns and ammo, Armorers sell attachments
-4. **Wandering Trader** — sells ammo (always), rare guns, and vehicle crates
-5. **Gun Smith Table** — craft guns using materials at the TACZ workbench
+### Simple Voice Chat
+| Action | Key |
+|--------|-----|
+| Mute Microphone | `N` |
+| Disable Voice Chat | `Alt + N` |
+| Voice Chat Menu | `Alt + V` |
+| Voice Chat Group | `Alt + G` |
 
-### Loot Chest Tiers
-
-| Chest Location | What You'll Find |
-|----------------|-----------------|
-| **Villages, Mineshafts** | Pistols, shotguns, basic ammo, grips, red dot sights |
-| **Dungeons, Pyramids, Temples** | SMGs, more ammo types, scopes, stocks, ext mags |
-| **Strongholds, Mansions, End Cities** | Rifles (40% chance), silencers, ammo mods (ultra rare) |
-
-### Ammo in Loot
-
-Ammo always spawns alongside guns. Higher tier chests give more and better ammo. Common ammo types in loot: 9mm, .45 ACP, 12g shells, .357 Mag, .308, 5.56x45.
-
-### Attachments
-
-Find or buy attachments to upgrade your guns:
-
-| Tier | Examples | Where to Find |
-|------|----------|---------------|
-| Common | Grips, red dots (Coyote, T1, T2) | Village chests, Armorer Lv1-2 |
-| Uncommon | ACOG, LPVO scope, stocks, ext mags | Dungeon chests, Armorer Lv3 |
-| Rare | Silencers (Wraith, Phantom, etc.) | Stronghold chests, Armorer Lv4 |
-| Ultra Rare | Ammo mods (FMJ, HP, HE, Incendiary, Slug) | End city chests, Armorer Lv5 |
-
----
-
-## Villager Trading
-
-### Weaponsmith (Sells Guns & Ammo)
-
-| Level | What They Sell | Cost |
-|-------|---------------|------|
-| 1 | 9mm, 12g, .45 ACP, .357 Mag ammo | 2-3 emeralds |
-| 2 | .308 ammo, bulk 9mm, Glock 17 | 4-12 emeralds |
-| 3 | DB Short, M870, 5.56 ammo, 12g bulk | 5-16 emeralds |
-| 4 | UZI, MP5, 7.62 ammo, 5.56 bulk | 6-28 emeralds |
-| 5 | AK47, M4A1, premium ammo | 8-52 emeralds |
-
-### Armorer (Sells Attachments)
-
-| Level | What They Sell | Cost |
-|-------|---------------|------|
-| 1 | Grips (Vertical, TD) | 6 emeralds |
-| 2 | Red dots (Coyote, T2), Extended Mag | 8-10 emeralds |
-| 3 | ACOG, LPVO scope, MOE stock | 12-14 emeralds |
-| 4 | Silencers (Wraith, Phantom), SBA3 stock | 16-24 emeralds |
-| 5 | Ammo mods (FMJ, HP, HE) — 1 per restock | 36-44 emeralds |
-
-### Wandering Trader
-
-The wandering trader **always** carries ammo deals (cheap bulk ammo for 3-6 emeralds). They also sell:
-- Pistols (CZ75, M9A4) — 16-18 emeralds
-- Rare guns (P90, Vector45, SPAS-12) — 32-40 emeralds
-- Silencers and ammo mods — 28-48 emeralds
-- **Vehicle crates** (Toyota Pickup, Truck) — 64 emeralds
+### Vehicles, Aircraft & Tech
+| Action | Key |
+|--------|-----|
+| Aircraft Boost / Dismount | `X` / `Shift + X` |
+| Aircraft Free Look | `Left Alt` |
+| TFMG Engine Start | `Alt + I` |
+| TFMG Shift Up / Down | `Up` / `Down` |
+| TFMG Custom Button | `Ctrl + B` |
+| Immersive Machinery Action | `Alt + H` |
+| IP Projector Flip | `Alt + P` |
+| Create/Simulated Rotate Mode | `Alt + Tab` |
+| SBW Free Cam / Decoy / Unload | `Ctrl + C` / `Shift + V` / `Shift + U` |
+| SBW Thermal / Tow / Loiter / Seek | `Alt + K` / `Alt + Y` / `Alt + J` / `Ctrl + X` |
 
 ---
 
-## Vehicles (Superb Warfare)
+## Mod List (Key Mods)
 
-Land vehicles are available from the Wandering Trader or crafted at the Vehicle Assembly Table.
-
-| Vehicle | Cost (Trader) | Notes |
-|---------|---------------|-------|
-| Toyota Pickup (Sodayo) | 64 emeralds | Fast land transport, seats 2 |
-| Truck | 64 emeralds | Slower, more durable, seats 4 |
-
-**Using vehicles:**
-- Place the crate on the ground and right-click to deploy
-- Use a **Crowbar** to pick up/move vehicles
-- Vehicles take damage and can be destroyed
-- Use the **Repair Tool** to fix damaged vehicles
-
----
-
-## Pillager Raids
-
-Pillagers in The Undead Realm carry **TACZ firearms** instead of crossbows. They're armed with:
-- Pistols (Glock, M1911, P320, Taurus, Rhino)
-- Shotguns (DB Short, DB Long, M870)
-- SMGs (UZI)
-- Rifles (AK47, RPK, Kar98)
-- Lever/Bolt actions (Springfield 1873)
-
-They will NOT carry high-tier weapons like snipers, SCARs, or explosives. Still dangerous in groups — take cover and use range to your advantage.
+- **Spore** — Fungal infection zombie system
+- **TACZ** — Realistic firearms
+- **Pufferfish's Skills** — RPG class/skill system
+- **Tough As Nails** — Thirst and temperature
+- **Ecliptic Seasons** — Seasonal cycle
+- **Food Spoil** — Food decay
+- **Create** — Mechanical automation
+- **Immersive Engineering** — Industrial machines
+- **Better Combat** — Enhanced melee
+- **Better Weaponry** — Daggers, halberds, maces
+- **Enhanced Celestials** — Blood moons
+- **The Lost City** — Ruined city worldgen
+- **Terralith + Tectonic** — Enhanced terrain
+- **Distant Horizons** — LOD rendering
 
 ---
 
-## Saturday Blood Moon Siege
-
-**Every real-life Saturday between 6 PM and 9 PM**, a special event triggers:
-
-### The Raid Sequence
-
-| MC Night | Event | Difficulty |
-|----------|-------|------------|
-| 1 | **Spore Raid** — Mid-tier infected swarm (Howler, Knight, Brute, Slasher) | Medium |
-| 2 | **Spore Raid** — Hard-tier infected assault (Griefer, Volatile, Leaper, Stalker, Bloater) | Hard |
-| 3 | **Pillager Raid** — Full vanilla raid triggered at your location | Hard |
-| 4 | **Pillager Raid** — Another full raid, then siege ends | Hard |
-
-### Tips for Blood Moon
-
-- Spore and Pillager raids NEVER happen on the same night (no friendly fire chaos)
-- Build defenses before Saturday — walls, turrets, chokepoints
-- Stock up on ammo and healing items
-- The siege only activates if you're online during the window
-- You'll see red chat messages announcing each wave
+*Good luck, Drifter. The world already ended. What happens next is up to you.*
 
 ---
 
-## Gun Penetration System
+## Server Systems & Commands (v1.2.0)
 
-Not all guns can damage all enemies. The Spore infection creates biological armor that resists weak firearms.
+### Supply Radio (Black Market Terminal)
+- **5 Channels** (`Sneak + Right-click` empty-handed to cycle channels 1–5):
+  1. Arms & Ammo (all sold guns come loaded with 1 full magazine)
+  2. Attachments & FMJ / HP / HE / I ammo mods
+  3. Medic, Food & Defense
+  4. Industrial, Oil & Vehicles
+  5. Salvage & Cash Exchange
+- **Gun Appraisal & Buyback:** Hold any TaCZ gun and `Right-click` the radio to appraise. `Sneak + Right-click` **twice within 5 seconds** to confirm the sale. Guns with installed attachments are locked from sale as a safety guard.
 
-### How It Works
+### Ballistics Manual
+- Starter kits include a Ballistics Manual (or craft one with rotten flesh / mutated fiber / biomass + any bullet + book).
+- **Right-click** anytime to inspect live base damage, AP values, and armor tiers across all 70 TaCZ guns.
 
-TACZ guns have an **armor_ignore** stat that determines penetration. Mobs with high armor reduce incoming bullet damage. If the result is too low, the bullet is **deflected** (zero damage).
+### Community Goals & Chapters
+- `/goal` — Check the active shared server goal (alternates Combat Purges & Supply Drives).
+- `/goal donate` — Donate held Steel/Brass ingots, Oil/Fuel buckets (empty bucket returned!), or Medkits during Supply Drives.
+- `/realmhall` — View the Calamity First-Kill Hall of Fame, Blood Moon Survivors, and Top Contributors.
 
-You'll see a red **[DEFLECTED]** message in chat when your weapon can't penetrate.
+### Orbital Bio-Satellite
+- `/bio-satellite` — View build progress or run a live Spore telemetry scan (DEFCON 5→1, Hiveminds, Calamities, Mound maturity %, approximate Hotspot sector).
+- `/bio-satellite donate` — Contribute Steel/Heavy Plate/Sturdy Sheets, Electronics, refined fuel buckets, rare Spore organs, or Cash Stacks.
 
-### What Penetrates What
+### Black Market Orbital Relay
+- `/relay` / `/relay donate` — Build the relay to unlock permanent `-10%` Supply Radio BUY discount, `+20%` Gun Buyback bonus, and daily `/resupply`.
+- `/resupply` — Claim a daily drop (2x Medkits, 2x Purified Water, 1x Armor Plate, +1 full magazine matching your held/hotbar TaCZ gun).
 
-| Enemy Tier | Examples | What Works | What Doesn't |
-|-----------|----------|------------|--------------|
-| **Fodder** (Tier 0-1) | Infected humans, Howlers | Everything | Nothing blocked |
-| **Hyper Evolved** (Tier 2) | Brute, Ogre, Wendigo | Rifles, SMGs, high-cal pistols | Glock, M9A4, CZ75 |
-| **Experiments** (Tier 3) | Proto Hivemind, Construct | Battle rifles, snipers, AP pistols | Basic SMGs, weak rifles |
-| **Calamities** (Tier 4) | Sieger, Hohlfresser, Leviathan | Snipers, battle rifles, P90, Deagle+, FMJ ammo | Most pistols, SMGs, assault rifles |
+### Co-op Outpost Communication Towers
+- `/tower setup <Name>` — Deploy a 300m radar dome (108 Cash, includes 24h starter fuel). Max 1/player, 6 server-wide, ≥400m apart.
+- `/tower fuel [Name]` — Refuel with held Diesel/Gasoline/Biodiesel/Kerosene bucket (`24h` per bucket, max 7 buckets / 168h, returns empty bucket).
+- `/tower scan [Name]` — Count Spore infected inside the tower area by tier + nearest major threat bearing.
+- `/tower list` — List all towers, fuel timers, and status.
+- `/tower mute` — Toggle minor cluster alerts (Calamity/Raid alerts always stay ON).
+- `/tower remove <Name>` — Decommission your tower (50% Cash refund).
 
-### Tips for Fighting Tough Enemies
+### Squad Tools & Daily Contracts
+- `/sos` — Fire a red distress flare and broadcast HP + coordinates/bearing to squadmates.
+- `/ping [label]` — Drop a tactical rally ping for your team.
+- `/lastdeath` — Show distance/bearing to your last body location.
+- `/contract` — Take or check your daily personal contract (up to 3/day IST; rewards Cash + Tower bonus + ammo mag).
+- `/stats` — Check your Survivor Service Record and Rank.
+- `/sitrep` — Unified dashboard (Chapter, Goal, Bio-Sat, Relay/resupply readiness, Towers, next Blood Moon).
 
-- **Use FMJ ammo** — equip the FMJ attachment to boost penetration (lets rifles damage Calamities)
-- **Snipers always work** — M700, Kar98, AWP, M95, M107 penetrate everything
-- **Battle rifles are reliable** — SCAR-H, HK G3, FN FAL, MK14 handle most threats
-- **P90 is special** — its 5.7x28mm round has exceptional armor penetration
-- **Melee ALWAYS works** — regardless of gun penetration, melee weapons damage everything with bonus multipliers
-- **Explosives bypass everything** — RPG-7, M320, TNT ignore armor entirely
+### Scheduled Blood Moon Siege
+- Random Enhanced Celestials Blood Moons are disabled.
+- Server-wide Blood Moon Sieges run on **Saturdays 18:00–22:00 IST** (survive + hit the kill threshold for Dawn Siege Rewards).
 
-### Melee Bonus Damage
-
-Melee weapons get bonus damage against all Spore infected:
-
-| Weapon | Multiplier |
-|--------|-----------|
-| Netherite Axe | 2.5x |
-| Great Axe (Better Weaponry) | 3.0x |
-| Spore Parasitic Blade | 3.5x |
-| Diamond Sword | 1.8x |
-| Iron Dagger | 1.4x |
-| Mace | 2.8x |
-
----
-
-## Class System
-
-### Choosing a Class
-
-1. Press **K** to open the skills menu
-2. Go to the **"Choose Class"** tab
-3. Click on one of the 8 class icons to select your specialization
-4. **This choice is permanent** — you cannot change class later
-
-When you pick a class:
-- You receive a **starter kit** with class-specific weapons and gear
-- A new tab unlocks with your class's full skill tree (70 skills)
-- Other class tabs remain locked forever
-
-### The 8 Classes
-
-| Class | Playstyle | Starter Weapon | Specialty |
-|-------|-----------|----------------|-----------|
-| **Gunner** | Ranged DPS | M700 Sniper + Glock | TACZ gun damage, recoil, reload |
-| **Brawler** | Melee Tank | Shotgun + Iron Sword | Attack damage, attack speed |
-| **Technician** | Builder/Miner | Uzi + Iron Pickaxe | Block break speed, luck |
-| **Medic** | Healer/Tank | MP5 + Golden Apples | Max health (heavy), knockback resist |
-| **Ghost** | Stealth/Speed | M1911 + Iron Dagger | Movement speed, attack speed |
-| **Chemist** | Poison/DoT | Rhino 357 + Brewing Stand | Attack damage, luck |
-| **Recon** | Mobile Sniper | M700 + Uzi + Elytra | ADS damage, gun movement speed |
-| **Breacher** | Heavy Assault | Shotgun + M1911 + TNT | Max health, knockback resist, armor |
-
----
-
-## Skill Trees
-
-### How Skills Work
-
-- Each class has **10 skill paths** with 7 nodes each
-- Every path branches: L1 → choose L2a OR L2b → then L3 from your choice
-- **You have 21 skill points max** — enough for 7 full paths (out of 10)
-- Choose wisely — you can't unlock everything
-
-### Earning Skill Points
-
-Kill mobs to earn XP. Every mob drops skill XP equal to **3x its vanilla XP drop**.
-
-| Level | XP Needed | Approximate Kills |
-|-------|-----------|-------------------|
-| 1 | 55 | ~4 zombies |
-| 5 | 304 | ~20 zombies |
-| 10 | 718 | ~48 zombies |
-| 15 | 1203 | ~80 zombies |
-| 21 (max) | 1500 | ~100 zombies |
-
-Stronger mobs give more XP. Ender Dragon, Wither, and Spore Calamities give massive XP.
-
-### Drifter Tab
-
-Everyone has access to the **Drifter** tab (18 points, 6 paths). These are general survival buffs that work regardless of class — health, speed, damage, knockback resist, luck, and mining.
-
----
-
-## Controls
-
-| Key | Action |
-|-----|--------|
-| K | Open Skills Menu |
-| TAB | Player List |
-| R | Reload (TACZ) |
-| B | Fire Mode Switch (TACZ) |
-| Right Click (hold) | Aim Down Sights |
-| Left Click | Fire |
-| X | Vehicle Seek (Superb Warfare) |
-| V | Melee (Superb Warfare) |
-
----
-
-## Survival Tips
-
-1. **Pick a class early** — the starter kit helps enormously in early game
-2. **Manage thirst** — carry a canteen or stay near water sources
-3. **Watch the seasons** — crops die in wrong seasons, build greenhouses for reliability
-4. **Prepare for Winter** — shorter days, longer nights, colder temperatures
-5. **Melee is viable** — Brawler class with a good axe can one-shot most infected
-6. **Save sniper ammo for bosses** — don't waste .308 on fodder
-7. **FMJ ammo is essential** — equip it before fighting Experiments or Calamities
-8. **The Drifter tree is free XP** — invest early for general stat boosts
-9. **Explosives are rare but powerful** — RPGs bypass all armor, save them for emergencies
-10. **Trade with villagers** — Weaponsmiths are your best ammo source mid-game
-11. **Saturday night is dangerous** — be prepared between 6-9 PM for blood moon raids
-12. **Vehicles save time** — buy a pickup from the wandering trader for long trips
-13. **Food rots** — cook and eat promptly, or preserve food with Farmers Delight recipes

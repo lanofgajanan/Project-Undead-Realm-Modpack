@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "superbwarfare:engineering_plastic",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_duroplast",
+      "required": false
+    },
+    {
+      "id": "tfmg:plastic_sheet",
+      "required": false
+    }
+  ]
+}

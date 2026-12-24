@@ -1,0 +1,9 @@
+undead-realm-ballistics/build/
+*.class
+*.jar
+*.mrpack
+*.zip
+*.bak
+*.old
+*.log
+.DS_Store

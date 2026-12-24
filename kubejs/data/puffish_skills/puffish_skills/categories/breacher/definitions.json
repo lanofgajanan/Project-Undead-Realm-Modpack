@@ -1,7 +1,7 @@
 {
   "br_as1": {
     "title": "Assault",
-    "description": "+2 Attack Damage, +0.005 Movement Speed. Point man doctrine. First in, last out, always aggressive.",
+    "description": "+5% Hip-Fire Damage. 005 Movement Speed. Point man doctrine. First in, last out, always aggressive.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -18,17 +18,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -36,7 +28,7 @@
   },
   "br_as2a": {
     "title": "Battering Ram",
-    "description": "+3 Attack Damage, +0.1 Knockback Resistance. You ARE the breaching tool. Shoulder-charge through doors AND infected.",
+    "description": "+6% Hip-Fire Damage. 1 Knockback Resistance. You ARE the breaching tool. Shoulder-charge through doors AND infected.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -53,17 +45,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -71,7 +55,7 @@
   },
   "br_as2b": {
     "title": "Flash Entry",
-    "description": "+1 Attack Damage, +0.3 Attack Speed, +0.01 Movement Speed. Disorient, enter, eliminate. Speed and aggression in one package.",
+    "description": "+6% Draw Speed. 3 Attack Speed, +0.01 Movement Speed. Disorient, enter, eliminate. Speed and aggression in one package.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -88,25 +72,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -114,7 +82,7 @@
   },
   "br_as3aa": {
     "title": "Juggernaut Rush",
-    "description": "+4 Attack Damage, +0.15 Knockback Resistance. An unstoppable charge. The horde parts before you or gets crushed beneath.",
+    "description": "+8% Hip-Fire Damage. 15 Knockback Resistance. An unstoppable charge. The horde parts before you or gets crushed beneath.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -131,17 +99,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -149,7 +109,7 @@
   },
   "br_as3ab": {
     "title": "Siege Hammer",
-    "description": "+4 Attack Damage, +3 Armor Toughness. Each swing carries the weight of a battering ram backed by impenetrable armor.",
+    "description": "+8% Hip-Fire Accuracy. Each swing carries the weight of a battering ram backed by impenetrable armor.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -166,17 +126,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_accuracy",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -184,7 +136,7 @@
   },
   "br_as3ba": {
     "title": "Blitz Striker",
-    "description": "+0.5 Attack Speed, +0.01 Movement Speed. Lightning-fast room clearing. In the door, everything dead, out the window.",
+    "description": "+8% Draw Speed. 5 Attack Speed, +0.01 Movement Speed. Lightning-fast room clearing. In the door, everything dead, out the window.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -201,17 +153,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -219,7 +163,7 @@
   },
   "br_as3bb": {
     "title": "Total Assault",
-    "description": "+3 Attack Damage, +0.3 Attack Speed, +0.1 Knockback Resistance. The complete operator. Speed, power, immovability.",
+    "description": "+8% Hip-Fire Damage, +8% Hip-Fire Accuracy. 3 Attack Speed, +0.1 Knockback Resistance. The complete operator. Speed, power, immovability.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -236,25 +180,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_accuracy",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -262,7 +198,7 @@
   },
   "br_bp1": {
     "title": "Blast Padding",
-    "description": "+4 Max Health. Layered Kevlar and ceramic plates. Explosions that kill others merely inconvenience you.",
+    "description": "+10% Explosion KB Resist. Layered Kevlar and ceramic plates. Explosions that kill others merely inconvenience you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -279,8 +215,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -289,7 +225,7 @@
   },
   "br_bp2a": {
     "title": "Blast Vest",
-    "description": "+6 Max Health. Military-grade EOD protection. You've walked into blast zones that would liquify normal humans.",
+    "description": "+1.5 Armor. Military-grade EOD protection. You've walked into blast zones that would liquify normal humans.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -306,8 +242,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -316,7 +252,7 @@
   },
   "br_bp2b": {
     "title": "Reactive Plates",
-    "description": "+3 Max Health, +0.15 Knockback Resistance. Explosive reactive armor  -  detonates outward on impact, nullifying force.",
+    "description": "+2.5% Damage Reflection. 15 Knockback Resistance. Explosive reactive armor  -  detonates outward on impact, nullifying force.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -333,16 +269,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.025,
           "operation": "addition"
         }
       }
@@ -351,7 +279,7 @@
   },
   "br_bp3aa": {
     "title": "Walking Fortress",
-    "description": "+8 Max Health. A mobile bunker. The infected break themselves against you like waves against a seawall.",
+    "description": "+15% Explosion KB Resist. A mobile bunker. The infected break themselves against you like waves against a seawall.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -368,8 +296,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 8,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.15,
           "operation": "addition"
         }
       }
@@ -378,7 +306,7 @@
   },
   "br_bp3ab": {
     "title": "Shock Dampener",
-    "description": "+5 Max Health, +0.1 Knockback Resistance. Internal gel padding absorbs all kinetic energy. Nothing reaches your organs.",
+    "description": "+4% Ranged Resist. 1 Knockback Resistance. Internal gel padding absorbs all kinetic energy. Nothing reaches your organs.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -395,17 +323,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -413,7 +333,7 @@
   },
   "br_bp3ba": {
     "title": "Explosive Resistance",
-    "description": "+0.25 Knockback Resistance. Stand in the blast radius and laugh. Shockwaves are just gentle breezes to you.",
+    "description": "+15% Explosion KB Resist. 25 Knockback Resistance. Stand in the blast radius and laugh. Shockwaves are just gentle breezes to you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -430,8 +350,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.25,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.15,
           "operation": "addition"
         }
       }
@@ -440,7 +360,7 @@
   },
   "br_bp3bb": {
     "title": "Bomb Proof",
-    "description": "+4 Max Health, +0.2 Knockback Resistance. They can detonate everything they have. You'll still be standing.",
+    "description": "+20% Explosion KB Resist, +4% Damage Resist. 2 Knockback Resistance. They can detonate everything they have. You'll still be standing.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -457,17 +377,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.2,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -475,7 +395,7 @@
   },
   "br_cap1": {
     "title": "Siege Engine",
-    "description": "+2 Attack Damage, +4 Max Health. You are a weapon of war made flesh. Buildings and bodies fall alike.",
+    "description": "+5% Hip-Fire Damage, +4% Armor Shred. You are a weapon of war made flesh. Buildings and bodies fall alike.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -492,25 +412,26 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.04,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_spent_points": 10
   },
   "br_cap2a": {
     "title": "Juggernaut",
-    "description": "+4 Attack Damage, +6 Max Health, +0.15 Knockback Resistance. The ultimate heavy. Nothing stops you, nothing survives you.",
+    "description": "+2 Armor, +3% Damage Reflection. 15 Knockback Resistance. The ultimate heavy. Nothing stops you, nothing survives you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -527,24 +448,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.03,
           "operation": "addition"
         }
       }
@@ -553,7 +466,7 @@
   },
   "br_cap2b": {
     "title": "Wrecking Ball",
-    "description": "+5 Attack Damage, +4 Max Health, +0.01 Movement Speed. Demolition incarnate. Charge through, destroy everything, keep moving.",
+    "description": "+10% Bullet Knockback, +8% Breaking Speed. 01 Movement Speed. Demolition incarnate. Charge through, destroy everything, keep moving.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -570,25 +483,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "tacz_attributes:knockback_multiplier",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -596,7 +501,7 @@
   },
   "br_cap3aa": {
     "title": "God of War",
-    "description": "+6 Attack Damage, +8 Max Health. Invincible. Unstoppable. The apex predator of the apocalypse battlefield.",
+    "description": "-10% Hip-Fire Recoil, +8% Hip-Fire Damage. Invincible. Unstoppable. The apex predator of the apocalypse battlefield.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -613,17 +518,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_recoil",
+          "value": -0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 8,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -631,7 +536,7 @@
   },
   "br_cap3ab": {
     "title": "Absolute Defense",
-    "description": "+6 Max Health, +0.3 Knockback Resistance, +4 Armor Toughness. The perfect shield. Nothing penetrates, nothing moves, nothing kills.",
+    "description": "+5% Damage Resist, +2 Armor Toughness. 3 Knockback Resistance, +4 Armor Toughness. The perfect shield. Nothing penetrates, nothing moves, nothing kills.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -648,24 +553,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 4,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -674,7 +571,7 @@
   },
   "br_cap3ba": {
     "title": "Extinction Hammer",
-    "description": "+6 Attack Damage, +0.4 Attack Speed. Destruction at impossible speed. Each swing ends a life, each second clears a room.",
+    "description": "+6% Armor Shred, +6% Toughness Shred. 4 Attack Speed. Destruction at impossible speed. Each swing ends a life, each second clears a room.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -691,16 +588,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 6,
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "attribute": "puffish_attributes:toughness_shred",
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -709,7 +606,7 @@
   },
   "br_cap3bb": {
     "title": "Nuclear Option",
-    "description": "+5 Attack Damage, +6 Max Health, +0.2 Knockback Resistance, +0.01 Movement Speed. The final answer. Nothing survives. Nothing.",
+    "description": "+10% Hip-Fire Damage, +12% Bullet Pierce, +4% Damage Resist. 2 Knockback Resistance, +0.01 Movement Speed. The final answer. Nothing survives. Nothing.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -726,33 +623,25 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
+          "attribute": "tacz_attributes:pierce_multiplier",
+          "value": 0.12,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -760,7 +649,7 @@
   },
   "br_dm1": {
     "title": "Demolition",
-    "description": "+2 Attack Damage. You know where structures  -  and bodies  -  break apart. Apply force correctly.",
+    "description": "+6% Breaking Speed. You know where structures  -  and bodies  -  break apart. Apply force correctly.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -777,9 +666,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -787,7 +676,7 @@
   },
   "br_dm2a": {
     "title": "Breach & Clear",
-    "description": "+3 Attack Damage. First through the door, first to kill. Your strikes carry the force of shaped charges.",
+    "description": "+8% Bullet Knockback. First through the door, first to kill. Your strikes carry the force of shaped charges.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -804,9 +693,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:knockback_multiplier",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -814,7 +703,7 @@
   },
   "br_dm2b": {
     "title": "Concussive Force",
-    "description": "+2 Attack Damage, +0.15 Knockback Resistance. Hits that stun AND stand firm. The perfect offensive-defensive combo.",
+    "description": "+4% Armor Shred. 15 Knockback Resistance. Hits that stun AND stand firm. The perfect offensive-defensive combo.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -831,16 +720,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -849,7 +730,7 @@
   },
   "br_dm3aa": {
     "title": "Payload",
-    "description": "+4 Attack Damage. Each swing carries the payload of a breaching charge. Bone shatters like drywall.",
+    "description": "+10% Breaking Speed. Each swing carries the payload of a breaching charge. Bone shatters like drywall.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -866,9 +747,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -876,7 +757,7 @@
   },
   "br_dm3ab": {
     "title": "Shockwave",
-    "description": "+3 Attack Damage, +0.1 Knockback Resistance. Every hit sends tremors through the horde. Impact damage amplified.",
+    "description": "+12% Bullet Knockback. 1 Knockback Resistance. Every hit sends tremors through the horde. Impact damage amplified.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -893,17 +774,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:knockback_multiplier",
+          "value": 0.12,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -911,7 +784,7 @@
   },
   "br_dm3ba": {
     "title": "Wrecking Force",
-    "description": "+0.2 Knockback Resistance. Nothing displaces you mid-swing. Your attacks land with full commitment every time.",
+    "description": "+8% Bullet Pierce. 2 Knockback Resistance. Nothing displaces you mid-swing. Your attacks land with full commitment every time.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -928,9 +801,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "tacz_attributes:pierce_multiplier",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -938,7 +811,7 @@
   },
   "br_dm3bb": {
     "title": "Seismic Strike",
-    "description": "+3 Attack Damage, +3 Armor Toughness. Hits so hard the ground shakes. Your own armor reinforces from the shockwave.",
+    "description": "+12% Bullet Knockback, +5% Armor Shred. Hits so hard the ground shakes. Your own armor reinforces from the shockwave.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -955,16 +828,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:knockback_multiplier",
+          "value": 0.12,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -973,7 +846,7 @@
   },
   "br_eod1": {
     "title": "EOD Suit",
-    "description": "+4 Max Health, +2 Armor Toughness. Explosive Ordnance Disposal gear. Built to survive what should kill you.",
+    "description": "+1 Armor Toughness. Explosive Ordnance Disposal gear. Built to survive what should kill you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -990,16 +863,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 2,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1008,7 +873,7 @@
   },
   "br_eod2a": {
     "title": "Blast Proof",
-    "description": "+6 Max Health, +2 Armor Toughness. Nothing detonates near you that you can't survive. Tested by fire  -  literally.",
+    "description": "+3% Ranged Resist. Nothing detonates near you that you can't survive. Tested by fire  -  literally.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1025,17 +890,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1043,7 +900,7 @@
   },
   "br_eod2b": {
     "title": "Quick Defuse",
-    "description": "+2 Max Health, +0.01 Movement Speed, +0.2 Attack Speed. Fast hands for wires, fast feet for escape. Multi-purpose operator.",
+    "description": "+5% Reload Speed. 01 Movement Speed, +0.2 Attack Speed. Fast hands for wires, fast feet for escape. Multi-purpose operator.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1060,25 +917,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
-          "operation": "addition"
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1086,7 +927,7 @@
   },
   "br_eod3aa": {
     "title": "Indestructible",
-    "description": "+8 Max Health, +3 Armor Toughness. The ultimate protection. Walk through ground zero and emerge unscathed.",
+    "description": "+2 Armor Toughness. The ultimate protection. Walk through ground zero and emerge unscathed.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1103,16 +944,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 8,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -1121,7 +954,7 @@
   },
   "br_eod3ab": {
     "title": "Armored Endurance",
-    "description": "+5 Max Health, +4 Armor Toughness. Endurance AND protection. You outlast every threat through sheer defensive superiority.",
+    "description": "+4% Melee Resist. Endurance AND protection. You outlast every threat through sheer defensive superiority.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1138,17 +971,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1156,7 +981,7 @@
   },
   "br_eod3ba": {
     "title": "Agile Heavy",
-    "description": "+0.015 Movement Speed, +0.3 Attack Speed. Heavy doesn't mean slow. You're a freight train that throws punches.",
+    "description": "+5% Gun Move Speed. 015 Movement Speed, +0.3 Attack Speed. Heavy doesn't mean slow. You're a freight train that throws punches.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1173,17 +998,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1191,7 +1008,7 @@
   },
   "br_eod3bb": {
     "title": "Full Kit",
-    "description": "+4 Max Health, +3 Armor Toughness, +0.1 Knockback Resistance. Every slot filled. Every angle covered. Maximum operational readiness.",
+    "description": "+1.5 Armor Toughness, +6% Reload Speed. 1 Knockback Resistance. Every slot filled. Every angle covered. Maximum operational readiness.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1208,25 +1025,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
+          "value": 1.5,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1234,7 +1043,7 @@
   },
   "br_ft1": {
     "title": "Fortification",
-    "description": "+3 Max Health, +2 Armor Toughness. You build defenses  -  including your own body. Layered protection.",
+    "description": "+0.25 Block Reach. You build defenses  -  including your own body. Layered protection.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1251,16 +1060,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 2,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -1269,7 +1070,7 @@
   },
   "br_ft2a": {
     "title": "Pillbox",
-    "description": "+4 Max Health, +0.15 Knockback Resistance. Bunker mentality applied to biology. You ARE the defensive position.",
+    "description": "+3% Melee Resist. 15 Knockback Resistance. Bunker mentality applied to biology. You ARE the defensive position.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1286,17 +1087,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1304,7 +1097,7 @@
   },
   "br_ft2b": {
     "title": "Trench Runner",
-    "description": "+2 Max Health, +0.01 Movement Speed, +0.1 Knockback Resistance. Navigate the chaos. Move through explosions like they're background noise.",
+    "description": "+4% Gun Move Speed. 01 Movement Speed, +0.1 Knockback Resistance. Navigate the chaos. Move through explosions like they're background noise.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1321,25 +1114,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1347,7 +1124,7 @@
   },
   "br_ft3aa": {
     "title": "Reinforced Bunker",
-    "description": "+6 Max Health, +0.2 Knockback Resistance. Multi-layered defense system. You outlast sieges that level buildings.",
+    "description": "+2 Armor. 2 Knockback Resistance. Multi-layered defense system. You outlast sieges that level buildings.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1364,16 +1141,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -1382,7 +1151,7 @@
   },
   "br_ft3ab": {
     "title": "Combat Engineer",
-    "description": "+4 Max Health, +3 Armor Toughness. Build it tough, BE tough. Engineering principles applied to survival.",
+    "description": "+0.35 Block Reach. Build it tough, BE tough. Engineering principles applied to survival.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1399,16 +1168,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.35,
           "operation": "addition"
         }
       }
@@ -1417,7 +1178,7 @@
   },
   "br_ft3ba": {
     "title": "Blitz Sprint",
-    "description": "+0.015 Movement Speed. Fast breach, fast clear. Speed kills  -  especially when you're armored like a main battle tank.",
+    "description": "+4% Sprint Speed. 015 Movement Speed. Fast breach, fast clear. Speed kills  -  especially when you're armored like a main battle tank.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1434,9 +1195,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1444,7 +1205,7 @@
   },
   "br_ft3bb": {
     "title": "Mobile Bastion",
-    "description": "+3 Max Health, +0.01 Movement Speed, +0.15 Knockback Resistance. A moving fortress. Unbreakable, unstoppable, inescapable.",
+    "description": "+4% Melee Resist, +5% Gun Move Speed. 01 Movement Speed, +0.15 Knockback Resistance. A moving fortress. Unbreakable, unstoppable, inescapable.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1461,25 +1222,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1487,7 +1240,7 @@
   },
   "br_hl1": {
     "title": "Heavy Lifter",
-    "description": "+0.01 Movement Speed. Carry a hundred pounds of gear at a jog. Your legs are industrial pistons.",
+    "description": "+4% Gun Move Speed. 01 Movement Speed. Carry a hundred pounds of gear at a jog. Your legs are industrial pistons.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1504,9 +1257,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1514,7 +1267,7 @@
   },
   "br_hl2a": {
     "title": "Load Bearer",
-    "description": "+0.015 Movement Speed. Trained to sprint in full kit. Fifty pounds of breaching gear doesn't slow you.",
+    "description": "+6% Stamina. 015 Movement Speed. Trained to sprint in full kit. Fifty pounds of breaching gear doesn't slow you.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1531,9 +1284,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.015,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1541,7 +1294,7 @@
   },
   "br_hl2b": {
     "title": "Sprint Carry",
-    "description": "+0.008 Movement Speed, +3 Max Health. Full combat load at full speed. Your conditioning is superhuman.",
+    "description": "+5% Gun Move Speed. 008 Movement Speed, +3 Max Health. Full combat load at full speed. Your conditioning is superhuman.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1558,17 +1311,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.008,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1576,7 +1321,7 @@
   },
   "br_hl3aa": {
     "title": "Power March",
-    "description": "+0.02 Movement Speed. Unstoppable forward momentum. You advance through anything  -  walls, hordes, or hellfire.",
+    "description": "+0.25 Step Height. 02 Movement Speed. Unstoppable forward momentum. You advance through anything  -  walls, hordes, or hellfire.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1593,8 +1338,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.02,
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -1603,7 +1348,7 @@
   },
   "br_hl3ab": {
     "title": "Armored Sprint",
-    "description": "+0.012 Movement Speed, +3 Armor Toughness. Full plate, full speed. An armored train on two legs.",
+    "description": "+6% Gun Move Speed. 012 Movement Speed, +3 Armor Toughness. Full plate, full speed. An armored train on two legs.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1620,17 +1365,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1638,7 +1375,7 @@
   },
   "br_hl3ba": {
     "title": "Battle Endurance",
-    "description": "+5 Max Health. Run all day in heavy armor. Your cardiovascular system is a military-grade engine.",
+    "description": "+8% Stamina. Run all day in heavy armor. Your cardiovascular system is a military-grade engine.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1655,9 +1392,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1665,7 +1402,7 @@
   },
   "br_hl3bb": {
     "title": "Unstoppable Advance",
-    "description": "+0.01 Movement Speed, +4 Max Health, +0.1 Knockback Resistance. Nothing halts your forward progress. Not walls. Not hordes. Nothing.",
+    "description": "+6% Gun Move Speed, +0.25 Step Height. 01 Movement Speed, +4 Max Health, +0.1 Knockback Resistance. Nothing halts your forward progress. Not walls. Not hordes. Nothing.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1682,24 +1419,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -1708,7 +1437,7 @@
   },
   "br_mn1": {
     "title": "Munitions Expert",
-    "description": "+2 Attack Damage. You understand ordnance. Translate that knowledge to melee  -  strike weak points.",
+    "description": "-5% Hip-Fire Recoil. You understand ordnance. Translate that knowledge to melee  -  strike weak points.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1725,9 +1454,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_recoil",
+          "value": -0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1735,7 +1464,7 @@
   },
   "br_mn2a": {
     "title": "High Explosive",
-    "description": "+3 Attack Damage, +1 Luck. Maximum yield from minimum material. Efficient destruction incarnate.",
+    "description": "+5% Semi-Auto Damage. Maximum yield from minimum material. Efficient destruction incarnate.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1752,17 +1481,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:semi_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1770,7 +1491,7 @@
   },
   "br_mn2b": {
     "title": "Fragmentation",
-    "description": "+2 Attack Damage, +0.2 Attack Speed. Each strike sends bone shrapnel into nearby targets. Collateral damage is the point.",
+    "description": "+4% Bonus Ammo Chance. 2 Attack Speed. Each strike sends bone shrapnel into nearby targets. Collateral damage is the point.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1787,16 +1508,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.2,
+          "attribute": "tacz_attributes:bonus_ammo_chance",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -1805,7 +1518,7 @@
   },
   "br_mn3aa": {
     "title": "Thermobaric",
-    "description": "+5 Attack Damage. Strikes that create vacuum zones. The overpressure alone damages nearby infected.",
+    "description": "+7% Semi-Auto Damage. Strikes that create vacuum zones. The overpressure alone damages nearby infected.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1822,9 +1535,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 5,
-          "operation": "addition"
+          "attribute": "tacz_attributes:semi_damage",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1832,7 +1545,7 @@
   },
   "br_mn3ab": {
     "title": "Shaped Charge",
-    "description": "+3 Attack Damage, +2 Armor Toughness. Directed force. All energy channeled into the point of impact.",
+    "description": "+8% Bullet Pierce. Directed force. All energy channeled into the point of impact.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1849,17 +1562,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 2,
-          "operation": "addition"
+          "attribute": "tacz_attributes:pierce_multiplier",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1867,7 +1572,7 @@
   },
   "br_mn3ba": {
     "title": "Rapid Detonation",
-    "description": "+0.4 Attack Speed. Plant, trigger, repeat. Your combat rhythm is the tempo of controlled explosions.",
+    "description": "+7% Reload Speed. 4 Attack Speed. Plant, trigger, repeat. Your combat rhythm is the tempo of controlled explosions.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1884,9 +1589,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
-          "operation": "addition"
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1894,7 +1599,7 @@
   },
   "br_mn3bb": {
     "title": "Ordnance Mastery",
-    "description": "+3 Attack Damage, +0.3 Attack Speed. Complete weapons expertise. Every strike is a precisely timed detonation.",
+    "description": "+6% Reload Ammo Save, -8% Hip-Fire Recoil. 3 Attack Speed. Complete weapons expertise. Every strike is a precisely timed detonation.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1911,17 +1616,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.06,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.3,
-          "operation": "addition"
+          "attribute": "tacz_attributes:hip_fire_recoil",
+          "value": -0.08,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -1929,7 +1634,7 @@
   },
   "br_rs1": {
     "title": "Hard Target",
-    "description": "+0.2 Knockback Resistance. Low center of gravity, wide stance. The horde pushes and you don't budge.",
+    "description": "+8% Knockback Resist. 2 Knockback Resistance. Low center of gravity, wide stance. The horde pushes and you don't budge.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1947,7 +1652,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
+          "value": 0.08,
           "operation": "addition"
         }
       }
@@ -1956,7 +1661,7 @@
   },
   "br_rs2a": {
     "title": "Immovable",
-    "description": "+0.25 Knockback Resistance. Planted like a tank trap. Multiple infected charging simultaneously can't move you an inch.",
+    "description": "+10% Knockback Resist. 25 Knockback Resistance. Planted like a tank trap. Multiple infected charging simultaneously can't move you an inch.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -1974,7 +1679,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.25,
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -1983,7 +1688,7 @@
   },
   "br_rs2b": {
     "title": "Counterblast",
-    "description": "+0.15 Knockback Resistance, +2 Attack Damage. Absorb their charge, return it tenfold. Every push triggers a counterstrike.",
+    "description": "+3% Damage Reflection. 15 Knockback Resistance, +2 Attack Damage. Absorb their charge, return it tenfold. Every push triggers a counterstrike.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2000,16 +1705,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.03,
           "operation": "addition"
         }
       }
@@ -2018,7 +1715,7 @@
   },
   "br_rs3aa": {
     "title": "Absolute Anchor",
-    "description": "+0.35 Knockback Resistance. Even Calamities can't move you. You are the immovable object.",
+    "description": "+12% Knockback Resist. 35 Knockback Resistance. Even Calamities can't move you. You are the immovable object.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2036,7 +1733,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.35,
+          "value": 0.12,
           "operation": "addition"
         }
       }
@@ -2045,7 +1742,7 @@
   },
   "br_rs3ab": {
     "title": "Fortress Foundation",
-    "description": "+0.2 Knockback Resistance, +4 Max Health. The base others build upon. Rooted, vital, eternal.",
+    "description": "+3% Damage Resist. 2 Knockback Resistance, +4 Max Health. The base others build upon. Rooted, vital, eternal.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2062,17 +1759,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.03,
+          "operation": "multiply_base"
         }
       }
     ],
@@ -2080,7 +1769,7 @@
   },
   "br_rs3ba": {
     "title": "Counter Charge",
-    "description": "+3 Attack Damage. They charge you  -  you hit them harder. Momentum redirected into their faces.",
+    "description": "+4% Damage Reflection. They charge you  -  you hit them harder. Momentum redirected into their faces.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2097,8 +1786,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 3,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -2107,7 +1796,7 @@
   },
   "br_rs3bb": {
     "title": "Tectonic Stance",
-    "description": "+0.2 Knockback Resistance, +2 Attack Damage, +2 Armor Toughness. An earthquake that hits back. Geological force personified.",
+    "description": "+4% Damage Reflection, +5% Toughness Shred. 2 Knockback Resistance, +2 Attack Damage, +2 Armor Toughness. An earthquake that hits back. Geological force personified.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2124,24 +1813,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.04,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 2,
+          "attribute": "puffish_attributes:toughness_shred",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -2150,7 +1831,7 @@
   },
   "br_vt1": {
     "title": "Reinforced Body",
-    "description": "+4 Max Health. Steel-plated existence. Your body is as reinforced as the doors you breach.",
+    "description": "+2 Max Health. Steel-plated existence. Your body is as reinforced as the doors you breach.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2168,7 +1849,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -2177,7 +1858,7 @@
   },
   "br_vt2a": {
     "title": "Iron Frame",
-    "description": "+6 Max Health. Internal skeleton reinforced with trauma plates. You ARE the armor.",
+    "description": "+1.5 Armor. Internal skeleton reinforced with trauma plates. You ARE the armor.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2194,8 +1875,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 6,
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -2204,7 +1885,7 @@
   },
   "br_vt2b": {
     "title": "Tough & Fast",
-    "description": "+3 Max Health, +0.01 Movement Speed. Heavy armor, light feet. You breach AND pursue.",
+    "description": "+4% Overheal. 01 Movement Speed. Heavy armor, light feet. You breach AND pursue.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2221,16 +1902,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.04,
           "operation": "addition"
         }
       }
@@ -2239,7 +1912,7 @@
   },
   "br_vt3aa": {
     "title": "Titanium Core",
-    "description": "+8 Max Health. Bone density beyond measurement. The infected break their claws on your ribcage.",
+    "description": "+3 Max Health. Bone density beyond measurement. The infected break their claws on your ribcage.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2257,7 +1930,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 8,
+          "value": 3.0,
           "operation": "addition"
         }
       }
@@ -2266,7 +1939,7 @@
   },
   "br_vt3ab": {
     "title": "Combat Chassis",
-    "description": "+4 Max Health, +0.012 Movement Speed. Engineered for breach-and-clear ops. Fast entry, heavy impact.",
+    "description": "+1.5 Armor Toughness. 012 Movement Speed. Engineered for breach-and-clear ops. Fast entry, heavy impact.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2283,16 +1956,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.012,
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -2301,7 +1966,7 @@
   },
   "br_vt3ba": {
     "title": "Heavy Armor",
-    "description": "+4 Armor Toughness. Military-grade plating over every vital. Attacks glance off harmlessly.",
+    "description": "+2 Armor. Military-grade plating over every vital. Attacks glance off harmlessly.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2318,8 +1983,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 4,
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -2328,7 +1993,7 @@
   },
   "br_vt3bb": {
     "title": "Living Tank",
-    "description": "+5 Max Health, +3 Armor Toughness. Part man, part armored vehicle. The ultimate frontline presence.",
+    "description": "+3 Max Health, +5% Overheal. Part man, part armored vehicle. The ultimate frontline presence.",
     "frame": {
       "type": "advancement",
       "data": {
@@ -2346,15 +2011,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 5,
+          "value": 3.0,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 3,
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.05,
           "operation": "addition"
         }
       }

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      { "item": "spore:mutated_fiber" },
+      { "item": "spore:biomass" },
+      { "item": "minecraft:rotten_flesh" }
+    ],
+    { "item": "tacz:ammo" },
+    { "item": "minecraft:book" }
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "undead_realm_handbook": true
+      },
+      "minecraft:written_book_content": {
+        "title": {
+          "raw": "Ballistics Manual"
+        },
+        "author": "Undead Realm Command",
+        "generation": 0,
+        "resolved": true,
+        "pages": [
+          {
+            "raw": "{\"text\":\"UNDEAD REALM\\nBallistics Manual\\n\\nWARNING:\\nAll values listed inside are BASE stock gun stats.\\n\\nSkill tree perks, weapon attributes, attachments (FMJ/HP/HE) and headshots can deal MORE damage & AP!\\n\\nRight-click to load live gun data.\"}"
+          }
+        ]
+      }
+    }
+  }
+}

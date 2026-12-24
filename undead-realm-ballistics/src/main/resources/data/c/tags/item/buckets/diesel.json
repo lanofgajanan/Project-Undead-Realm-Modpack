@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "immersivepetroleum:diesel_bucket",
+      "required": false
+    },
+    {
+      "id": "immersivepetroleum:diesel_sulfur_bucket",
+      "required": false
+    }
+  ]
+}

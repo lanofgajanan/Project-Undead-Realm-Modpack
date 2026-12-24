@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:coal_coke_dust",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_coke",
+      "required": false
+    },
+    {
+      "id": "immersivepetroleum:petcoke_dust",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:coal_powder",
+      "required": false
+    }
+  ]
+}

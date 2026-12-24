@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:creosote",
+      "required": false
+    },
+    {
+      "id": "#c:petroleum_gas",
+      "required": false
+    }
+  ]
+}

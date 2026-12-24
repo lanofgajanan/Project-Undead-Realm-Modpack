@@ -1,0 +1,460 @@
+#==============================================================================
+#  Undead Realm Ballistics Configuration (config/undead_realm_ballistics.toml)
+#==============================================================================
+#  Unified core config for Project Undead Realm:
+#    [general]        - Master toggle & debug logging
+#    [penetration]    - TaCZ AP thresholds, headshot bonus, partial pen, overrides
+#    [noise]          - Dead Island 2 ammo/caliber-based gunshot noise aggro
+#    [synergy]        - Melee Armor-Crack ('Sunder') & Slayer Momentum loop
+#    [mobs]           - Automatic Spore hierarchy detection & custom overrides
+#    [feedback]       - Actionbar/chat notices, ricochet sound & spark particles
+#    [melee]          - Melee bonus damage multipliers vs Tier 2+ armored mobs
+#    [class_crafting] - Class-exclusive cheaper recipes & Gunsmith ammo bonus
+#    [loot]           - 4-tier vanilla + modded structure loot & raider cash
+#    [trades]         - Survivor Cash / Stack villager trades & gun buyback
+#    [bloodmoon]      - Timezone-aware Saturday Blood Moon Siege
+#  Changes hot-reload automatically via ModConfigEvent.Reloading.
+#==============================================================================
+[general]
+	#Master toggle for ALL Undead Realm Ballistics systems.
+	#Default: true
+	enabled = true
+	#Logs every Tier 2+ bullet hit (entity, tier, gun, AP, outcome) to latest.log.
+	#Default: false
+	debugLogging = false
+
+#Armor penetration thresholds, headshot bonus, bypass rules, and partial-pen scaling.
+#Formula: effAP = rawAP + (isHeadshot ? headshotApBonus : 0.0)
+#If mob armor is cracked by heavy melee, requiredAp is lowered by armorCrackApReduction.
+[penetration]
+	#Minimum effAP for Tier 2 (Spore Hyper Evolved). Default: 0.15 | Range: 0.0 ~ 2.0
+	# Default: 0.15
+	# Range: 0.0 ~ 2.0
+	tier2RequiredAp = 0.15
+	#Minimum effAP for Tier 3 (Spore Experiments & Organoids). Default: 0.25 | Range: 0.0 ~ 2.0
+	# Default: 0.25
+	# Range: 0.0 ~ 2.0
+	tier3RequiredAp = 0.25
+	#Minimum effAP for Tier 4 (Spore Calamities + multipart boss segments). Default: 0.40 | Range: 0.0 ~ 2.0
+	# Default: 0.4
+	# Range: 0.0 ~ 2.0
+	tier4RequiredAp = 0.4
+	#Flat AP bonus on TaCZ headshots. Default: 0.10 | Range: 0.0 ~ 1.0
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	headshotApBonus = 0.1
+	#If true, explosive TaCZ rounds (RPG-7, M320, HE ammo mod) always bypass deflection. Default: true
+	explosiveBypassesDeflection = true
+	#AP margin above requiredAp over which damage ramps from minMultiplier -> 1.0. Set 0.0 to disable. Default: 0.15
+	# Default: 0.15
+	# Range: 0.0 ~ 1.0
+	partialPenetrationBand = 0.15
+	#Damage multiplier when effAP barely equals requiredAp. Default: 0.60 | Range: 0.05 ~ 1.0
+	# Default: 0.6
+	# Range: 0.05 ~ 1.0
+	partialPenetrationMinMultiplier = 0.6
+	#Optional per-gun AP overrides (format: "tacz:m870=0.30"). Replaces bullet armorIgnore. Default: []
+	gunApOverrides = []
+	#Gun IDs that ALWAYS bypass armor deflection. Default: ["tacz:rpg7", "tacz:m320"]
+	bypassGunIds = ["tacz:rpg7", "tacz:m320"]
+
+#Dead Island 2 Pillar #1: Guns Are LOUD (Ammo/Caliber-Based Aggro).
+#Reads the gun's real ammo caliber (so a .500 Mag revolver is loud like a sniper, not a 9mm!).
+#Attaching any TaCZ silencer cuts radius by silencerNoiseMultiplier (except RPG/40mm).
+[noise]
+	#When true, firing a gun alerts nearby hostile/Spore mobs toward the shooter. Default: true
+	enableGunshotNoise = true
+	#Fallback noise radius (in blocks) for unlisted calibers. Default: 36.0
+	# Default: 36.0
+	# Range: 0.0 ~ 128.0
+	defaultNoiseRadius = 36.0
+	#Noise multiplier when a muzzle silencer is attached (0.25 = 75% quieter). Default: 0.25
+	# Default: 0.25
+	# Range: 0.05 ~ 1.0
+	silencerNoiseMultiplier = 0.25
+	#Minimum ms between noise-aggro scans per player (prevents lag on full-auto). Default: 1000
+	# Default: 1000
+	# Range: 100 ~ 10000
+	noiseCooldownMs = 1000
+	#Per-caliber noise radius in blocks (format: "ammo_id_or_path=blocks").
+	caliberNoiseRadii = ["22wmr=20", "9mm=26", "45acp=26", "762x25=28", "46x30=28", "57x28=30", "300blk=30", "357mag=38", "545x39=40", "556x45=42", "58x42=42", "762x39=44", "50ae=46", "68x51fury=46", "12g=52", "45_70=52", "308=54", "762x54=54", "30_06=56", "792x57=56", "500mag=56", "338=60", "50bmg=68", "40mm=68", "rpg_rocket=72"]
+
+#Dead Island 2 Pillar #3: Hybrid Melee-Gun Synergy Loop.
+#1) Armor-Crack: hitting a Tier 2+ mob with a heavy melee weapon lowers its required bullet AP.
+#2) Slayer Momentum: getting a melee kill heals you and briefly boosts your gun damage.
+[synergy]
+	#When true, heavy melee hits crack Tier 2+ mob armor for armorCrackDurationMs. Default: true
+	enableArmorCrack = true
+	#Required bullet AP reduction while a mob's armor is cracked. Default: 0.15
+	# Default: 0.15
+	# Range: 0.0 ~ 1.0
+	armorCrackApReduction = 0.15
+	#Duration (ms) that Armor-Crack stays active after a heavy melee hit. Default: 6000
+	# Default: 6000
+	# Range: 500 ~ 60000
+	armorCrackDurationMs = 6000
+	#Item IDs or substrings that count as heavy melee weapons for Armor-Crack.
+	armorCrackWeapons = ["axe", "mace", "halberd", "hammer", "scythe", "spore:bone_blade", "spore:living_blade", "spore:parasitic_blade", "spore:fleshy_axe", "spore:claw_gauntlet"]
+	#When true, melee kills on hostile/Spore mobs heal you and boost gun damage briefly. Default: true
+	enableSlayerMomentum = true
+	#HP restored on a melee kill (2.0 = 1 full heart). Default: 2.0
+	# Default: 2.0
+	# Range: 0.0 ~ 20.0
+	slayerKillHealAmount = 2.0
+	#Bonus gun damage multiplier while Slayer Momentum is active (0.15 = +15%). Default: 0.15
+	# Default: 0.15
+	# Range: 0.0 ~ 2.0
+	slayerGunDamageBonus = 0.15
+	#Duration (ms) of the gun damage boost after a melee kill. Default: 4000
+	# Default: 4000
+	# Range: 500 ~ 30000
+	slayerMomentumDurationMs = 4000
+	#Cooldown (ms) between Slayer Momentum heal procs per player. Default: 1500
+	# Default: 1500
+	# Range: 0 ~ 30000
+	slayerMomentumCooldownMs = 1500
+
+#Entity tier classification. Resolution order:
+#exemptEntityIds -> tier4 -> tier3 -> tier2 -> Spore class hierarchy -> PartEntity parent.
+[mobs]
+	#Auto-classify Spore mobs via Java base classes (Hyper=T2, Experiment/Organoid=T3, Calamity+Parts=T4). Default: true
+	autoDetectSporeTiers = true
+	#Extra entity IDs forced into Tier 2. Default: []
+	tier2EntityOverrides = []
+	#Extra entity IDs forced into Tier 3. Default: []
+	tier3EntityOverrides = []
+	#Extra entity IDs forced into Tier 4. Default: []
+	tier4EntityOverrides = []
+	#Entity IDs exempt from deflection and melee bonuses. Default: []
+	exemptEntityIds = []
+
+#Player feedback on deflected shots (actionbar/chat, sound, sparks).
+[feedback]
+	#true = clean HUD actionbar; false = chat messages. Default: true
+	useActionBar = true
+	#Cooldown (ms) between deflection notices per player per tier. Default: 3000
+	# Default: 3000
+	# Range: 0 ~ 60000
+	feedbackCooldownMs = 3000
+	#Max deflection notices per player per tier (0 = always show respecting cooldown). Default: 0
+	# Default: 0
+	# Range: 0 ~ 1000
+	maxDeflectionMessagesPerTier = 0
+	#Play metallic anvil clink on deflection. Default: true
+	playRicochetSound = true
+	#Spawn crit + smoke spark particles on deflection. Default: true
+	spawnRicochetSparks = true
+
+#Melee weapons always bypass gun deflection and deal bonus damage to Tier 2+ mobs.
+[melee]
+	#Master toggle for melee bonus damage multipliers. Default: true
+	enableMeleeBonus = true
+	#Fallback multiplier for unlisted melee weapons vs Tier 2+ mobs. Default: 1.0
+	# Default: 1.0
+	# Range: 0.1 ~ 10.0
+	defaultMeleeMultiplier = 1.0
+	#Format: "item_id_or_substring=multiplier". Exact namespace:id matches first.
+	weaponMultipliers = ["netherite_axe=2.5", "diamond_axe=2.2", "iron_axe=1.8", "stone_axe=1.4", "golden_axe=1.6", "netherite_sword=2.0", "diamond_sword=1.8", "iron_sword=1.5", "stone_sword=1.3", "golden_sword=1.4", "better_weaponry:great_axe=3.0", "better_weaponry:battle_axe=2.8", "better_weaponry:iron_rapier=1.6", "better_weaponry:diamond_rapier=2.0", "better_weaponry:netherite_rapier=2.2", "better_weaponry:iron_dagger=1.4", "better_weaponry:diamond_dagger=1.8", "better_weaponry:netherite_dagger=2.0", "better_weaponry:iron_halberd=2.2", "better_weaponry:diamond_halberd=2.5", "better_weaponry:netherite_halberd=2.8", "better_weaponry:iron_mace=2.0", "better_weaponry:diamond_mace=2.4", "better_weaponry:netherite_mace=2.8", "better_weaponry:iron_spear=1.6", "better_weaponry:diamond_spear=2.0", "better_weaponry:netherite_spear=2.2", "better_weaponry:iron_scythe=1.8", "better_weaponry:diamond_scythe=2.2", "better_weaponry:netherite_scythe=2.5", "spore:bone_blade=2.5", "spore:living_blade=3.0", "spore:parasitic_blade=3.5", "spore:fleshy_axe=3.0", "spore:bone_scythe=2.8", "spore:claw_gauntlet=2.5", "immersiveengineering:hammer=1.8", "immersiveengineering:sword_steel=2.0", "minecraft:mace=2.8"]
+
+#Class-exclusive cheaper crafting recipes (gated via server-side CraftingMenuMixin)
+#and TaCZ Gunsmith Table bonus ammo yields with natural role overlap.
+[class_crafting]
+	#When true, recipes under undead_realm_ballistics:class/<name>/* require tag class_<name>. Default: true
+	enableClassExclusiveRecipes = true
+	#When true, crafting tacz:ammo at a TaCZ Gunsmith Table spawns bonus rounds based on class. Default: true
+	enableGunsmithAmmoBonus = true
+	#Extra ammo fraction for Gunner (0.50 = +50% bonus rounds). Default: 0.50
+	# Default: 0.5
+	# Range: 0.0 ~ 3.0
+	ammoBonusGunner = 0.5
+	#Extra ammo fraction for Ghost (0.25 = +25% bonus rounds). Default: 0.25
+	# Default: 0.25
+	# Range: 0.0 ~ 3.0
+	ammoBonusGhost = 0.25
+	#Extra ammo fraction for Recon (0.20 = +20% bonus rounds). Default: 0.20
+	# Default: 0.2
+	# Range: 0.0 ~ 3.0
+	ammoBonusRecon = 0.2
+	#Extra ammo fraction for Breacher (0.20 = +20% bonus rounds). Default: 0.20
+	# Default: 0.2
+	# Range: 0.0 ~ 3.0
+	ammoBonusBreacher = 0.2
+	#Extra ammo fraction for Technician (0.15 = +15% bonus rounds). Default: 0.15
+	# Default: 0.15
+	# Range: 0.0 ~ 3.0
+	ammoBonusTechnician = 0.15
+
+#Reworked 4-tier chest loot (guns, scarce ammo, attachments, medical kits, pre-war cash).
+#Zero infected/Spore mobs ever drop cash — only chests, Bountiful contracts, gun buyback,
+#and optionally human raiders (pillager/vindicator/evoker).
+[loot]
+	#Master toggle for the 4-tier GlobalLootModifier. Default: true
+	enableTieredLoot = true
+	#Also inject loot into CTOV, YUNG's Dungeons/Desert Temples, Spore Labs, IE, and SBW chests. Default: true
+	includeModdedChests = true
+	#Allow human raiders (Pillager/Vindicator/Evoker) to occasionally drop stolen Survivor Cash. Default: true
+	raidersDropStolenCash = true
+	#Chance (0.0 ~ 1.0) that a human raider drops stolen Survivor Cash. Default: 0.40
+	# Default: 0.4
+	# Range: 0.0 ~ 1.0
+	raiderCashChance = 0.4
+	#Minimum Survivor Cash dropped by raiders. Default: 2
+	# Default: 2
+	# Range: 1 ~ 64
+	raiderCashMin = 2
+	#Maximum Survivor Cash dropped by raiders. Default: 5
+	# Default: 5
+	# Range: 1 ~ 64
+	raiderCashMax = 5
+
+#Survivor Cash / Cash Stack villager & wandering trader economy (with gun buyback).
+[trades]
+	#Add custom Weaponsmith, Armorer, and Wandering Trader trades using Survivor Cash. Default: true
+	enableCustomTrades = true
+
+#Saturday Blood Moon Siege event (timezone-aware, ground-surface wave spawning).
+#Admin commands: /undeadrealm bloodmoon trigger | status | reset
+[bloodmoon]
+	#Master toggle for the Saturday Blood Moon Siege. Default: true
+	enableBloodMoon = true
+	#IANA timezone ID for the real-world schedule window (works cleanly on UTC servers). Default: "Asia/Kolkata"
+	timezone = "Asia/Kolkata"
+	#ISO day of week (1=Mon, 2=Tue, ..., 6=Sat, 7=Sun). Default: 6 (Saturday)
+	# Default: 6
+	# Range: 1 ~ 7
+	dayOfWeek = 6
+	#Start hour in 24h format (inclusive). Default: 18 (6 PM)
+	# Default: 18
+	# Range: 0 ~ 23
+	startHour = 18
+	#End hour in 24h format (exclusive). Default: 21 (9 PM)
+	# Default: 21
+	# Range: 1 ~ 24
+	endHour = 21
+	#Minecraft day length in ticks (customtimecycle keeps dayTime 0..24000). Default: 24000
+	# Default: 24000
+	# Range: 1200 ~ 240000
+	dayLengthTicks = 24000
+	#Tick within dayLengthTicks when night starts (12500 for 24000-tick cycle). Default: 12500
+	# Default: 12500
+	# Range: 0 ~ 240000
+	nightStartTick = 12500
+	#Spore mobs per player in Night 1 Wave 1. Default: 8
+	# Default: 8
+	# Range: 1 ~ 50
+	night1Wave1 = 8
+	#Spore mobs per player in Night 1 Wave 2 (+60s). Default: 6
+	# Default: 6
+	# Range: 0 ~ 50
+	night1Wave2 = 6
+	#Spore mobs per player in Night 2 Wave 1. Default: 12
+	# Default: 12
+	# Range: 1 ~ 50
+	night2Wave1 = 12
+	#Spore mobs per player in Night 2 Wave 2 (+60s). Default: 10
+	# Default: 10
+	# Range: 0 ~ 50
+	night2Wave2 = 10
+	#Award anti-cheese Dawn Siege payouts (Cash Stacks + attachments + medkits) to players who survive AND reach minKillsForReward. Default: true
+	enableRewards = true
+	#Minimum hostile/Spore/Pillager kills required during a Blood Moon siege to qualify for the Dawn Payout. Default: 5
+	# Default: 5
+	# Range: 1 ~ 50
+	minKillsForReward = 5
+	#Seconds after Wave 1 starts before the Blood Moon siege concludes and pays out (or use /undeadrealm bloodmoon finish). Default: 300
+	# Default: 300
+	# Range: 30 ~ 1800
+	siegeDurationSeconds = 300
+
+#------------------------------------------------------------------------------
+# [supply_radio] Zero-Tick Black Market Supply Radio / Terminal
+# Lets players spend Survivor Cash, buy ammo/guns/attachments/medkits/vehicles,
+# and appraise/sell looted TaCZ guns directly from their base with zero villager
+# babysitting and zero server tick overhead.
+#------------------------------------------------------------------------------
+[supply_radio]
+	#Enable the Supply Radio block trading interface. Default: true
+	enableSupplyRadio = true
+	#Allow holding a TaCZ gun and right-clicking (appraise) / sneak+right-clicking (sell) the Supply Radio for Survivor Cash. Default: true
+	enableRadioGunBuyback = true
+	#Max purchases per offer each time the Supply Radio UI is opened. Default: 64
+	# Default: 64
+	# Range: 1 ~ 999
+	radioMaxUsesPerSession = 64
+
+#------------------------------------------------------------------------------
+# [community] Server Retention & Progression Features
+# - Server Chapters (1=Outbreak, 2=Escalation, 3=Total War) gate Supply Radio
+# - Weekly Shared Community Goals (Combat Purges & Factory/Supply Drives)
+# - Atmospheric Radio Transmissions, Biomonitor Death Alerts & Calamity Radar
+#------------------------------------------------------------------------------
+[community]
+	#Gate Supply Radio tiers by Server Chapter (1 -> 2 -> 3). If false, all radio gear is always unlocked. Default: true
+	enableServerChapters = true
+	#Initial Server Chapter for brand-new worlds (1=Outbreak, 2=Escalation, 3=Total War). Default: 1
+	# Default: 1
+	# Range: 1 ~ 3
+	startingChapter = 1
+	#Automatically unlock Chapter 2 & 3 when the corresponding Community Goals are completed. Default: true
+	autoAdvanceChapters = true
+	#Enable rotating server-wide Community Goals (/goal and /goal donate) with 24h radio discounts & milestone crates. Default: true
+	enableCommunityGoals = true
+	#Broadcast periodic atmospheric radio transmissions & Saturday Blood Moon countdowns. Default: true
+	enableAtmosphericRadio = true
+	#Real-world minutes between periodic radio broadcasts when players are online. Default: 15
+	# Default: 15
+	# Range: 1 ~ 120
+	radioIntervalMinutes = 15
+	#Broadcast [BIOMONITOR] sector & distance flatline alerts when a player dies. Default: true
+	enableBiomonitorAlerts = true
+	#Broadcast emergency radar alerts when a Tier-4 Spore Calamity spawns and record Server First Kills (/realmhall). Default: true
+	enableCalamityAlerts = true
+
+#------------------------------------------------------------------------------
+# [satellite] Orbital Bio-Satellite Community Mega-Project (/bio-satellite)
+# Donate items via /bio-satellite donate to permanently launch the satellite.
+# Once online: live Spore telemetry (approx. sector/distance), DEFCON level,
+# Hivemind/Mound/Calamity tracking, and hourly orbital sweeps.
+#------------------------------------------------------------------------------
+[satellite]
+	#Enable the Orbital Bio-Satellite community mission & telemetry commands. Default: true
+	enableBioSatellite = true
+	#Steel Ingots, TFMG Heavy Plates, or Create Sturdy Sheets required. Default: 256
+	# Default: 256
+	# Range: 1 ~ 10000
+	hullTarget = 256
+	#IE Electronic Components, TFMG Circuit Boards, Create Precision Mechanisms, or Electron Tubes required. Default: 64
+	# Default: 64
+	# Range: 1 ~ 10000
+	avionicsTarget = 64
+	#Refined fuel buckets (Diesel/Gasoline/Biodiesel/Kerosene) required. Empty buckets are returned. Default: 64
+	# Default: 64
+	# Range: 1 ~ 10000
+	fuelTarget = 64
+	#Rare Spore bio-samples (cerebrum, mutated_heart, organoid_membrane, spine_fragment, tumor, etc.) required. Default: 64
+	# Default: 64
+	# Range: 1 ~ 10000
+	bioSampleTarget = 64
+	#Survivor Cash Stacks (9 Cash = 1 Stack) required for launch funding. Default: 32
+	# Default: 32
+	# Range: 1 ~ 10000
+	cashStacksTarget = 32
+	#Cooldown in seconds between /bio-satellite scans (cut to 10s inside an online tower). Default: 30
+	# Default: 30
+	# Range: 0 ~ 600
+	scanCooldownSeconds = 30
+	#Minutes between automatic Bio-Satellite orbital sweep broadcasts when players are online. Default: 60
+	# Default: 60
+	# Range: 5 ~ 360
+	hourlyBroadcastMinutes = 60
+
+#------------------------------------------------------------------------------
+# [relay] Black Market Orbital Relay Mega-Project (/relay & /resupply)
+# Once completed: permanent Supply Radio discount, gun buyback bonus,
+# and daily /resupply emergency drop (meds, water, plate, matching ammo).
+#------------------------------------------------------------------------------
+[relay]
+	#Enable the Black Market Orbital Relay mega-project & /resupply. Default: true
+	enableOrbitalRelay = true
+	#Steel/Brass Ingots, TFMG Heavy Plates, or Create Sturdy Sheets required. Default: 192
+	# Default: 192
+	# Range: 1 ~ 10000
+	hullTarget = 192
+	#Electronic Components, Circuit Boards, Precision Mechanisms, or Electron Tubes required. Default: 48
+	# Default: 48
+	# Range: 1 ~ 10000
+	electronicsTarget = 48
+	#Refined fuel buckets required. Empty buckets are returned. Default: 48
+	# Default: 48
+	# Range: 1 ~ 10000
+	fuelTarget = 48
+	#Survivor Cash Stacks required for uplink funding. Default: 40
+	# Default: 40
+	# Range: 1 ~ 10000
+	cashStacksTarget = 40
+	#Permanent Supply Radio BUY discount % once Relay is online (stacks with 24h goal sale). Default: 10
+	# Default: 10
+	# Range: 0 ~ 50
+	radioExtraDiscountPercent = 10
+	#Permanent bonus % on Supply Radio gun buyback appraisals once Relay is online. Default: 20
+	# Default: 20
+	# Range: 0 ~ 100
+	gunBuybackBonusPercent = 20
+	#Hours between /resupply emergency drops per player. Default: 24
+	# Default: 24
+	# Range: 1 ~ 168
+	resupplyCooldownHours = 24
+
+#------------------------------------------------------------------------------
+# [towers] Co-op Outpost Communication Towers (/tower)
+# Pure system (zero blocks). Fueled with refined fuel buckets (24h each, max 7).
+# Monitors loaded Spore mobs in range; links with Bio-Satellite for instant
+# Calamity, Big Spore, Raid, and Blood Moon early-warning alerts.
+#------------------------------------------------------------------------------
+[towers]
+	#Enable Communication Towers (/tower setup/fuel/scan/list/mute/remove). Default: true
+	enableCommTowers = true
+	#Survivor Cash required to deploy a tower (108 = 12 Cash Stacks). Default: 108
+	# Default: 108
+	# Range: 0 ~ 10000
+	towerSetupCashCost = 108
+	#Detection & early-warning radius (blocks) around each tower. Default: 300
+	# Default: 300
+	# Range: 50 ~ 1000
+	towerRadius = 300
+	#Minimum distance (blocks) between any two towers in the same dimension. Default: 400
+	# Default: 400
+	# Range: 50 ~ 5000
+	minTowerSpacing = 400
+	#Max towers owned per player. Default: 1
+	# Default: 1
+	# Range: 1 ~ 10
+	maxTowersPerPlayer = 1
+	#Max total towers allowed server-wide. Default: 6
+	# Default: 6
+	# Range: 1 ~ 32
+	maxTowersServer = 6
+	#Starter fuel (hours) included when deploying a new tower. Default: 24
+	# Default: 24
+	# Range: 0 ~ 168
+	starterFuelHours = 24
+	#Real hours of uptime added per refined fuel bucket. Default: 24
+	# Default: 24
+	# Range: 1 ~ 168
+	fuelHoursPerBucket = 24
+	#Max stacked fuel capacity in buckets (7 = 168h / 7 days). Default: 7
+	# Default: 7
+	# Range: 1 ~ 30
+	maxFuelBuckets = 7
+	#Warn players in range when fuel drops below this many hours. Default: 6
+	# Default: 6
+	# Range: 1 ~ 48
+	lowFuelWarnHours = 6
+	#Minimum regular Spore mobs in range to trigger a minor cluster alert. Default: 3
+	# Default: 3
+	# Range: 1 ~ 50
+	clusterAlertMinCount = 3
+
+#------------------------------------------------------------------------------
+# [squad] Tactical Squad Tools, Daily Contracts & Service Records
+# Commands: /sos, /ping, /lastdeath, /contract, /stats, /sitrep
+#------------------------------------------------------------------------------
+[squad]
+	#Enable /sos, /ping, /lastdeath, /stats, and /sitrep commands. Default: true
+	enableSquadTools = true
+	#Cooldown in seconds for /sos (reduced to 120s inside an online tower). Default: 300
+	# Default: 300
+	# Range: 10 ~ 3600
+	sosCooldownSeconds = 300
+	#Cooldown in seconds for /ping. Default: 30
+	# Default: 30
+	# Range: 5 ~ 600
+	pingCooldownSeconds = 30
+	#Enable personal daily contracts (/contract). Default: true
+	enableDailyContracts = true
+	#Max contracts a player can complete per real-world day (IST). Default: 3
+	# Default: 3
+	# Range: 1 ~ 20
+	maxContractsPerDay = 3
+	#Show a compact 3-line sitrep briefing when a player logs in. Default: true
+	enableLoginBriefing = true
