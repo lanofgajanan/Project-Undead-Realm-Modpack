@@ -1,7 +1,9 @@
 package com.undeadrealm.ballistics;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -473,25 +475,72 @@ public final class CommTowerHandler {
 
         int total = reg + evo + hyp + exp + org + cal;
         boolean satOnline = BallisticsConfig.ENABLE_BIO_SATELLITE.get() && data.isSatelliteUnlocked();
-        String maxCap = formatDurationShort(BallisticsConfig.TOWER_MAX_FUEL_BUCKETS.get()
-                * BallisticsConfig.TOWER_FUEL_HOURS_PER_BUCKET.get() * 3_600_000L);
+        long maxMs = BallisticsConfig.TOWER_MAX_FUEL_BUCKETS.get()
+                * BallisticsConfig.TOWER_FUEL_HOURS_PER_BUCKET.get() * 3_600_000L;
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("\u00A7a\u00A7l\uD83D\uDCE1 [TOWER SCAN: ").append(tower.name).append("] \u00A77(").append(radius).append("m radius)\n");
-        sb.append("\u00A77  Fuel: \u00A7f").append(formatDurationShort(tower.remainingMs(now))).append(" / ").append(maxCap)
-                .append(" \u00A78| \u00A77Bio-Sat: ").append(satOnline ? "\u00A7bLINKED" : "\u00A78Offline").append("\n");
-        sb.append("\u00A77  Infected in Area: \u00A7f").append(total)
-                .append(" \u00A78[Reg:").append(reg)
-                .append(" Evo:").append(evo)
-                .append(" Hyp:").append(hyp)
-                .append(" Exp:").append(exp)
-                .append(" Org:").append(org)
-                .append(" Cal:").append(cal).append("]");
+        MutableComponent m = TacticalUi.header("\u00A7a", "\uD83D\uDCE1", "TOWER SCAN: " + tower.name, "\u00A77" + radius + "m radius");
+        m.append(TacticalUi.line("\u00A77Fuel: " + TacticalUi.fuelBar(tower.remainingMs(now), maxMs)
+                + " \u00A78| \u00A77Bio-Sat: " + (satOnline ? "\u00A7b\u2714 LINKED" : "\u00A78Offline")));
+        m.append(TacticalUi.line("\u00A77Infected in Area: \u00A7f" + total
+                + " \u00A78[Reg:" + reg + " Evo:" + evo + " Hyp:" + hyp
+                + " Exp:" + exp + " Org:" + org + " Cal:" + cal + "]"));
         if (nearestBigDesc != null) {
-            sb.append("\n\u00A7c  Nearest Major Threat: \u00A7f").append(nearestBigDesc);
+            m.append(TacticalUi.line("\u00A7cNearest Major Threat: \u00A7f" + nearestBigDesc));
         }
-        player.displayClientMessage(Component.literal(sb.toString()), false);
+        m.append(TacticalUi.actionBar(
+                TacticalUi.runBtn("\u21BB Rescan", ChatFormatting.GREEN, "/tower scan " + tower.name, "Rescan this tower's 300m area"),
+                TacticalUi.runBtn("\u26FD Refuel", ChatFormatting.GOLD, "/tower fuel " + tower.name, "Refuel using held fuel bucket"),
+                TacticalUi.runBtn("\uD83D\uDCE1 All Towers", ChatFormatting.AQUA, "/tower list", "List all communication towers"),
+                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI")
+        ));
+        m.append(TacticalUi.footer());
+        player.displayClientMessage(m, false);
         return 1;
+    }
+
+    public static Component buildTowerListPanel(MinecraftServer server, ServerPlayer playerOrNull) {
+        CommunitySavedData data = CommunitySavedData.get(server.overworld());
+        long now = System.currentTimeMillis();
+        long maxMs = BallisticsConfig.TOWER_MAX_FUEL_BUCKETS.get()
+                * BallisticsConfig.TOWER_FUEL_HOURS_PER_BUCKET.get() * 3_600_000L;
+        int online = data.countOnlineTowers(now);
+        boolean muted = false;
+        if (playerOrNull != null) {
+            muted = data.getOrCreateRecord(playerOrNull.getUUID().toString(), playerOrNull.getGameProfile().getName()).towerMuted;
+        }
+
+        MutableComponent m = TacticalUi.header("\u00A7a", "\uD83D\uDCE1", "COMMUNICATION TOWERS",
+                "\u00A7f" + online + "/" + data.getTowers().size() + " ONLINE");
+        if (data.getTowers().isEmpty()) {
+            m.append(TacticalUi.line("\u00A77No towers deployed yet. Deploy one for \u00A7a"
+                    + BallisticsConfig.TOWER_SETUP_CASH_COST.get() + " Cash\u00A77 (includes 24h fuel)."));
+        } else {
+            for (CommunitySavedData.TowerData t : data.getTowers()) {
+                long rem = t.remainingMs(now);
+                boolean isUp = rem > 0L;
+                String dot = isUp ? "\u00A7a\u25CF " : "\u00A7c\u25CF ";
+                String dimTag = "";
+                if (t.dimension != null && !"minecraft:overworld".equals(t.dimension)) {
+                    int colon = t.dimension.indexOf(':');
+                    dimTag = " (" + (colon >= 0 ? t.dimension.substring(colon + 1) : t.dimension) + ")";
+                }
+                MutableComponent row = Component.literal(dot + "\u00A7f" + t.name
+                        + " \u00A78[" + t.ownerName + "] " + TacticalUi.fuelBar(rem, maxMs)
+                        + " \u00A78@ " + t.x + "," + t.z + dimTag + " ")
+                        .append(TacticalUi.runBtn("Scan", ChatFormatting.AQUA, "/tower scan " + t.name, "Scan " + t.name))
+                        .append(Component.literal(" "))
+                        .append(TacticalUi.runBtn("Fuel", ChatFormatting.GOLD, "/tower fuel " + t.name, "Refuel " + t.name + " with held bucket"));
+                m.append(TacticalUi.rawLine(row));
+            }
+        }
+        m.append(TacticalUi.actionBar(
+                TacticalUi.suggestBtn("+ Setup Tower", ChatFormatting.GREEN, "/tower setup ", "Type a tower name to deploy here"),
+                TacticalUi.runBtn(muted ? "\uD83D\uDD07 Unmute" : "\uD83D\uDD0A Mute", ChatFormatting.GRAY, "/tower mute", "Toggle minor cluster alerts"),
+                TacticalUi.runBtn("\uD83D\uDEF0 Bio-Sat", ChatFormatting.AQUA, "/bio-satellite", "Open Bio-Satellite telemetry"),
+                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI")
+        ));
+        m.append(TacticalUi.footer());
+        return m;
     }
 
     public static String listTowers(MinecraftServer server) {

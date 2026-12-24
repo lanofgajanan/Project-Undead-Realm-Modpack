@@ -165,6 +165,7 @@ public final class BallisticsConfig {
     public static final ModConfigSpec.IntValue SUPPLY_DROP_DELAY_SECONDS;
     public static final ModConfigSpec.IntValue SUPPLY_DROP_SUPER_MOB_COUNT;
     public static final ModConfigSpec.IntValue SUPPLY_DROP_MAX_PENDING;
+    public static final ModConfigSpec.BooleanValue SUPPLY_DROP_ENABLE_MODIFIERS;
 
     public static final ModConfigSpec SPEC;
 
@@ -706,19 +707,20 @@ public final class BallisticsConfig {
         BUILDER.comment(
                 "------------------------------------------------------------------------------",
                 " [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)",
-                " Normal Drop (10 Cash Stacks): Safe gear crate, ZERO Spore mobs.",
-                " Super Drop  (15 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!",
+                " Normal Drop (15 Cash Stacks): Safe gear crate, ZERO Spore mobs.",
+                " Super Drop  (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!",
+                " Core items are guaranteed; bonus loot rolls by chance + random Drop Modifier.",
                 "------------------------------------------------------------------------------"
         ).push("supply_drop");
         ENABLE_SUPPLY_DROPS = BUILDER
                 .comment("Enable coordinate-selectable /supplydrop and /drop commands. Default: true")
                 .define("enableSupplyDrops", true);
         SUPPLY_DROP_NORMAL_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 10")
-                .defineInRange("normalDropCostStacks", 10, 1, 64);
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 15")
+                .defineInRange("normalDropCostStacks", 15, 1, 64);
         SUPPLY_DROP_SUPER_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Super Supply Drop. Default: 15")
-                .defineInRange("superDropCostStacks", 15, 1, 64);
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Super Supply Drop. Default: 25")
+                .defineInRange("superDropCostStacks", 25, 1, 64);
         SUPPLY_DROP_COOLDOWN_SECONDS = BUILDER
                 .comment("Per-player cooldown in seconds between supply drop calls. Default: 300")
                 .defineInRange("dropCooldownSeconds", 300, 0, 3600);
@@ -734,6 +736,9 @@ public final class BallisticsConfig {
         SUPPLY_DROP_MAX_PENDING = BUILDER
                 .comment("Max concurrent inbound supply drops allowed server-wide. Default: 3")
                 .defineInRange("maxPendingDrops", 3, 1, 10);
+        SUPPLY_DROP_ENABLE_MODIFIERS = BUILDER
+                .comment("Roll random drop modifiers (Armory Surplus, Field Hospital, Ordnance Cache, Spec-Ops Jackpot, Rough Re-entry, Blood Signal). Default: true")
+                .define("enableDropModifiers", true);
         BUILDER.pop();
 
         SPEC = BUILDER.build();

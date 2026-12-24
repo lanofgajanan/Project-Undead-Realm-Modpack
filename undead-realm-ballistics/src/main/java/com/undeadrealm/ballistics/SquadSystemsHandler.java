@@ -1,10 +1,12 @@
 package com.undeadrealm.ballistics;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -80,13 +82,15 @@ public final class SquadSystemsHandler {
                         + " \u00A78| \u00A77Goal: \u00A7e" + goal.title() + " (" + gProg + "/" + gTarget + ")"
                         + " \u00A78| \u00A77Rank: \u00A7a" + rank
         ), false);
-        sp.displayClientMessage(Component.literal(
+        MutableComponent gridLine = Component.literal(
                 "\u00A78[\u00A7bGRID\u00A78] \u00A77Bio-Sat: " + satStr
                         + " \u00A78| \u00A77Relay: " + relStr
                         + " \u00A78| \u00A77Towers: \u00A7f" + data.countOnlineTowers(now) + "/" + data.getTowers().size()
-                        + " \u00A78| \u00A77Contract: \u00A7e" + contractStr
-                        + " \u00A78| \u00A7f/sitrep"
-        ), false);
+                        + " \u00A78| \u00A77Contract: \u00A7e" + contractStr + " "
+        ).append(TacticalUi.runBtn("\uD83D\uDDA5 Open HQ", ChatFormatting.AQUA, "/hq", "Open interactive Tactical HQ GUI"))
+                .append(Component.literal(" "))
+                .append(TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.YELLOW, "/sitrep", "View clickable server dashboard"));
+        sp.displayClientMessage(gridLine, false);
     }
 
     @SubscribeEvent
@@ -315,20 +319,106 @@ public final class SquadSystemsHandler {
             rec.activeContractTarget = chosen.target();
             rec.activeContractAwarded = false;
             data.markRecordsDirty();
-            player.displayClientMessage(Component.literal(
-                    "\u00A76[NEW CONTRACT] \u00A7f" + chosen.label()
-                            + " \u00A78| Reward: \u00A7a" + chosen.cashReward() + " Cash + 1 Mag\u00A78 (+" + Math.min(4, data.countOnlineTowers(System.currentTimeMillis())) + " Tower bonus)"
-            ), false);
+            player.displayClientMessage(
+                    TacticalUi.header("\u00A76", "\uD83D\uDCDC", "NEW DAILY CONTRACT", "\u00A7f" + (rec.contractsDoneToday + 1) + "/" + maxPerDay)
+                            .append(TacticalUi.line("\u00A7f" + chosen.label()))
+                            .append(TacticalUi.line("\u00A77Reward: \u00A7a" + chosen.cashReward() + " Cash + 1 Mag \u00A78(+" + Math.min(4, data.countOnlineTowers(System.currentTimeMillis())) + " Tower bonus)"))
+                            .append(TacticalUi.actionBar(
+                                    TacticalUi.runBtn("\uD83D\uDCCA Stats", ChatFormatting.YELLOW, "/stats", "View Service Record"),
+                                    TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View server sitrep"),
+                                    TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI")
+                            ))
+                            .append(TacticalUi.footer()),
+                    false
+            );
             return 1;
         }
 
         ContractDef def = findContract(rec.activeContractType);
-        player.displayClientMessage(Component.literal(
-                "\u00A76[ACTIVE CONTRACT] \u00A7f" + def.label()
-                        + " \u00A77(" + rec.activeContractProgress + "/" + rec.activeContractTarget + ")"
-                        + " \u00A78| Done today: " + rec.contractsDoneToday + "/" + maxPerDay
-        ), false);
+        player.displayClientMessage(
+                TacticalUi.header("\u00A76", "\uD83D\uDCDC", "ACTIVE CONTRACT", "\u00A77Today: \u00A7f" + rec.contractsDoneToday + "/" + maxPerDay)
+                        .append(TacticalUi.line("\u00A7f" + def.label()))
+                        .append(TacticalUi.line(TacticalUi.progressBar(rec.activeContractProgress, rec.activeContractTarget, 10)))
+                        .append(TacticalUi.actionBar(
+                                TacticalUi.runBtn("\uD83D\uDCCA Stats", ChatFormatting.YELLOW, "/stats", "View Service Record"),
+                                TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View server sitrep"),
+                                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI")
+                        ))
+                        .append(TacticalUi.footer()),
+                false
+        );
         return 1;
+    }
+
+    public static Component buildStatsPanel(ServerPlayer player) {
+        CommunitySavedData data = CommunitySavedData.get(player.serverLevel().getServer().overworld());
+        CommunitySavedData.PlayerRecord rec = data.getOrCreateRecord(player.getUUID().toString(), player.getGameProfile().getName());
+        int bm = data.getBloodMoonsSurvived().getOrDefault(player.getGameProfile().getName(), 0);
+        int goalPts = data.getTotalGoalContributions().getOrDefault(player.getGameProfile().getName(), 0);
+        String rank = resolveRank(rec);
+
+        return TacticalUi.header("\u00A76", "\u2605", "SERVICE RECORD", "\u00A7f" + player.getGameProfile().getName())
+                .append(TacticalUi.line("\u00A77Rank: \u00A7a\u00A7l" + rank))
+                .append(TacticalUi.line("\u00A77Spore Kills: \u00A7f" + rec.sporeKills + " \u00A78(Melee: " + rec.meleeKills + ") \u00A78| \u00A77Calamities: \u00A7c" + rec.calamityAssists))
+                .append(TacticalUi.line("\u00A77Pillager Kills: \u00A7f" + rec.pillagerKills + " \u00A78| \u00A77Blood Moons: \u00A7e" + bm))
+                .append(TacticalUi.line("\u00A77Contracts: \u00A7f" + rec.contractsCompleted + " \u00A78| \u00A77Goal Pts: \u00A7a" + goalPts + " \u00A78| \u00A77Donations: \u00A7b" + rec.projectDonations))
+                .append(TacticalUi.actionBar(
+                        TacticalUi.runBtn("\uD83D\uDCDC Contract", ChatFormatting.GOLD, "/contract", "View or assign daily contract"),
+                        TacticalUi.runBtn("\uD83C\uDFC6 Hall", ChatFormatting.LIGHT_PURPLE, "/realmhall", "Open Hall of Fame"),
+                        TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI")
+                ))
+                .append(TacticalUi.footer());
+    }
+
+    public static Component buildSitrepPanel(MinecraftServer server, ServerPlayer playerOrNull) {
+        CommunitySavedData data = CommunitySavedData.get(server.overworld());
+        long now = System.currentTimeMillis();
+        CommunityGoalHandler.GoalDef goal = CommunityGoalHandler.getActiveGoal(data);
+        int gTarget = CommunityGoalHandler.getActiveTarget(data);
+        int gProg = Math.min(gTarget, data.getGoalProgress());
+
+        String relayStatus;
+        if (!data.isRelayUnlocked()) {
+            relayStatus = "\u00A7e" + BioSatelliteHandler.getRelayPercent(data) + "% Built";
+        } else if (playerOrNull == null) {
+            relayStatus = "\u00A7a\u2714 ONLINE";
+        } else {
+            long cdMs = BallisticsConfig.RELAY_RESUPPLY_COOLDOWN_HOURS.get() * 3_600_000L;
+            long last = data.getLastResupplyMs(playerOrNull.getUUID().toString());
+            long elapsed = now - last;
+            relayStatus = (last <= 0L || elapsed >= cdMs)
+                    ? "\u00A7a\u2714 ONLINE (/resupply READY!)"
+                    : "\u00A7aONLINE \u00A77(in " + CommTowerHandler.formatDurationShort(cdMs - elapsed) + ")";
+        }
+
+        MutableComponent m = TacticalUi.header("\u00A7b", "\u2605", "UNDEAD REALM SITREP", "\u00A7fCh." + data.getChapter());
+        m.append(TacticalUi.line("\u00A77Goal: \u00A7e" + goal.title() + " " + TacticalUi.progressBar(gProg, gTarget, 8)));
+        m.append(TacticalUi.line("\u00A77Bio-Sat: " + (data.isSatelliteUnlocked()
+                ? "\u00A7a\u2714 ONLINE \u00A77(DEFCON " + BioSatelliteHandler.getCurrentDefcon(server) + ")"
+                : "\u00A7e" + BioSatelliteHandler.getSatellitePercent(data) + "% Built")));
+        m.append(TacticalUi.line("\u00A77Relay: " + relayStatus));
+        m.append(TacticalUi.line("\u00A77Towers: \u00A7f" + data.countOnlineTowers(now) + "/" + data.getTowers().size() + " online \u00A78| \u00A77Blood Moon: \u00A7c" + nextBloodMoonCountdown()));
+        if (playerOrNull != null) {
+            CommunitySavedData.PlayerRecord rec = data.getOrCreateRecord(playerOrNull.getUUID().toString(), playerOrNull.getGameProfile().getName());
+            m.append(TacticalUi.line("\u00A77Rank: \u00A7a" + resolveRank(rec) + " \u00A78| \u00A77Contracts Today: \u00A7f" + rec.contractsDoneToday + "/" + BallisticsConfig.MAX_CONTRACTS_PER_DAY.get()));
+        }
+        m.append(TacticalUi.divider());
+        m.append(TacticalUi.actionBar(
+                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open interactive 27-slot HQ menu"),
+                TacticalUi.runBtn("\uD83D\uDEF0 Bio-Sat", ChatFormatting.AQUA, "/bio-satellite", "Bio-Satellite telemetry & donations"),
+                TacticalUi.runBtn("\uD83D\uDCE1 Relay", ChatFormatting.GOLD, "/relay", "Orbital Relay & /resupply"),
+                TacticalUi.runBtn("\uD83D\uDCE1 Towers", ChatFormatting.GREEN, "/tower list", "Manage Communication Towers")
+        ));
+        m.append(Component.literal("\n"));
+        m.append(TacticalUi.actionBar(
+                TacticalUi.runBtn("\u2708 Drops", ChatFormatting.GOLD, "/supplydrop", "Call Normal or Super Supply Drop"),
+                TacticalUi.runBtn("\uD83C\uDFAF Goal", ChatFormatting.YELLOW, "/goal", "View active Community Goal"),
+                TacticalUi.runBtn("\uD83D\uDCDC Contract", ChatFormatting.YELLOW, "/contract", "View or assign daily contract"),
+                TacticalUi.runBtn("\uD83D\uDCCA Stats", ChatFormatting.GRAY, "/stats", "View Service Record"),
+                TacticalUi.runBtn("\uD83C\uDFC6 Hall", ChatFormatting.LIGHT_PURPLE, "/realmhall", "Hall of Fame")
+        ));
+        m.append(TacticalUi.footer());
+        return m;
     }
 
     public static String formatStats(ServerPlayer player) {
@@ -421,7 +511,7 @@ public final class SquadSystemsHandler {
         return CONTRACTS.get(0);
     }
 
-    private static String nextBloodMoonCountdown() {
+    static String nextBloodMoonCountdown() {
         if (!BallisticsConfig.ENABLE_BLOODMOON.get()) return "Disabled";
         ZonedDateTime now = BloodMoonHandler.getLocalNow();
         if (BloodMoonHandler.isInWindow(now)) return "ACTIVE NOW!";

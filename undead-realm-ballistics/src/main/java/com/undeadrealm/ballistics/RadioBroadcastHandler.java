@@ -55,8 +55,8 @@ public final class RadioBroadcastHandler {
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Reminder: infected never carry cash. Loot pre-war chests, complete daily /contract jobs, raid Pillagers, or liquidate surplus rifles.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 105.5\u00A78] \u00A77\"Black Market tankers buy crude oil, diesel, and gasoline buckets once Chapter 2 opens. Keep your TFMG & IE refineries pumping.\"",
             // Supply Drops
-            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"Need gear fast? Call a safe Normal Supply Drop (10 Cash Stacks, ZERO Spore mobs) at chosen coords: \u00A7e/supplydrop normal <x> <z>\u00A77.\"",
-            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"High-risk payout: Super Supply Drops (15 Cash Stacks) drop T3/T4 rifles & rare ammo mods \u2014 but attract Spore mobs! Pick open ground: \u00A7e/supplydrop super <x> <z>\u00A77.\"",
+            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"Need gear fast? Call a safe Normal Supply Drop (15 Cash Stacks, ZERO Spore mobs, random drop modifier): \u00A7e/supplydrop normal <x> <z>\u00A77.\"",
+            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"High-risk payout: Super Supply Drops (25 Cash Stacks) roll bonus T3/T4 gear & rare mods \u2014 but attract Spore mobs! Pick open ground: \u00A7e/supplydrop super <x> <z>\u00A77.\"",
             "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"Short alias: \u00A7e/drop normal\u00A77 or \u00A7e/drop super\u00A77 lands on your current position. Check active inbound flares with \u00A7e/drop status\u00A77.\"",
             // Class Crafting & Gunsmith
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 105.5\u00A78] \u00A77\"Gunsmith bonus ammo stacks automatically on tacz:ammo crafts: Gunner +50%, Ghost +25%, Recon/Breacher +20%, Technician +15%.\"",
@@ -174,7 +174,7 @@ public final class RadioBroadcastHandler {
             case 2 -> {
                 String satStr;
                 if (data.isSatelliteUnlocked()) {
-                    BioSatelliteHandler.SweepReport r = BioSatelliteHandler.runSweep(server, false);
+                    BioSatelliteHandler.SweepReport r = BioSatelliteHandler.getCachedOrRunSweep(server);
                     satStr = "\u00A7aONLINE \u00A77(DEFCON " + r.defcon() + ", Hiveminds: \u00A7f"
                             + r.totalHiveminds() + "\u00A77, Mounds: \u00A7f" + r.moundCount()
                             + "\u00A77, Hotspot: \u00A7e" + r.hotspotSector() + "\u00A77)";

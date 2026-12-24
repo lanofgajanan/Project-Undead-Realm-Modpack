@@ -262,7 +262,7 @@ You can only pick ONE class. Choose wisely.
 
 ---
 
-## Server Systems & Commands (v1.2.2 / Ballistics 1.1.0)
+## Server Systems & Commands (v1.2.3 / Ballistics 1.2.0)
 
 ### Supply Radio (Black Market Terminal)
 - **5 Channels** (`Sneak + Right-click` empty-handed to cycle channels 1–5):
@@ -313,13 +313,22 @@ You can only pick ONE class. Choose wisely.
 - Random Enhanced Celestials Blood Moons are disabled.
 - Server-wide Blood Moon Sieges run on **Saturdays 18:00–22:00 IST** (survive + hit the kill threshold for Dawn Siege Rewards).
 
-### Orbital Supply Drops (v1.2.2)
+### Tactical HQ GUI & Clickable UI (v1.2.3)
+- `/hq` *(aliases `/terminal`, `/menu`)* — Opens a 27-slot interactive server-side Tactical HQ Chest GUI with live tooltips and left/right-click shortcuts for every server system (Sitrep, Bio-Satellite, Orbital Relay, Comm Towers, Supply Drops, Weekly Goal, Daily Contract/Stats, Hall of Fame/Last Death, Sell/Appraise Gun, Squad Comms, and AP Combat Cheat Sheet).
+- All major command outputs (`/bio-satellite`, `/relay`, `/tower`, `/supplydrop`, `/goal`, `/sitrep`, `/stats`, `/contract`, `/realmhall`, `/sellgun`) now use framed clickable/hoverable chat panels.
+
+### Supply Radio Config & Gold Buff (v1.2.3)
+- All **101** radio offers across 5 channels and **17** gun buyback values are editable in `config/undead_realm_radio_trades.json` (hot-reloads via OP `/undeadrealm radio reload` or reset via `/undeadrealm radio reset-trades`).
+- **Gold Ingot** sell trade buffed to **5 Cash** (Supply Radio Ch.5, Weaponsmith, and Wandering Trader).
+
+### Orbital Supply Drops (v1.2.3)
 - `/supplydrop` *(alias `/drop`)* — Show costs, cooldown, and usage.
 - `/supplydrop status` — List inbound drops & your remaining cooldown.
-- `/supplydrop normal [x z]` — **10 Cash Stacks** — Safe gear crate (loaded T2/T3 gun, ammo + matching bonus ammo, attachment, 4x medkits, 2x plates, food & grenades). **Zero Spore mobs.**
-- `/supplydrop super [x z]` — **15 Cash Stacks** — Heavy drop (loaded T3/T4 primary + secondary gun, rare FMJ/HP/HE/I ammo mod, silencer/optic, 6x medkits, 4x plates, enchanted gapple, C4, steel & diesel bucket). **Spawns 10 Spore mobs (30% elite)!**
-- Overworld only, max `250m` from caller, `300s` cooldown, `15s` flare smoke descent, auto-refunds if no safe empty block is found.
+- `/supplydrop normal [x z]` — **15 Cash Stacks** — Safe gear crate (guaranteed loaded T2/T3 gun, ammo, attachment, meds & plates + chance-based bonus gear). **Zero Spore mobs.**
+- `/supplydrop super [x z]` — **25 Cash Stacks** — Heavy drop (guaranteed loaded T3/T4 primary, ammo, rare FMJ/HP/HE/I ammo mod, meds & plates + chance-based secondary gun, attachments, enchanted gapple, C4/claymores, steel & diesel). **Spawns 10+ Spore mobs!**
+- **Random Drop Modifiers:** Each drop rolls one of 6 weighted modifiers (`Standard Manifest`, `Armory Surplus`, `Field Hospital`, `Ordnance Cache`, `Spec-Ops Jackpot`, `Rough Re-entry`), plus a **25% `Blood Signal`** chance on Super Drops (`+4` elite Spore, `+15%` bonus loot chance).
+- Live **BossBar countdown**, touchdown **screen titles** within `120m`, flare smoke column, Overworld only, max `250m`, `300s` cooldown, auto-refunds if blocked.
 
-### Atmospheric Radio & Live Dispatches (v1.2.2)
+### Atmospheric Radio & Live Dispatches (v1.2.3)
 - 26 informative radio broadcasts covering AP thresholds, melee Armor-Crack/Slayer Momentum, Supply Drops, class recipes, Gunsmith ammo bonuses, orbital projects, and squad tools.
 - Every 3rd broadcast rotates through **4 live telemetry dispatches**: Active Goal, Market/Chapter Discounts, Bio-Sat & Relay Status, and Tower Fuel + Blood Moon Countdown.

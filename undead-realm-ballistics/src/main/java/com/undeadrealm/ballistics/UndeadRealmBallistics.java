@@ -57,6 +57,7 @@ public final class UndeadRealmBallistics {
     private void onConfigLoading(ModConfigEvent.Loading event) {
         if (event.getConfig().getSpec() == BallisticsConfig.SPEC) {
             BallisticsHandler.rebuildCaches();
+            RadioTradesConfig.get();
             LOGGER.info("[Undead Realm Ballistics] Config loaded and caches built.");
         }
     }

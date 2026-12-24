@@ -1,8 +1,10 @@
 package com.undeadrealm.ballistics;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -264,6 +266,9 @@ public final class CommunityGoalHandler {
                         + " \u00A7aCOMPLETE! \u00A7f24h -20% Supply Radio Discount active!"),
                 false
         );
+        TacticalUi.broadcastTitle(server,
+                "\u00A76\u00A7l\u2605 GOAL COMPLETE!",
+                "\u00A7a" + finished.title() + " \u00A78\u2022 \u00A7e24h -20% Radio Sale!");
 
         // Unlock Server Chapter if linked
         if (BallisticsConfig.AUTO_ADVANCE_CHAPTERS.get()
@@ -368,6 +373,43 @@ public final class CommunityGoalHandler {
             }
         }
         return sb.toString();
+    }
+
+    public static Component buildGoalPanel(MinecraftServer server) {
+        CommunitySavedData data = CommunitySavedData.get(server.overworld());
+        GoalDef goal = getActiveGoal(data);
+        int target = getActiveTarget(data);
+        int progress = Math.min(target, data.getGoalProgress());
+
+        MutableComponent m = TacticalUi.header("\u00A76", "\u2605", "COMMUNITY GOAL",
+                "\u00A7bCh." + data.getChapter() + (goal.isSupplyDrive() ? " \u00A78\u2022 \u00A7eSUPPLY DRIVE" : " \u00A78\u2022 \u00A7cPURGE"));
+        m.append(TacticalUi.line("\u00A7f\u00A7l" + goal.title()));
+        m.append(TacticalUi.line("\u00A77" + goal.description()));
+        m.append(TacticalUi.line(TacticalUi.progressBar(progress, target, 12)));
+        if (data.isRadioDiscountActive()) {
+            long hrsLeft = Math.max(1L, (data.getRadioDiscountUntilMs() - System.currentTimeMillis()) / 3_600_000L);
+            m.append(TacticalUi.line("\u00A7a\u2605 Active Perk: -20% Supply Radio Sale (" + hrsLeft + "h left)"));
+        }
+        List<Map.Entry<String, Integer>> top = data.getGoalContributions().entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder()))
+                .limit(3)
+                .toList();
+        if (!top.isEmpty()) {
+            StringBuilder c = new StringBuilder("\u00A77Top Contributors: ");
+            for (int i = 0; i < top.size(); i++) {
+                if (i > 0) c.append("\u00A78, ");
+                c.append("\u00A7f").append(top.get(i).getKey()).append("\u00A77 (").append(top.get(i).getValue()).append(")");
+            }
+            m.append(TacticalUi.line(c.toString()));
+        }
+        m.append(TacticalUi.actionBar(
+                goal.isSupplyDrive() ? TacticalUi.runBtn("+ Donate Held", ChatFormatting.GREEN, "/goal donate", "Donate item held in your main hand") : null,
+                TacticalUi.runBtn("\uD83C\uDFC6 Hall of Fame", ChatFormatting.GOLD, "/realmhall", "View server Hall of Fame"),
+                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI"),
+                TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View unified server sitrep")
+        ));
+        m.append(TacticalUi.footer());
+        return m;
     }
 
     public static void adminAddProgress(MinecraftServer server, int amount) {

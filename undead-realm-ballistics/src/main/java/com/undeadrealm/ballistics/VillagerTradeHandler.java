@@ -49,7 +49,7 @@ public final class VillagerTradeHandler {
         l1.add(sell(gun("tacz:m1911", "SEMI"), cash(12), 12, 2));
         l1.add(sell(gun("tacz:db_short", "SEMI"), cash(12), 12, 2));
         l1.add(sell(gun("tacz:db_long", "SEMI"), cash(14), 12, 2));
-        l1.add(sell(new ItemStack(Items.GOLD_INGOT, 1), cash(2), 16, 1));
+        l1.add(sell(new ItemStack(Items.GOLD_INGOT, 1), cash(5), 16, 1));
 
         // Level 2: .308, starter pistols + mid gun buyback + Diamond exchange
         List<VillagerTrades.ItemListing> l2 = trades.get(2);
@@ -128,7 +128,7 @@ public final class VillagerTradeHandler {
         generic.add(buy(bundles(3), gun("tacz:cz75", "SEMI"), 2, 5));
         generic.add(buy(bundles(4), gun("tacz:m9a4", "SEMI"), 2, 5));
         // Valuables exchange
-        generic.add(sell(new ItemStack(Items.GOLD_INGOT, 1), cash(2), 16, 1));
+        generic.add(sell(new ItemStack(Items.GOLD_INGOT, 1), cash(5), 16, 1));
         generic.add(sell(new ItemStack(Items.DIAMOND, 1), cash(12), 12, 4));
 
         List<VillagerTrades.ItemListing> rare = event.getRareTrades();

@@ -2,6 +2,7 @@ package com.undeadrealm.ballistics;
 
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.api.item.attachment.AttachmentType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -272,9 +273,14 @@ public final class SupplyRadioBlock extends Block {
             pendingSales.put(sp.getUUID(), new PendingSale(gunKey, now + 10_000L));
             serverLevel.playSound(null, radioPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 0.9f);
             sp.displayClientMessage(
-                    Component.literal("\u00A7e[Supply Radio] Appraised \u00A7f" + gunName + " \u00A7efor \u00A7a" + value + " Survivor Cash\u00A7e"
-                            + (relayBonus ? " \u00A7b(Relay bonus)" : "")
-                            + "\u00A7e. Run \u00A7f/sellgun confirm \u00A7e(or \u00A7f/sellgun\u00A7e again within 10s) to sell!"),
+                    TacticalUi.header("\u00A7a", "\uD83D\uDCB5", "GUN APPRAISAL", "\u00A7a" + value + " Cash")
+                            .append(TacticalUi.line("\u00A7f" + gunName + (relayBonus ? " \u00A7b(Relay bonus included)" : "")))
+                            .append(TacticalUi.line("\u00A77Click below within \u00A7e10s\u00A77 to confirm sale:"))
+                            .append(TacticalUi.actionBar(
+                                    TacticalUi.runBtn("\u2714 CONFIRM SELL", ChatFormatting.GREEN, "/sellgun confirm", "Sell " + gunName + " for " + value + " Survivor Cash"),
+                                    TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI")
+                            ))
+                            .append(TacticalUi.footer()),
                     false
             );
             return 1;

@@ -3,10 +3,12 @@ package com.undeadrealm.ballistics;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.resource.index.CommonGunIndex;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -714,12 +716,16 @@ public final class BioSatelliteHandler {
         return report;
     }
 
-    static int getCurrentDefcon(MinecraftServer server) {
+    static SweepReport getCachedOrRunSweep(MinecraftServer server) {
         SweepReport snap = cachedReport;
         if (snap != null && (System.currentTimeMillis() - cachedReportMs) < 10_000L) {
-            return snap.defcon();
+            return snap;
         }
-        return runSweep(server, false).defcon();
+        return runSweep(server, false);
+    }
+
+    static int getCurrentDefcon(MinecraftServer server) {
+        return getCachedOrRunSweep(server).defcon();
     }
 
     private static String defconLabel(int d) {
@@ -804,9 +810,184 @@ public final class BioSatelliteHandler {
         }
     }
 
+    static int getSatellitePercent(CommunitySavedData data) {
+        int hT = BallisticsConfig.SAT_HULL_TARGET.get();
+        int aT = BallisticsConfig.SAT_AVIONICS_TARGET.get();
+        int fT = BallisticsConfig.SAT_FUEL_TARGET.get();
+        int bT = BallisticsConfig.SAT_BIO_SAMPLE_TARGET.get();
+        int cT = BallisticsConfig.SAT_CASH_STACKS_TARGET.get();
+        int totalCur = Math.min(hT, data.getSatHull()) + Math.min(aT, data.getSatAvionics())
+                + Math.min(fT, data.getSatFuel()) + Math.min(bT, data.getSatBioSamples())
+                + Math.min(cT, data.getSatCashStacks());
+        int totalMax = hT + aT + fT + bT + cT;
+        return totalMax > 0 ? (totalCur * 100) / totalMax : 100;
+    }
+
+    static int getRelayPercent(CommunitySavedData data) {
+        int hT = BallisticsConfig.RELAY_HULL_TARGET.get();
+        int eT = BallisticsConfig.RELAY_ELECTRONICS_TARGET.get();
+        int fT = BallisticsConfig.RELAY_FUEL_TARGET.get();
+        int cT = BallisticsConfig.RELAY_CASH_STACKS_TARGET.get();
+        int totalCur = Math.min(hT, data.getRelayHull()) + Math.min(eT, data.getRelayElectronics())
+                + Math.min(fT, data.getRelayFuel()) + Math.min(cT, data.getRelayCashStacks());
+        int totalMax = hT + eT + fT + cT;
+        return totalMax > 0 ? (totalCur * 100) / totalMax : 100;
+    }
+
+    public static Component buildSatellitePanel(MinecraftServer server, ServerPlayer playerOrNull) {
+        if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.ENABLE_BIO_SATELLITE.get()) {
+            return TacticalUi.header("\u00A7b", "\uD83D\uDEF0", "ORBITAL BIO-SATELLITE", "\u00A7cDISABLED")
+                    .append(TacticalUi.line("\u00A7cSystem is disabled in config."))
+                    .append(TacticalUi.footer());
+        }
+        CommunitySavedData data = CommunitySavedData.get(server.overworld());
+        if (!data.isSatelliteUnlocked()) {
+            int pct = getSatellitePercent(data);
+            MutableComponent m = TacticalUi.header("\u00A7b", "\uD83D\uDEF0", "ORBITAL BIO-SATELLITE", "\u00A7e" + pct + "% BUILT");
+            m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatHull(), BallisticsConfig.SAT_HULL_TARGET.get())
+                    + "\u00A77Hull (Steel/Heavy/Sturdy): " + TacticalUi.progressBar(data.getSatHull(), BallisticsConfig.SAT_HULL_TARGET.get(), 10)));
+            m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatAvionics(), BallisticsConfig.SAT_AVIONICS_TARGET.get())
+                    + "\u00A77Avionics (Circuit/Mech/Tube): " + TacticalUi.progressBar(data.getSatAvionics(), BallisticsConfig.SAT_AVIONICS_TARGET.get(), 10)));
+            m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatFuel(), BallisticsConfig.SAT_FUEL_TARGET.get())
+                    + "\u00A77Propellant (Refined Fuel): " + TacticalUi.progressBar(data.getSatFuel(), BallisticsConfig.SAT_FUEL_TARGET.get(), 10)));
+            m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatBioSamples(), BallisticsConfig.SAT_BIO_SAMPLE_TARGET.get())
+                    + "\u00A77Bio-Sensors (Spore Organs): " + TacticalUi.progressBar(data.getSatBioSamples(), BallisticsConfig.SAT_BIO_SAMPLE_TARGET.get(), 10)));
+            m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get())
+                    + "\u00A77Launch Fund (Cash Stacks): " + TacticalUi.progressBar(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get(), 10)));
+            appendTopContributorsComp(m, data.getSatContributors());
+            m.append(TacticalUi.line("\u00A77Hold any material above and click \u00A7a[+ Donate Held]\u00A77!"));
+            m.append(TacticalUi.actionBar(
+                    TacticalUi.runBtn("+ Donate Held", ChatFormatting.GREEN, "/bio-satellite donate", "Donate items held in your main hand"),
+                    TacticalUi.runBtn("\u21BB Refresh", ChatFormatting.AQUA, "/bio-satellite", "Refresh Bio-Satellite progress"),
+                    TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI"),
+                    TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View unified server sitrep")
+            ));
+            m.append(TacticalUi.footer());
+            return m;
+        }
+
+        if (playerOrNull != null) {
+            long now = System.currentTimeMillis();
+            int baseCd = BallisticsConfig.SAT_SCAN_COOLDOWN_SECONDS.get();
+            boolean inTower = CommTowerHandler.isPlayerInOnlineTower(playerOrNull, data, now);
+            long cdMs = (inTower ? Math.min(baseCd, 10) : baseCd) * 1000L;
+            Long prev = lastScanMs.get(playerOrNull.getUUID());
+            if (prev != null && (now - prev) < cdMs) {
+                long left = Math.max(1L, (cdMs - (now - prev)) / 1000L);
+                return TacticalUi.header("\u00A7b", "\uD83D\uDEF0", "BIO-SATELLITE", "\u00A7eRECHARGING")
+                        .append(TacticalUi.line("\u00A7eOrbital optics recharging — ready in \u00A7f" + left + "s\u00A7e."
+                                + (inTower ? " \u00A7b(Tower boost: 10s cd)" : " \u00A78(10s inside online tower)")))
+                        .append(TacticalUi.actionBar(
+                                TacticalUi.runBtn("\uD83D\uDCE1 Towers", ChatFormatting.GREEN, "/tower list", "Check Communication Towers"),
+                                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI")
+                        ))
+                        .append(TacticalUi.footer());
+            }
+            lastScanMs.put(playerOrNull.getUUID(), now);
+        }
+
+        SweepReport r = runSweep(server, false);
+        MutableComponent m = TacticalUi.header("\u00A7b", "\uD83D\uDEF0", "BIO-SATELLITE TELEMETRY", defconLabel(r.defcon()));
+        m.append(TacticalUi.line("\u00A77Proto Hiveminds: \u00A7f" + r.totalHiveminds() + "/" + r.protoWorldThreshold()
+                + deltaStr(r.deltaHiveminds(), r.hasDelta())
+                + (r.totalHiveminds() >= r.protoWorldThreshold() ? " \u00A74\u00A7l(WORLD TRANSFORMED!)" : "")));
+        for (ProtoEntry p : r.loadedProtos()) {
+            m.append(TacticalUi.line("\u00A7c  \u2022 Proto Hivemind \u00A77@ \u00A7e" + p.area() + " \u00A78| Biomass: " + p.biomass() + " | Hosts: " + p.hosts()));
+        }
+        m.append(TacticalUi.line("\u00A77Active Calamities: \u00A7f" + r.calamities().size()));
+        for (CalamityEntry c : r.calamities()) {
+            m.append(TacticalUi.line("\u00A74  \u2022 " + c.name() + " \u00A77(" + c.hpPct() + "% HP) @ \u00A7e" + c.area()));
+        }
+        StringBuilder mLine = new StringBuilder("\u00A77Mounds: \u00A7f" + r.moundCount() + deltaStr(r.deltaMounds(), r.hasDelta()));
+        if (r.moundCount() > 0) {
+            mLine.append(" \u00A78| Oldest: ").append(r.oldestMoundPct() >= 80 ? "\u00A7c" : "\u00A7e").append(r.oldestMoundPct()).append("%");
+            if (r.nearestMoundArea() != null) mLine.append(" \u00A78| Nearest: \u00A7e").append(r.nearestMoundArea());
+        }
+        m.append(TacticalUi.line(mLine.toString()));
+        m.append(TacticalUi.line("\u00A77Loaded Bio-Signatures: \u00A7f" + r.totalLoadedSpore() + deltaStr(r.deltaInfected(), r.hasDelta())
+                + " \u00A78[Reg:" + r.regularCount() + " Evo:" + r.evolvedCount()
+                + " Hyp:" + r.hyperCount() + " Exp:" + r.experimentCount() + " Org:" + r.organoidCount() + "]"));
+        m.append(TacticalUi.line("\u00A77Hotspot: \u00A7e" + r.hotspotSector() + " \u00A78(approx. sectors, loaded chunks)"));
+        m.append(TacticalUi.actionBar(
+                TacticalUi.runBtn("\uD83D\uDEF0 Rescan", ChatFormatting.AQUA, "/bio-satellite", "Run another orbital sweep"),
+                TacticalUi.runBtn("\uD83D\uDCE1 Towers", ChatFormatting.GREEN, "/tower list", "View Communication Towers"),
+                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI"),
+                TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View unified server sitrep")
+        ));
+        m.append(TacticalUi.footer());
+        return m;
+    }
+
+    public static Component buildRelayPanel(CommunitySavedData data, ServerPlayer playerOrNull) {
+        boolean unlocked = data.isRelayUnlocked();
+        int pct = getRelayPercent(data);
+        String badge = unlocked ? "\u00A7a\u2714 ONLINE" : "\u00A7e" + pct + "% BUILT";
+        MutableComponent m = TacticalUi.header("\u00A76", "\uD83D\uDEF0", "BLACK MARKET ORBITAL RELAY", badge);
+        m.append(TacticalUi.line(TacticalUi.checkMark(data.getRelayHull(), BallisticsConfig.RELAY_HULL_TARGET.get())
+                + "\u00A77Frame (Steel/Brass/Heavy): " + TacticalUi.progressBar(data.getRelayHull(), BallisticsConfig.RELAY_HULL_TARGET.get(), 10)));
+        m.append(TacticalUi.line(TacticalUi.checkMark(data.getRelayElectronics(), BallisticsConfig.RELAY_ELECTRONICS_TARGET.get())
+                + "\u00A77Transceivers (Circuit/Mech): " + TacticalUi.progressBar(data.getRelayElectronics(), BallisticsConfig.RELAY_ELECTRONICS_TARGET.get(), 10)));
+        m.append(TacticalUi.line(TacticalUi.checkMark(data.getRelayFuel(), BallisticsConfig.RELAY_FUEL_TARGET.get())
+                + "\u00A77Fuel (Refined Buckets): " + TacticalUi.progressBar(data.getRelayFuel(), BallisticsConfig.RELAY_FUEL_TARGET.get(), 10)));
+        m.append(TacticalUi.line(TacticalUi.checkMark(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get())
+                + "\u00A77Uplink Fund (Cash Stacks): " + TacticalUi.progressBar(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get(), 10)));
+        appendTopContributorsComp(m, data.getRelayContributors());
+
+        if (unlocked) {
+            m.append(TacticalUi.line("\u00A7aActive Perks: \u00A7f-" + BallisticsConfig.RELAY_RADIO_DISCOUNT_PCT.get()
+                    + "% Radio Buy \u00A78| \u00A7f+" + BallisticsConfig.RELAY_GUN_BUYBACK_BONUS_PCT.get()
+                    + "% Gun Sell \u00A78| \u00A7fDaily /resupply"));
+            boolean ready = true;
+            String cdText = "\u00A7aREADY NOW!";
+            if (playerOrNull != null) {
+                long cdMs = BallisticsConfig.RELAY_RESUPPLY_COOLDOWN_HOURS.get() * 3_600_000L;
+                long last = data.getLastResupplyMs(playerOrNull.getUUID().toString());
+                long elapsed = System.currentTimeMillis() - last;
+                if (last > 0L && elapsed < cdMs) {
+                    ready = false;
+                    cdText = "\u00A7e" + CommTowerHandler.formatDurationShort(cdMs - elapsed);
+                }
+            }
+            m.append(TacticalUi.line("\u00A77Daily Resupply: " + cdText));
+            m.append(TacticalUi.actionBar(
+                    ready ? TacticalUi.runBtn("\uD83D\uDCE6 Claim /resupply", ChatFormatting.GREEN, "/resupply", "Claim daily emergency drop")
+                            : TacticalUi.runBtn("\u21BB Refresh", ChatFormatting.GOLD, "/relay", "Refresh relay status"),
+                    TacticalUi.runBtn("\u2708 Supply Drops", ChatFormatting.GOLD, "/supplydrop", "Open Orbital Supply Drops"),
+                    TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI"),
+                    TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View unified sitrep")
+            ));
+        } else {
+            m.append(TacticalUi.line("\u00A77Unlocks \u00A7f-" + BallisticsConfig.RELAY_RADIO_DISCOUNT_PCT.get()
+                    + "% Radio Buy, +" + BallisticsConfig.RELAY_GUN_BUYBACK_BONUS_PCT.get()
+                    + "% Gun Sell & daily \u00A7e/resupply\u00A77!"));
+            m.append(TacticalUi.actionBar(
+                    TacticalUi.runBtn("+ Donate Held", ChatFormatting.GREEN, "/relay donate", "Donate material held in main hand"),
+                    TacticalUi.runBtn("\u21BB Refresh", ChatFormatting.GOLD, "/relay", "Refresh relay progress"),
+                    TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI"),
+                    TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View unified sitrep")
+            ));
+        }
+        m.append(TacticalUi.footer());
+        return m;
+    }
+
+    private static void appendTopContributorsComp(MutableComponent m, Map<String, Integer> map) {
+        if (map.isEmpty()) return;
+        List<Map.Entry<String, Integer>> top = map.entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder()))
+                .limit(3).toList();
+        StringBuilder sb = new StringBuilder("\u00A77Top Contributors: ");
+        for (int i = 0; i < top.size(); i++) {
+            if (i > 0) sb.append("\u00A78, ");
+            sb.append("\u00A7f").append(top.get(i).getKey()).append("\u00A77 (").append(top.get(i).getValue()).append(")");
+        }
+        m.append(TacticalUi.line(sb.toString()));
+    }
+
     private static void broadcastLaunch(MinecraftServer server, String line1, String line2) {
         server.getPlayerList().broadcastSystemMessage(Component.literal(line1), false);
         server.getPlayerList().broadcastSystemMessage(Component.literal(line2), false);
+        TacticalUi.broadcastTitle(server, line1, line2);
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
             sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.9f, 1.1f);
         }

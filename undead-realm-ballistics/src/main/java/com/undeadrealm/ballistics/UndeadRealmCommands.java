@@ -4,9 +4,11 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,8 +45,8 @@ public final class UndeadRealmCommands {
         d.register(
                 Commands.literal("goal")
                         .executes(ctx -> {
-                            String status = CommunityGoalHandler.formatGoalStatus(ctx.getSource().getServer());
-                            ctx.getSource().sendSuccess(() -> Component.literal(status), false);
+                            Component panel = CommunityGoalHandler.buildGoalPanel(ctx.getSource().getServer());
+                            ctx.getSource().sendSuccess(() -> panel, false);
                             return 1;
                         })
                         .then(Commands.literal("donate").executes(ctx -> {
@@ -61,8 +63,8 @@ public final class UndeadRealmCommands {
         d.register(
                 Commands.literal("realmhall")
                         .executes(ctx -> {
-                            String hall = formatHallOfFame(ctx.getSource().getServer());
-                            ctx.getSource().sendSuccess(() -> Component.literal(hall), false);
+                            Component hall = buildHallOfFamePanel(ctx.getSource().getServer());
+                            ctx.getSource().sendSuccess(() -> hall, false);
                             return 1;
                         })
         );
@@ -77,8 +79,8 @@ public final class UndeadRealmCommands {
                 Commands.literal("relay")
                         .executes(ctx -> {
                             CommunitySavedData data = CommunitySavedData.get(ctx.getSource().getServer().overworld());
-                            String msg = BioSatelliteHandler.formatRelayStatus(data);
-                            ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                            Component panel = BioSatelliteHandler.buildRelayPanel(data, ctx.getSource().getPlayer());
+                            ctx.getSource().sendSuccess(() -> panel, false);
                             return 1;
                         })
                         .then(Commands.literal("donate").executes(ctx -> {
@@ -106,13 +108,13 @@ public final class UndeadRealmCommands {
         d.register(
                 Commands.literal("tower")
                         .executes(ctx -> {
-                            String list = CommTowerHandler.listTowers(ctx.getSource().getServer());
-                            ctx.getSource().sendSuccess(() -> Component.literal(list), false);
+                            Component panel = CommTowerHandler.buildTowerListPanel(ctx.getSource().getServer(), ctx.getSource().getPlayer());
+                            ctx.getSource().sendSuccess(() -> panel, false);
                             return 1;
                         })
                         .then(Commands.literal("list").executes(ctx -> {
-                            String list = CommTowerHandler.listTowers(ctx.getSource().getServer());
-                            ctx.getSource().sendSuccess(() -> Component.literal(list), false);
+                            Component panel = CommTowerHandler.buildTowerListPanel(ctx.getSource().getServer(), ctx.getSource().getPlayer());
+                            ctx.getSource().sendSuccess(() -> panel, false);
                             return 1;
                         }))
                         .then(Commands.literal("setup")
@@ -191,15 +193,20 @@ public final class UndeadRealmCommands {
         d.register(Commands.literal("stats").executes(ctx -> {
             ServerPlayer sp = ctx.getSource().getPlayer();
             if (sp == null) return 0;
-            String s = SquadSystemsHandler.formatStats(sp);
-            ctx.getSource().sendSuccess(() -> Component.literal(s), false);
+            Component s = SquadSystemsHandler.buildStatsPanel(sp);
+            ctx.getSource().sendSuccess(() -> s, false);
             return 1;
         }));
         d.register(Commands.literal("sitrep").executes(ctx -> {
-            String s = SquadSystemsHandler.formatSitrep(ctx.getSource().getServer(), ctx.getSource().getPlayer());
-            ctx.getSource().sendSuccess(() -> Component.literal(s), false);
+            Component s = SquadSystemsHandler.buildSitrepPanel(ctx.getSource().getServer(), ctx.getSource().getPlayer());
+            ctx.getSource().sendSuccess(() -> s, false);
             return 1;
         }));
+
+        // Interactive 27-slot Tactical HQ Chest GUI: /hq, /terminal, /menu
+        d.register(buildHqCommand("hq"));
+        d.register(buildHqCommand("terminal"));
+        d.register(buildHqCommand("menu"));
 
         // Coordinate-selectable Supply Drops: /supplydrop and /drop
         d.register(buildSupplyDropCommand("supplydrop"));
@@ -370,6 +377,22 @@ public final class UndeadRealmCommands {
                                     );
                                     return 1;
                                 }))
+                                .then(Commands.literal("reload").executes(ctx -> {
+                                    String msg = RadioTradesConfig.reloadNow();
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.literal("\u00A7a[Supply Radio] " + msg),
+                                            true
+                                    );
+                                    return 1;
+                                }))
+                                .then(Commands.literal("reset-trades").executes(ctx -> {
+                                    String msg = RadioTradesConfig.resetToDefaults();
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.literal("\u00A7e[Supply Radio] " + msg),
+                                            true
+                                    );
+                                    return 1;
+                                }))
                         )
                         .then(Commands.literal("reset").executes(ctx -> {
                             MinecraftServer server = ctx.getSource().getServer();
@@ -498,13 +521,13 @@ public final class UndeadRealmCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> buildSupplyDropCommand(String literal) {
         return Commands.literal(literal)
                 .executes(ctx -> {
-                    String help = SupplyDropHandler.formatHelp(ctx.getSource().getPlayer());
-                    ctx.getSource().sendSuccess(() -> Component.literal(help), false);
+                    Component help = SupplyDropHandler.buildHelpPanel(ctx.getSource().getPlayer());
+                    ctx.getSource().sendSuccess(() -> help, false);
                     return 1;
                 })
                 .then(Commands.literal("status").executes(ctx -> {
-                    String msg = SupplyDropHandler.formatStatus(ctx.getSource().getPlayer());
-                    ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                    Component msg = SupplyDropHandler.buildStatusPanel(ctx.getSource().getPlayer());
+                    ctx.getSource().sendSuccess(() -> msg, false);
                     return 1;
                 }))
                 .then(Commands.literal("normal")
@@ -557,11 +580,23 @@ public final class UndeadRealmCommands {
                                         }))));
     }
 
+    private static LiteralArgumentBuilder<CommandSourceStack> buildHqCommand(String literal) {
+        return Commands.literal(literal).executes(ctx -> {
+            ServerPlayer sp = ctx.getSource().getPlayer();
+            if (sp == null) {
+                ctx.getSource().sendFailure(Component.literal("[HQ] Only players can open the Tactical HQ GUI."));
+                return 0;
+            }
+            CommandTerminalGui.openFor(sp);
+            return 1;
+        });
+    }
+
     private static LiteralArgumentBuilder<CommandSourceStack> buildSatelliteCommand(String literal) {
         return Commands.literal(literal)
                 .executes(ctx -> {
-                    String out = BioSatelliteHandler.handleSatelliteQuery(ctx.getSource().getServer(), ctx.getSource().getPlayer());
-                    ctx.getSource().sendSuccess(() -> Component.literal(out), false);
+                    Component panel = BioSatelliteHandler.buildSatellitePanel(ctx.getSource().getServer(), ctx.getSource().getPlayer());
+                    ctx.getSource().sendSuccess(() -> panel, false);
                     return 1;
                 })
                 .then(Commands.literal("donate").executes(ctx -> {
@@ -580,6 +615,56 @@ public final class UndeadRealmCommands {
             case 2 -> "Escalation";
             default -> "Total War";
         };
+    }
+
+    static Component buildHallOfFamePanel(MinecraftServer server) {
+        CommunitySavedData data = CommunitySavedData.get(server.overworld());
+        MutableComponent m = TacticalUi.header("\u00A76", "\u2605", "HALL OF FAME",
+                "\u00A7bCh." + data.getChapter() + " \u00A78\u2022 \u00A7f" + data.getGoalsCompleted() + " goals");
+
+        Map<String, String> firsts = data.getFirstCalamityKills();
+        m.append(TacticalUi.line("\u00A7c\u00A7lCalamity First Kills"));
+        if (firsts.isEmpty()) {
+            m.append(TacticalUi.line("\u00A78  (None claimed yet \u2014 be the first!)"));
+        } else {
+            for (String entry : firsts.values()) {
+                m.append(TacticalUi.line("  \u00A77\u2022 \u00A7e" + entry));
+            }
+        }
+
+        List<Map.Entry<String, Integer>> bmTop = data.getBloodMoonsSurvived().entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder()))
+                .limit(5)
+                .toList();
+        m.append(TacticalUi.line("\u00A74\u00A7lBlood Moon Survivors"));
+        if (bmTop.isEmpty()) {
+            m.append(TacticalUi.line("\u00A78  (No qualifying payouts yet)"));
+        } else {
+            for (var e : bmTop) {
+                m.append(TacticalUi.line("  \u00A77\u2022 \u00A7f" + e.getKey() + " \u00A78\u2014 \u00A7e" + e.getValue() + " siege(s)"));
+            }
+        }
+
+        List<Map.Entry<String, Integer>> goalTop = data.getTotalGoalContributions().entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder()))
+                .limit(5)
+                .toList();
+        m.append(TacticalUi.line("\u00A7a\u00A7lTop Community Contributors"));
+        if (goalTop.isEmpty()) {
+            m.append(TacticalUi.line("\u00A78  (No contributions yet)"));
+        } else {
+            for (var e : goalTop) {
+                m.append(TacticalUi.line("  \u00A77\u2022 \u00A7f" + e.getKey() + " \u00A78\u2014 \u00A7a" + e.getValue() + " pts"));
+            }
+        }
+
+        m.append(TacticalUi.actionBar(
+                TacticalUi.runBtn("\uD83C\uDFAF Goal", ChatFormatting.YELLOW, "/goal", "View active Community Goal"),
+                TacticalUi.runBtn("\uD83D\uDCCA Stats", ChatFormatting.GOLD, "/stats", "View your Service Record"),
+                TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI")
+        ));
+        m.append(TacticalUi.footer());
+        return m;
     }
 
     private static String formatHallOfFame(MinecraftServer server) {
