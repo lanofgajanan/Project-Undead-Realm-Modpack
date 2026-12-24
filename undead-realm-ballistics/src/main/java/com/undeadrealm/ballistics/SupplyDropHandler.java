@@ -1220,7 +1220,7 @@ public final class SupplyDropHandler {
         return pool.get(pool.size() - 1);
     }
 
-    private static ItemStack createAmmoBox(int level, String ammoId, int ammoCount) {
+    static ItemStack createAmmoBox(int level, String ammoId, int ammoCount) {
         Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tacz:ammo_box"));
         if (item == Items.AIR) return ItemStack.EMPTY;
         ItemStack box = new ItemStack(item);

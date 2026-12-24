@@ -35,12 +35,15 @@ import java.util.Optional;
  * (auto-reloads on file edit or /undeadrealm radio reload).
  */
 public final class SupplyRadioMerchant implements Merchant {
+    public static final int CHANNEL_COUNT = 6;
+
     private static final String[] FALLBACK_TITLES = {
             "89.4 MHz \u2022 Arms & Ammo",
             "94.2 MHz \u2022 Attachments & FMJ",
             "101.8 MHz \u2022 Medic, Food & Defense",
             "105.5 MHz \u2022 Industrial, Oil & Vehicles",
-            "107.6 MHz \u2022 Salvage & Cash Exchange"
+            "107.6 MHz \u2022 Salvage & Cash Exchange",
+            "111.4 MHz \u2022 Bio-Salvage (Spore)"
     };
 
     private Player tradingPlayer;
@@ -52,7 +55,7 @@ public final class SupplyRadioMerchant implements Merchant {
     }
 
     public static String getChannelTitle(int channel) {
-        int idx = Math.floorMod(channel, 5);
+        int idx = Math.floorMod(channel, CHANNEL_COUNT);
         RadioTradesConfig.TradesFile cfg = RadioTradesConfig.get();
         if (cfg != null && cfg.channels != null) {
             for (RadioTradesConfig.ChannelConfig c : cfg.channels) {
@@ -64,8 +67,41 @@ public final class SupplyRadioMerchant implements Merchant {
         return FALLBACK_TITLES[idx];
     }
 
+    public record BioSurgeInfo(String itemId, String displayName, int bonusPct) {}
+
+    public static BioSurgeInfo getDailyBioSurge() {
+        RadioTradesConfig.TradesFile cfg = RadioTradesConfig.get();
+        if (cfg == null || cfg.channels == null) return null;
+        java.util.List<String> candidates = new java.util.ArrayList<>();
+        for (RadioTradesConfig.ChannelConfig chCfg : cfg.channels) {
+            if (chCfg == null || chCfg.channel != 5 || chCfg.offers == null) continue;
+            for (RadioTradesConfig.OfferEntry offer : chCfg.offers) {
+                if (offer == null || offer.cost == null || offer.result == null) continue;
+                if (offer.cost.item == null || !offer.cost.item.toLowerCase(Locale.ROOT).startsWith("spore:")) continue;
+                if (offer.result.item == null) continue;
+                String res = offer.result.item.toLowerCase(Locale.ROOT);
+                if (!res.endsWith(":cash") && !res.endsWith(":cash_bundle")) continue;
+                candidates.add(offer.cost.item);
+            }
+            break;
+        }
+        if (candidates.isEmpty()) return null;
+        long day = BloodMoonHandler.getLocalNow().toLocalDate().toEpochDay();
+        int idx = Math.floorMod((int) (day * 31L + 17L), candidates.size());
+        String itemId = candidates.get(idx);
+        String displayName = itemId;
+        ResourceLocation rl = ResourceLocation.tryParse(itemId);
+        if (rl != null) {
+            Optional<Item> opt = BuiltInRegistries.ITEM.getOptional(rl);
+            if (opt.isPresent() && opt.get() != Items.AIR) {
+                displayName = new ItemStack(opt.get()).getHoverName().getString();
+            }
+        }
+        return new BioSurgeInfo(itemId, displayName, 50);
+    }
+
     public static void openFor(ServerPlayer player, int channel) {
-        int idx = Math.floorMod(channel, 5);
+        int idx = Math.floorMod(channel, CHANNEL_COUNT);
         CommunitySavedData data = CommunitySavedData.get(player.serverLevel().getServer().overworld());
         boolean chaptersEnabled = BallisticsConfig.ENABLE_SERVER_CHAPTERS.get();
         int chapter = chaptersEnabled ? data.getChapter() : 3;
@@ -75,7 +111,8 @@ public final class SupplyRadioMerchant implements Merchant {
         String title = getChannelTitle(idx)
                 + (chaptersEnabled ? " [Ch." + chapter + "]" : "")
                 + (discounted ? " \u2605-20%" : "")
-                + (relayUnlocked ? " \uD83D\uDEF0" : "");
+                + (relayUnlocked ? " \uD83D\uDEF0" : "")
+                + ((idx == 5 && getDailyBioSurge() != null) ? " \u26A1+50%" : "");
 
         SupplyRadioMerchant merchant = new SupplyRadioMerchant(player, idx, chapter, discounted, relayUnlocked);
         merchant.openTradingScreen(player, Component.literal(title), 5);
@@ -180,6 +217,10 @@ public final class SupplyRadioMerchant implements Merchant {
             appendInventoryGunBuybacks(sp, list, relay);
         }
 
+        // Channel 5 (Bio-Salvage): determine today's +50% Daily Bio-Research Surge item
+        BioSurgeInfo bioSurge = (channel == 5) ? getDailyBioSurge() : null;
+        MerchantOffer surgedFirst = null;
+
         // Load configured channel offers from config/undead_realm_radio_trades.json
         RadioTradesConfig.TradesFile cfg = RadioTradesConfig.get();
         if (cfg != null && cfg.channels != null) {
@@ -206,10 +247,32 @@ public final class SupplyRadioMerchant implements Merchant {
                     ItemStack result = RadioTradesConfig.resolveResult(offer.result);
                     if (result == null || result.isEmpty()) continue;
 
+                    if (bioSurge != null && offer.cost.item.equalsIgnoreCase(bioSurge.itemId())
+                            && offer.result.item != null
+                            && (offer.result.item.toLowerCase(Locale.ROOT).endsWith(":cash")
+                            || offer.result.item.toLowerCase(Locale.ROOT).endsWith(":cash_bundle"))) {
+                        boolean isBundle = offer.result.item.toLowerCase(Locale.ROOT).endsWith(":cash_bundle");
+                        int baseCash = result.getCount() * (isBundle ? 9 : 1);
+                        int boostedCash = Math.max(baseCash + 1, (int) Math.round(baseCash * (1.0 + bioSurge.bonusPct() / 100.0)));
+                        ItemStack boosted;
+                        if (boostedCash % 9 == 0) {
+                            boosted = new ItemStack(ModItems.CASH_BUNDLE.get(), Math.min(64, Math.max(1, boostedCash / 9)));
+                        } else if (boostedCash <= 64) {
+                            boosted = new ItemStack(ModItems.CASH.get(), Math.max(1, boostedCash));
+                        } else {
+                            boosted = new ItemStack(ModItems.CASH_BUNDLE.get(), Math.min(64, Math.max(1, (boostedCash + 4) / 9)));
+                        }
+                        surgedFirst = new MerchantOffer(new ItemCost(optCostItem.get(), costCount), boosted, maxUses, 0, 0.0f);
+                        continue;
+                    }
+
                     addOffer(list, new ItemCost(optCostItem.get(), costCount), result, maxUses);
                 }
                 break;
             }
+        }
+        if (surgedFirst != null) {
+            list.add(0, surgedFirst);
         }
         return list;
     }

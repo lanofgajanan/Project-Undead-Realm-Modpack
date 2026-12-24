@@ -5,31 +5,33 @@ I've been working on it for a long time — it's got everything you'd want in an
 
 ---
 
-## Download (v1.2.5)
+## Download (v1.2.6)
 
 Grab the latest release from the [Releases page](https://github.com/lanofgajanan/Project-Undead-Realm-Modpack/releases/latest):
 
 | File | Size | Best For |
 |---|---:|---|
-| **`UNDEAD_REALM_MODPACK_V1.2.5.mrpack`** *(recommended)* | ~101.34 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 106 Modrinth mods directly from CDN) |
-| **`UNDEAD_REALM_MODPACK_V1.2.5.zip`** | ~456.16 MB | **TLauncher / manual / offline installs** — self-contained with all 156 mods |
-| **`undead_realm_ballistics-1.2.2.jar`** | ~311 KB | Standalone custom gameplay mod (already bundled inside both modpacks above) |
+| **`UNDEAD_REALM_MODPACK_V1.2.6.mrpack`** *(recommended)* | ~101.34 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 106 Modrinth mods directly from CDN) |
+| **`UNDEAD_REALM_MODPACK_V1.2.6.zip`** | ~456.16 MB | **TLauncher / manual / offline installs** — self-contained with all 156 client mods |
+| **`UNDEAD_REALM_SERVER_V1.2.6.zip`** | ~436.40 MB | **Dedicated server hosting** — clean 125-mod server pack (configs, KubeJS, tuned `user_jvm_args.txt` & `server.properties`; no world/logs/secrets) |
+| **`undead_realm_ballistics-1.2.3.jar`** | ~316 KB | Standalone custom gameplay mod (already bundled inside all packs above) |
 
-> See [`INSTALL_README.txt`](INSTALL_README.txt) for step-by-step setup and recommended Java 21 ZGC flags, and [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) for gameplay mechanics, commands, and sorted keybinds.
+> See [`INSTALL_README.txt`](INSTALL_README.txt) for client setup, [`SERVER_INSTALL_README.txt`](SERVER_INSTALL_README.txt) for dedicated server setup (including Java 25 vs Java 21 notes), and [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) for gameplay mechanics, commands, and sorted keybinds.
 
 ---
 
-## What's New in v1.2.5 (`undead_realm_ballistics` v1.2.2)
+## What's New in v1.2.6 (`undead_realm_ballistics` v1.2.3)
 
-- **Radial Skill Tree Overhaul (100% server-side)** — All 8 class trees rebuilt into **43-node 6-spoke radial constellations** (`28` pts, cross-spoke synergies, capstones, themed colors & backgrounds), refreshed **31-node Drifter** (`remnant`, `16` pts out of `19` max), and hardened **9-node circular `Choose Class`** (strict single-class lock with `starting_points: 1`, `spent_points_limit: 1`, `exclusive_root: true`, and no XP bar). Fixed dead TaCZ ammo recovery/bonus procs, replaced blank `builtin/entity` icons, and closed all XP farming exploits (PvP, Target Dummy & Silk Touch ore loops).
-- **7 Orbital Supply Drops + 27-Slot Launcher GUI (`/supplydrop gui`, `/hq` Slot 13)** — Added **5 safe specialized drops** (0 Spore mobs) alongside Normal (`15` Stacks) and Super (`25` Stacks, `10+` Spore ambush):
-  - **Medic (`7` Stacks)** — Medkits, golden apples, healing/regen potions, water, rations & armor plates.
-  - **Ammo (`8` Stacks)** — Matching ammo stacks, secondary caliber, gunpowder, grenades & ammo mod roll.
-  - **Construction (`8` Stacks)** — Concrete, deepslate, treated wood, sandbags, barbed wire & SecurityCraft gear.
-  - **Engineering (`10` Stacks)** — Create shafts/cogs/brass, IE steel/coils/components, TFMG plates & tools.
-  - **Tactical (`11` Stacks)** — Elite attachments, armor plates, smoke/frag grenades, claymores & backpack roll.
-- **Tiered Pre-Loaded TaCZ Ammo Boxes** — Normal & Ammo drops guarantee a pre-loaded **Iron Ammo Box** (upgrades to **Gold** on Armory Surplus, Spec-Ops Jackpot, or 30% roll); Super drops guarantee a **Gold Ammo Box** (upgrades to **Diamond** on Armory Surplus, Spec-Ops Jackpot, Blood Signal, or 45% roll).
-- **Includes everything from v1.2.4, v1.2.3 & v1.2.2** — Gun buyback buff + anti-exploit guards, Tactical HQ Chest GUI (`/hq`), hot-reloading JSON Supply Radio trades, ADS-free gun selling (Ch.5 & `/sellgun`), 26 atmospheric radio broadcasts + 4 live telemetry dispatches, Distant Horizons `3.5.0` & JEI sync, Simple Voice Chat (`24454/udp`), pre-sorted zero-conflict keybinds, Spore AP armor gating, Dead Island 2 loop, and Saturday Blood Moon Sieges.
+- **New 6th Supply Radio Tab — Ch.6 (`111.4 MHz • Bio-Salvage (Spore)`)** — 25 non-craftable Spore sell offers (Ch.1, non-discountable):
+  - **Tier 1 Bulk (`8–11` Cash):** `32x` fiber → `8`, `16x` claw → `1 Stack`, `16x` armor → `10`, `12x` tendons → `1 Stack`, `8x` fang → `1 Stack`, `8x` spike → `1 Stack`, `8x` tumor → `11`, `6x` wing membrane → `11`, `4x` innards → `1 Stack`, `6x` spine → `11`.
+  - **Tier 2 Organs & Lab (`7–18` Cash):** heart `7`, cerebrum `8`, `2x` alveolic sack `10`, sickle frag `10`, `2x` shield frag `11`, spleen `11`, `2x` corrosive sack `12`, `4x` organoid membrane `13`, documents `13`, `vigil_eye` → **`2 Stacks (18)`**.
+  - **Tier 3 Calamity Trophies (`5–6` Cash Stacks):** ligaments / fins → `5 Stacks (45)`; amalgamated heart / hyperbolized liver / acidic gland → `6 Stacks (54)`.
+  - **Expensive Chapter 3 Bio-Research Gear (discountable):** `Syringe` (`6` Stacks), `Ice Canister` (`10` Stacks), and `P.C.I.` (`36` Stacks).
+- **Daily Bio-Research Surge (`+50%` Cash)** — 1 rotating Spore item pays `+50%` Cash each day (rotates midnight IST), pinned at the top of Ch.6 and announced on Atmospheric Radio live dispatches.
+- **Tiered TaCZ Ammo Boxes in Ch.1 (`Arms & Ammo`)** — Empty **Iron** (`2` Stacks, Ch.1), **Gold** (`5` Stacks, Ch.2), and **Diamond** (`10` Stacks, Ch.3).
+- **Copper Ingot Trades** — Buy `12x` for `6` Cash on Ch.4 (`Industrial`); sell `16x` for `3` Cash on Ch.5 (`Salvage`) — zero arbitrage.
+- **Server Modpack Added** — First release bundling a clean, verified **`UNDEAD_REALM_SERVER_V1.2.6.zip`** alongside the client packs.
+- **Includes everything from v1.2.5–v1.2.2** — 43-node radial class skill trees, 7 Supply Drops + 27-slot Launcher GUI, tiered pre-loaded Ammo Boxes in drops, gun buyback buff + anti-exploit guards, Tactical HQ Chest GUI (`/hq`), hot-reloading JSON trades (`134` offers across `6` channels, auto-migrating older configs), ADS-free gun selling, Distant Horizons `3.5.0` & JEI sync, Simple Voice Chat (`24454/udp`), pre-sorted zero-conflict keybinds, and Saturday Blood Moon Sieges.
 
 ---
 

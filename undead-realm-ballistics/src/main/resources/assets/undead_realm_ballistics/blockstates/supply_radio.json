@@ -4,6 +4,7 @@
     "channel=1": { "model": "undead_realm_ballistics:block/supply_radio" },
     "channel=2": { "model": "undead_realm_ballistics:block/supply_radio" },
     "channel=3": { "model": "undead_realm_ballistics:block/supply_radio" },
-    "channel=4": { "model": "undead_realm_ballistics:block/supply_radio" }
+    "channel=4": { "model": "undead_realm_ballistics:block/supply_radio" },
+    "channel=5": { "model": "undead_realm_ballistics:block/supply_radio" }
   }
 }

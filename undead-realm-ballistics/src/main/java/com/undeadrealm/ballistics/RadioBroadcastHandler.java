@@ -50,7 +50,7 @@ public final class RadioBroadcastHandler {
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 94.2\u00A78] \u00A77\"Silencers cut gunshot noise aggro by 75%. Unsilenced .500 Mag and .50 BMG carry 56\u201368 blocks; 12g pulls from 52.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 94.2\u00A78] \u00A77\"Keep a sidearm quiet for clearing streets and save the heavy rifle mag for when a Calamity or Blood Moon hits.\"",
             // Supply Radio & Economy
-            "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Supply Radio intel: Sneak + Right-click to cycle all 5 black-market frequencies (Weapons, Attachments, Meds, Oil/Vehicles, Cash).\"",
+            "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Supply Radio intel: Sneak + Right-click to cycle all 6 black-market frequencies (Weapons, Attachments, Meds, Oil/Vehicles, Salvage, Bio-Salvage).\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Sell spare guns without aiming: open a Supply Radio on \u00A7fCh.5 (Salvage)\u00A77 with an empty hand for 1-click buyback, or run \u00A7e/sellgun\u00A77 nearby.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Reminder: infected never carry cash. Loot pre-war chests, complete daily /contract jobs, raid Pillagers, or liquidate surplus rifles.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 105.5\u00A78] \u00A77\"Black Market tankers buy crude oil, diesel, and gasoline buckets once Chapter 2 opens. Keep your TFMG & IE refineries pumping.\"",
@@ -130,7 +130,7 @@ public final class RadioBroadcastHandler {
 
     private static String buildLiveDispatch(MinecraftServer server) {
         CommunitySavedData data = CommunitySavedData.get(server.overworld());
-        int slot = liveDispatchCursor % 4;
+        int slot = liveDispatchCursor % 5;
         liveDispatchCursor++;
 
         return switch (slot) {
@@ -192,7 +192,7 @@ public final class RadioBroadcastHandler {
                 yield "\u00A78[\u00A7b\uD83D\uDCFB DISPATCH \u2022 ORBITAL\u00A78] \u00A77Bio-Sat: " + satStr
                         + " \u00A78| \u00A77Relay: " + relStr;
             }
-            default -> {
+            case 3 -> {
                 long nowMs = System.currentTimeMillis();
                 Collection<CommunitySavedData.TowerData> towers = data.getTowers();
                 int online = data.countOnlineTowers(nowMs);
@@ -207,6 +207,15 @@ public final class RadioBroadcastHandler {
                 String bmStr = formatBloodMoonCountdown();
                 yield "\u00A78[\u00A7c\uD83D\uDCFB DISPATCH \u2022 GRID\u00A78] \u00A77Towers: " + towerStr
                         + " \u00A78| \u00A77Blood Moon: " + bmStr;
+            }
+            default -> {
+                SupplyRadioMerchant.BioSurgeInfo surge = SupplyRadioMerchant.getDailyBioSurge();
+                if (surge == null) {
+                    yield TRANSMISSIONS[transmissionCursor % TRANSMISSIONS.length];
+                }
+                yield "\u00A78[\u00A7d\uD83D\uDCFB DISPATCH \u2022 BIO-SURGE\u00A78] \u00A77Today's \u00A7a+"
+                        + surge.bonusPct() + "% Cash\u00A77 Spore bonus: \u00A7e" + surge.displayName()
+                        + " \u00A78| \u00A77Sell on Supply Radio \u00A7fCh.6 (111.4 MHz)";
             }
         };
     }

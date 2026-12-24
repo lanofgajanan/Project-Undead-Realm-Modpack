@@ -462,8 +462,9 @@
 
 #------------------------------------------------------------------------------
 # [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)
-# Normal Drop (15 Cash Stacks): Safe gear crate, ZERO Spore mobs.
-# Super Drop  (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!
+# Specialized Safe Drops (0 Spore): Medic (7), Ammo (8), Construction (8),
+#   Engineering (10), Tactical (11), Normal (15).
+# Super Drop (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!
 # Core items are guaranteed; bonus loot rolls by chance + random Drop Modifier.
 #------------------------------------------------------------------------------
 [supply_drop]
@@ -499,3 +500,23 @@
 	maxPendingDrops = 3
 	#Roll random drop modifiers (Armory Surplus, Field Hospital, Ordnance Cache, Spec-Ops Jackpot, Rough Re-entry, Blood Signal). Default: true
 	enableDropModifiers = true
+	#Cost in Survivor Cash Stacks (9 Cash each) for an Ammo Supply Drop. Default: 8
+	# Default: 8
+	# Range: 1 ~ 64
+	ammoDropCostStacks = 8
+	#Cost in Survivor Cash Stacks (9 Cash each) for a Medic Supply Drop. Default: 7
+	# Default: 7
+	# Range: 1 ~ 64
+	medicDropCostStacks = 7
+	#Cost in Survivor Cash Stacks (9 Cash each) for a Construction Supply Drop. Default: 8
+	# Default: 8
+	# Range: 1 ~ 64
+	constructionDropCostStacks = 8
+	#Cost in Survivor Cash Stacks (9 Cash each) for an Engineering Supply Drop. Default: 10
+	# Default: 10
+	# Range: 1 ~ 64
+	engineeringDropCostStacks = 10
+	#Cost in Survivor Cash Stacks (9 Cash each) for a Tactical Supply Drop. Default: 11
+	# Default: 11
+	# Range: 1 ~ 64
+	tacticalDropCostStacks = 11

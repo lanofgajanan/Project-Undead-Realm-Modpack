@@ -98,6 +98,7 @@ public final class RadioTradesConfig {
         public String fire_mode;
         public Integer mag_ammo;
         public String tacz_ammo;
+        public Integer tacz_ammo_box;
         public String tacz_attachment;
         public String potion;
         public String sbw_vehicle;
@@ -128,6 +129,10 @@ public final class RadioTradesConfig {
         TradesFile loaded = readFile(path);
         if (loaded != null && loaded.channels != null && !loaded.channels.isEmpty()) {
             normalize(loaded);
+            if (mergeMissingDefaultChannels(loaded)) {
+                writeFile(path, loaded);
+                mtime = safeLastModified(path);
+            }
             cached = loaded;
             lastModifiedMillis = mtime;
             UndeadRealmBallistics.LOGGER.info("[Supply Radio] Loaded trade config: {}", summarize(loaded));
@@ -154,9 +159,13 @@ public final class RadioTradesConfig {
             return "ERROR: Failed to parse " + FILE_NAME + " — check server logs. Keeping previous config.";
         }
         normalize(loaded);
+        boolean migrated = mergeMissingDefaultChannels(loaded);
+        if (migrated) {
+            writeFile(path, loaded);
+        }
         cached = loaded;
         lastModifiedMillis = safeLastModified(path);
-        return "Reloaded " + FILE_NAME + ": " + summarize(loaded);
+        return (migrated ? "Migrated & reloaded " : "Reloaded ") + FILE_NAME + ": " + summarize(loaded);
     }
 
     public static synchronized String resetToDefaults() {
@@ -208,6 +217,109 @@ public final class RadioTradesConfig {
         f.defaultBuybackByType = normTypes;
     }
 
+    private static boolean mergeMissingDefaultChannels(TradesFile loaded) {
+        if (loaded == null) return false;
+        if (loaded.channels == null) loaded.channels = new ArrayList<>();
+        TradesFile defaults = createDefaults();
+        boolean changed = false;
+
+        for (ChannelConfig defCh : defaults.channels) {
+            ChannelConfig existing = null;
+            for (ChannelConfig c : loaded.channels) {
+                if (c != null && c.channel == defCh.channel) {
+                    existing = c;
+                    break;
+                }
+            }
+            if (existing == null) {
+                loaded.channels.add(defCh);
+                UndeadRealmBallistics.LOGGER.info("[Supply Radio] Auto-added missing default channel {} ({}) with {} offers.",
+                        defCh.channel, defCh.title, defCh.offers.size());
+                changed = true;
+            } else if (defCh.channel == 0) {
+                if (existing.offers == null) existing.offers = new ArrayList<>();
+                boolean hasAmmoBox = false;
+                for (OfferEntry o : existing.offers) {
+                    if (o != null && o.result != null && o.result.tacz_ammo_box != null) {
+                        hasAmmoBox = true;
+                        break;
+                    }
+                }
+                if (!hasAmmoBox) {
+                    int added = 0;
+                    for (OfferEntry defOffer : defCh.offers) {
+                        if (defOffer != null && defOffer.result != null && defOffer.result.tacz_ammo_box != null) {
+                            existing.offers.add(defOffer);
+                            added++;
+                        }
+                    }
+                    if (added > 0) {
+                        UndeadRealmBallistics.LOGGER.info("[Supply Radio] Auto-added {} default Ammo Box offer(s) to Channel 0.", added);
+                        changed = true;
+                    }
+                }
+            } else if (defCh.channel == 3) {
+                if (existing.offers == null) existing.offers = new ArrayList<>();
+                boolean hasCopperBuy = false;
+                for (OfferEntry o : existing.offers) {
+                    if (o != null && o.result != null && "minecraft:copper_ingot".equalsIgnoreCase(o.result.item)) {
+                        hasCopperBuy = true;
+                        break;
+                    }
+                }
+                if (!hasCopperBuy) {
+                    for (OfferEntry defOffer : defCh.offers) {
+                        if (defOffer != null && defOffer.result != null && "minecraft:copper_ingot".equalsIgnoreCase(defOffer.result.item)) {
+                            existing.offers.add(defOffer);
+                            UndeadRealmBallistics.LOGGER.info("[Supply Radio] Auto-added default Copper Ingot buy offer to Channel 3.");
+                            changed = true;
+                            break;
+                        }
+                    }
+                }
+            } else if (defCh.channel == 4) {
+                if (existing.offers == null) existing.offers = new ArrayList<>();
+                boolean hasCopperSell = false;
+                for (OfferEntry o : existing.offers) {
+                    if (o != null && o.cost != null && "minecraft:copper_ingot".equalsIgnoreCase(o.cost.item)) {
+                        hasCopperSell = true;
+                        break;
+                    }
+                }
+                if (!hasCopperSell) {
+                    for (OfferEntry defOffer : defCh.offers) {
+                        if (defOffer != null && defOffer.cost != null && "minecraft:copper_ingot".equalsIgnoreCase(defOffer.cost.item)) {
+                            existing.offers.add(0, defOffer);
+                            UndeadRealmBallistics.LOGGER.info("[Supply Radio] Auto-added default Copper Ingot sell offer to Channel 4.");
+                            changed = true;
+                            break;
+                        }
+                    }
+                }
+            } else if (defCh.channel == 5) {
+                if (existing.offers == null) existing.offers = new ArrayList<>();
+                for (OfferEntry defOffer : defCh.offers) {
+                    if (defOffer == null || defOffer.result == null || defOffer.result.item == null) continue;
+                    String resId = defOffer.result.item;
+                    if (!resId.startsWith("spore:")) continue;
+                    boolean found = false;
+                    for (OfferEntry o : existing.offers) {
+                        if (o != null && o.result != null && resId.equalsIgnoreCase(o.result.item)) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        existing.offers.add(defOffer);
+                        UndeadRealmBallistics.LOGGER.info("[Supply Radio] Auto-added default Ch.3 Bio-Research buy offer ({}) to Channel 5.", resId);
+                        changed = true;
+                    }
+                }
+            }
+        }
+        return changed;
+    }
+
     private static long safeLastModified(Path path) {
         try {
             FileTime ft = Files.getLastModifiedTime(path);
@@ -246,6 +358,13 @@ public final class RadioTradesConfig {
                 String mode = (r.fire_mode != null && !r.fire_mode.isBlank()) ? r.fire_mode : "SEMI";
                 int mag = r.mag_ammo != null ? Math.max(0, r.mag_ammo) : 0;
                 return TieredLootModifier.createLoadedGun(r.tacz_gun, mode, mag);
+            }
+            if (r.tacz_ammo_box != null) {
+                return SupplyDropHandler.createAmmoBox(
+                        r.tacz_ammo_box,
+                        r.tacz_ammo,
+                        (r.tacz_ammo != null && !r.tacz_ammo.isBlank()) ? Math.max(0, r.count) : 0
+                );
             }
             if (r.tacz_ammo != null && !r.tacz_ammo.isBlank()) {
                 return TieredLootModifier.createAmmo(r.tacz_ammo, Math.max(1, r.count));
@@ -332,6 +451,13 @@ public final class RadioTradesConfig {
         return r;
     }
 
+    private static ResultSpec resAmmoBox(int level) {
+        ResultSpec r = new ResultSpec();
+        r.tacz_ammo_box = level;
+        r.count = 1;
+        return r;
+    }
+
     private static ResultSpec resAtt(String attId) {
         ResultSpec r = new ResultSpec();
         r.tacz_attachment = attId;
@@ -356,9 +482,9 @@ public final class RadioTradesConfig {
     public static TradesFile createDefaults() {
         TradesFile f = new TradesFile();
         f._readme = "Edit Supply Radio trades & gun buyback prices here (no restart needed — auto-reloads on save, or run /undeadrealm radio reload). "
-                + "Fields: channel (0-4), chapter (1-3), discountable (true=affected by Goal/Relay discounts; keep false for sell/exchange!), "
-                + "cost:{item,count}, result:{item,count} OR special keys: tacz_gun(+fire_mode,mag_ammo), tacz_ammo(+count), tacz_attachment, potion(splash_strong_healing|regeneration|minecraft:id|splash:minecraft:id), sbw_vehicle. "
-                + "Un-modded TaCZ guns in your inventory also auto-appear at the top of Channel 4 (Salvage).";
+                + "Fields: channel (0-5), chapter (1-3), discountable (true=affected by Goal/Relay discounts; keep false for sell/exchange!), "
+                + "cost:{item,count}, result:{item,count} OR special keys: tacz_gun(+fire_mode,mag_ammo), tacz_ammo(+count), tacz_ammo_box(0=iron,1=gold,2=diamond), tacz_attachment, potion(splash_strong_healing|regeneration|minecraft:id|splash:minecraft:id), sbw_vehicle. "
+                + "Un-modded TaCZ guns in your inventory also auto-appear at the top of Channel 4 (Salvage). Channel 5 (Bio-Salvage) buys Spore drops.";
 
         // Gun buyback prices (in single Survivor Cash; 9 Cash = 1 Cash Stack)
         f.gunBuybackPrices.put("tacz:glock_17", 18);
@@ -414,6 +540,9 @@ public final class RadioTradesConfig {
         ch0.add(buyBundle(3, 3, resAmmo("tacz:50bmg", 6)));
         ch0.add(buyBundle(3, 12, resGun("tacz:ak47", "AUTO", 30)));
         ch0.add(buyBundle(3, 14, resGun("tacz:m4a1", "AUTO", 30)));
+        ch0.add(buyBundle(1, 2, resAmmoBox(0)));
+        ch0.add(buyBundle(2, 5, resAmmoBox(1)));
+        ch0.add(buyBundle(3, 10, resAmmoBox(2)));
         f.channels.add(new ChannelConfig(0, "89.4 MHz \u2022 Arms & Ammo", ch0));
 
         // Channel 1: Attachments & FMJ
@@ -463,6 +592,7 @@ public final class RadioTradesConfig {
         List<OfferEntry> ch3 = new ArrayList<>();
         ch3.add(buyCash(1, 8, resItem("create:andesite_alloy", 8)));
         ch3.add(buyCash(1, 10, resItem("create:zinc_ingot", 8)));
+        ch3.add(buyCash(1, 6, resItem("minecraft:copper_ingot", 12)));
         ch3.add(buyCash(1, 8, resItem("immersiveengineering:treated_wood_horizontal", 16)));
         ch3.add(buyCash(1, 10, resItem("immersiveengineering:wirecoil_copper", 8)));
         ch3.add(buyCash(1, 10, resItem("tfmg:coal_coke", 16)));
@@ -496,6 +626,7 @@ public final class RadioTradesConfig {
         // Channel 4: Salvage & Cash Exchange (Gold Ingot buffed: 2 -> 5 Cash!)
         List<OfferEntry> ch4 = new ArrayList<>();
         ch4.add(sell(1, "minecraft:gold_ingot", 1, CASH, 5));
+        ch4.add(sell(1, "minecraft:copper_ingot", 16, CASH, 3));
         ch4.add(sell(1, "minecraft:emerald", 1, CASH, 3));
         ch4.add(sell(1, "minecraft:diamond", 1, CASH, 12));
         ch4.add(sell(1, "minecraft:netherite_scrap", 1, BUNDLE, 4));
@@ -508,6 +639,42 @@ public final class RadioTradesConfig {
         ch4.add(buyBundle(1, 4, resItem("sophisticatedbackpacks:backpack", 1)));
         ch4.add(buyBundle(2, 9, resItem("sophisticatedbackpacks:iron_backpack", 1)));
         f.channels.add(new ChannelConfig(4, "107.6 MHz \u2022 Salvage & Cash Exchange", ch4));
+
+        // Channel 5: Bio-Salvage (Spore mob & boss trophy buyback — all non-craftable, all Ch.1, non-discountable)
+        List<OfferEntry> ch5 = new ArrayList<>();
+        // Tier 1: Common & Evolved Mob Bulk Drops
+        ch5.add(sell(1, "spore:mutated_fiber", 32, CASH, 8));
+        ch5.add(sell(1, "spore:claw_fragment", 16, BUNDLE, 1));
+        ch5.add(sell(1, "spore:armor_fragment", 16, CASH, 10));
+        ch5.add(sell(1, "spore:tendons", 12, BUNDLE, 1));
+        ch5.add(sell(1, "spore:fang", 8, BUNDLE, 1));
+        ch5.add(sell(1, "spore:spike", 8, BUNDLE, 1));
+        ch5.add(sell(1, "spore:tumor", 8, CASH, 11));
+        ch5.add(sell(1, "spore:wing_membrane", 6, CASH, 11));
+        ch5.add(sell(1, "spore:innards", 4, BUNDLE, 1));
+        ch5.add(sell(1, "spore:spine_fragment", 6, CASH, 11));
+        // Tier 2: Uncommon Organs, Specialist & Lab Drops
+        ch5.add(sell(1, "spore:mutated_heart", 1, CASH, 7));
+        ch5.add(sell(1, "spore:cerebrum", 1, CASH, 8));
+        ch5.add(sell(1, "spore:alveolic_sack", 2, CASH, 10));
+        ch5.add(sell(1, "spore:sickle_fragment", 1, CASH, 10));
+        ch5.add(sell(1, "spore:shield_fragment", 2, CASH, 11));
+        ch5.add(sell(1, "spore:altered_spleen", 1, CASH, 11));
+        ch5.add(sell(1, "spore:corrosive_sack", 2, CASH, 12));
+        ch5.add(sell(1, "spore:organoid_membrane", 4, CASH, 13));
+        ch5.add(sell(1, "spore:documents", 1, CASH, 13));
+        ch5.add(sell(1, "spore:vigil_eye", 1, BUNDLE, 2));
+        // Tier 3: Calamity Boss Trophies
+        ch5.add(sell(1, "spore:ligaments", 1, BUNDLE, 5));
+        ch5.add(sell(1, "spore:fins", 1, BUNDLE, 5));
+        ch5.add(sell(1, "spore:amalgamated_heart", 1, BUNDLE, 6));
+        ch5.add(sell(1, "spore:hyperbolized_liver", 1, BUNDLE, 6));
+        ch5.add(sell(1, "spore:acidic_gland", 1, BUNDLE, 6));
+        // Chapter 3 ONLY: Expensive Bio-Research Gear (discountable)
+        ch5.add(buyBundle(3, 6, resItem("spore:syringe", 1)));
+        ch5.add(buyBundle(3, 10, resItem("spore:ice_canister", 1)));
+        ch5.add(buyBundle(3, 36, resItem("spore:pci", 1)));
+        f.channels.add(new ChannelConfig(5, "111.4 MHz \u2022 Bio-Salvage (Spore)", ch5));
 
         return f;
     }

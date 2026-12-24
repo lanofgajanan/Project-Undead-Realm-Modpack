@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * and instant gun appraisal/buyback right from any player base.
  */
 public final class SupplyRadioBlock extends Block {
-    public static final IntegerProperty CHANNEL = IntegerProperty.create("channel", 0, 4);
+    public static final IntegerProperty CHANNEL = IntegerProperty.create("channel", 0, 5);
 
     private record PendingSale(String gunId, long expiresAtMs) {}
     private static final Map<UUID, PendingSale> pendingSales = new ConcurrentHashMap<>();
@@ -58,10 +58,11 @@ public final class SupplyRadioBlock extends Block {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(Component.literal("\u00A7aBlack Market Supply Terminal (5 Channels)"));
+        tooltipComponents.add(Component.literal("\u00A7aBlack Market Supply Terminal (6 Channels)"));
         tooltipComponents.add(Component.literal("\u00A77Right-click: \u00A7fOpen current radio channel"));
-        tooltipComponents.add(Component.literal("\u00A77Sneak + Right-click: \u00A7fTune next channel (1\u20135)"));
+        tooltipComponents.add(Component.literal("\u00A77Sneak + Right-click: \u00A7fTune next channel (1\u20136)"));
         tooltipComponents.add(Component.literal("\u00A77Sell TaCZ guns: \u00A7fOpen Ch.5 (Salvage) \u00A78or \u00A7f/sellgun"));
+        tooltipComponents.add(Component.literal("\u00A77Sell Spore drops: \u00A7fOpen Ch.6 (Bio-Salvage)"));
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 
@@ -162,7 +163,7 @@ public final class SupplyRadioBlock extends Block {
         }
 
         if (player.isShiftKeyDown()) {
-            int next = (state.getValue(CHANNEL) + 1) % 5;
+            int next = (state.getValue(CHANNEL) + 1) % SupplyRadioMerchant.CHANNEL_COUNT;
             level.setBlock(pos, state.setValue(CHANNEL, next), 3);
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7f, 1.0f + next * 0.15f);
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
@@ -180,6 +181,16 @@ public final class SupplyRadioBlock extends Block {
                         Component.literal("\u00A7e[Supply Radio Tip] \u00A77Un-modded TaCZ guns in your inventory appear at the top of \u00A7fCh.5 (Salvage)\u00A77 for 1-click sale \u2014 or hold a gun nearby and run \u00A7f/sellgun\u00A77!"),
                         false
                 );
+            } else if (ch == 5) {
+                SupplyRadioMerchant.BioSurgeInfo surge = SupplyRadioMerchant.getDailyBioSurge();
+                if (surge != null) {
+                    sp.displayClientMessage(
+                            Component.literal("\u00A7d[\u26A1 Bio-Research Surge] \u00A77Today's \u00A7a+" + surge.bonusPct()
+                                    + "% Cash\u00A77 Spore buyback: \u00A7e" + surge.displayName()
+                                    + " \u00A78(top of Ch.6, rotates midnight IST)"),
+                            false
+                    );
+                }
             }
             SupplyRadioMerchant.openFor(sp, ch);
         }
