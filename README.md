@@ -31,7 +31,6 @@ Grab the latest release from the [Releases page](https://github.com/lanofgajanan
 
 - `undead-realm-ballistics/` — Source code (`src/`) and build script (`build.sh`) for the custom NeoForge 1.21.1 gameplay mod.
 - `kubejs/` — Class skill trees (Pufferfish's Skills), 8 starter kits, Enhanced Celestials overrides, and scripts.
-- `config/` — Key synced server/client gameplay configs (`undead_realm_ballistics.toml`, `tacz-common.toml`, `securitycraft-server.toml`, `lootr-common.toml`, `playerrevive.json`).
+- `config/` — Key synced server/client gameplay configs (`undead_realm_ballistics.toml`, `tacz-common.toml`, `securitycraft-server.toml`, `lootr-common.toml`, `playerrevive.json`, and `tacz_attributes_addon/`).
 - `options.txt` — Portable pre-sorted keybinds (`version:3955`, `autoJump:false`, 251 `key_*` bindings; no personal graphics/audio settings).
 - `PLAYER_GUIDE.md` & `INSTALL_README.txt` — Full player manual, commands, keybind cheat sheet, and install guide.
-- `*_SKILL_TREE.md`, `BALANCE_SPREADSHEET.md`, `SKILL_TREE_DESIGN.md` — Design and balance docs for extended development.
