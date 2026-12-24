@@ -3,368 +3,248 @@
     "bidirectional": [],
     "unidirectional": [
       [
-        "g_p1",
-        "g_p2a"
+        "gn_core",
+        "gn_s0_1"
       ],
       [
-        "g_p1",
-        "g_p2b"
+        "gn_s0_1",
+        "gn_s0_2a"
       ],
       [
-        "g_p2a",
-        "g_p3aa"
+        "gn_s0_1",
+        "gn_s0_2b"
       ],
       [
-        "g_p2a",
-        "g_p3ab"
+        "gn_s0_2a",
+        "gn_s0_3a"
       ],
       [
-        "g_p2b",
-        "g_p3ba"
+        "gn_s0_2b",
+        "gn_s0_3b"
       ],
       [
-        "g_p2b",
-        "g_p3bb"
+        "gn_s0_3a",
+        "gn_s0_cap"
       ],
       [
-        "g_r1",
-        "g_r2a"
+        "gn_s0_3b",
+        "gn_s0_cap"
       ],
       [
-        "g_r1",
-        "g_r2b"
+        "gn_core",
+        "gn_s1_1"
       ],
       [
-        "g_r2a",
-        "g_r3aa"
+        "gn_s1_1",
+        "gn_s1_2a"
       ],
       [
-        "g_r2a",
-        "g_r3ab"
+        "gn_s1_1",
+        "gn_s1_2b"
       ],
       [
-        "g_r2b",
-        "g_r3ba"
+        "gn_s1_2a",
+        "gn_s1_3a"
       ],
       [
-        "g_r2b",
-        "g_r3bb"
+        "gn_s1_2b",
+        "gn_s1_3b"
       ],
       [
-        "g_rl1",
-        "g_rl2a"
+        "gn_s1_3a",
+        "gn_s1_cap"
       ],
       [
-        "g_rl1",
-        "g_rl2b"
+        "gn_s1_3b",
+        "gn_s1_cap"
       ],
       [
-        "g_rl2a",
-        "g_rl3aa"
+        "gn_core",
+        "gn_s2_1"
       ],
       [
-        "g_rl2a",
-        "g_rl3ab"
+        "gn_s2_1",
+        "gn_s2_2a"
       ],
       [
-        "g_rl2b",
-        "g_rl3ba"
+        "gn_s2_1",
+        "gn_s2_2b"
       ],
       [
-        "g_rl2b",
-        "g_rl3bb"
+        "gn_s2_2a",
+        "gn_s2_3a"
       ],
       [
-        "g_h1",
-        "g_h2a"
+        "gn_s2_2b",
+        "gn_s2_3b"
       ],
       [
-        "g_h1",
-        "g_h2b"
+        "gn_s2_3a",
+        "gn_s2_cap"
       ],
       [
-        "g_h2a",
-        "g_h3aa"
+        "gn_s2_3b",
+        "gn_s2_cap"
       ],
       [
-        "g_h2a",
-        "g_h3ab"
+        "gn_core",
+        "gn_s3_1"
       ],
       [
-        "g_h2b",
-        "g_h3ba"
+        "gn_s3_1",
+        "gn_s3_2a"
       ],
       [
-        "g_h2b",
-        "g_h3bb"
+        "gn_s3_1",
+        "gn_s3_2b"
       ],
       [
-        "g_m1",
-        "g_m2a"
+        "gn_s3_2a",
+        "gn_s3_3a"
       ],
       [
-        "g_m1",
-        "g_m2b"
+        "gn_s3_2b",
+        "gn_s3_3b"
       ],
       [
-        "g_m2a",
-        "g_m3aa"
+        "gn_s3_3a",
+        "gn_s3_cap"
       ],
       [
-        "g_m2a",
-        "g_m3ab"
+        "gn_s3_3b",
+        "gn_s3_cap"
       ],
       [
-        "g_m2b",
-        "g_m3ba"
+        "gn_core",
+        "gn_s4_1"
       ],
       [
-        "g_m2b",
-        "g_m3bb"
+        "gn_s4_1",
+        "gn_s4_2a"
       ],
       [
-        "g_v1",
-        "g_v2a"
+        "gn_s4_1",
+        "gn_s4_2b"
       ],
       [
-        "g_v1",
-        "g_v2b"
+        "gn_s4_2a",
+        "gn_s4_3a"
       ],
       [
-        "g_v2a",
-        "g_v3aa"
+        "gn_s4_2b",
+        "gn_s4_3b"
       ],
       [
-        "g_v2a",
-        "g_v3ab"
+        "gn_s4_3a",
+        "gn_s4_cap"
       ],
       [
-        "g_v2b",
-        "g_v3ba"
+        "gn_s4_3b",
+        "gn_s4_cap"
       ],
       [
-        "g_v2b",
-        "g_v3bb"
+        "gn_core",
+        "gn_s5_1"
       ],
       [
-        "g_a1",
-        "g_a2a"
+        "gn_s5_1",
+        "gn_s5_2a"
       ],
       [
-        "g_a1",
-        "g_a2b"
+        "gn_s5_1",
+        "gn_s5_2b"
       ],
       [
-        "g_a2a",
-        "g_a3aa"
+        "gn_s5_2a",
+        "gn_s5_3a"
       ],
       [
-        "g_a2a",
-        "g_a3ab"
+        "gn_s5_2b",
+        "gn_s5_3b"
       ],
       [
-        "g_a2b",
-        "g_a3ba"
+        "gn_s5_3a",
+        "gn_s5_cap"
       ],
       [
-        "g_a2b",
-        "g_a3bb"
+        "gn_s5_3b",
+        "gn_s5_cap"
       ],
       [
-        "g_e1",
-        "g_e2a"
+        "gn_s0_1",
+        "gn_syn_0"
       ],
       [
-        "g_e1",
-        "g_e2b"
+        "gn_s1_1",
+        "gn_syn_0"
       ],
       [
-        "g_e2a",
-        "g_e3aa"
+        "gn_s1_1",
+        "gn_syn_1"
       ],
       [
-        "g_e2a",
-        "g_e3ab"
+        "gn_s2_1",
+        "gn_syn_1"
       ],
       [
-        "g_e2b",
-        "g_e3ba"
+        "gn_s2_1",
+        "gn_syn_2"
       ],
       [
-        "g_e2b",
-        "g_e3bb"
+        "gn_s3_1",
+        "gn_syn_2"
       ],
       [
-        "g_s1",
-        "g_s2a"
+        "gn_s3_1",
+        "gn_syn_3"
       ],
       [
-        "g_s1",
-        "g_s2b"
+        "gn_s4_1",
+        "gn_syn_3"
       ],
       [
-        "g_s2a",
-        "g_s3aa"
+        "gn_s4_1",
+        "gn_syn_4"
       ],
       [
-        "g_s2a",
-        "g_s3ab"
+        "gn_s5_1",
+        "gn_syn_4"
       ],
       [
-        "g_s2b",
-        "g_s3ba"
+        "gn_s5_1",
+        "gn_syn_5"
       ],
       [
-        "g_s2b",
-        "g_s3bb"
-      ],
-      [
-        "g_cap1",
-        "g_cap2a"
-      ],
-      [
-        "g_cap1",
-        "g_cap2b"
-      ],
-      [
-        "g_cap2a",
-        "g_cap3aa"
-      ],
-      [
-        "g_cap2a",
-        "g_cap3ab"
-      ],
-      [
-        "g_cap2b",
-        "g_cap3ba"
-      ],
-      [
-        "g_cap2b",
-        "g_cap3bb"
+        "gn_s0_1",
+        "gn_syn_5"
       ]
     ]
   },
   "exclusive": {
     "bidirectional": [
       [
-        "g_p2a",
-        "g_p2b"
+        "gn_s0_2a",
+        "gn_s0_2b"
       ],
       [
-        "g_p3aa",
-        "g_p3ab"
+        "gn_s1_2a",
+        "gn_s1_2b"
       ],
       [
-        "g_p3ba",
-        "g_p3bb"
+        "gn_s2_2a",
+        "gn_s2_2b"
       ],
       [
-        "g_r2a",
-        "g_r2b"
+        "gn_s3_2a",
+        "gn_s3_2b"
       ],
       [
-        "g_r3aa",
-        "g_r3ab"
+        "gn_s4_2a",
+        "gn_s4_2b"
       ],
       [
-        "g_r3ba",
-        "g_r3bb"
-      ],
-      [
-        "g_rl2a",
-        "g_rl2b"
-      ],
-      [
-        "g_rl3aa",
-        "g_rl3ab"
-      ],
-      [
-        "g_rl3ba",
-        "g_rl3bb"
-      ],
-      [
-        "g_h2a",
-        "g_h2b"
-      ],
-      [
-        "g_h3aa",
-        "g_h3ab"
-      ],
-      [
-        "g_h3ba",
-        "g_h3bb"
-      ],
-      [
-        "g_m2a",
-        "g_m2b"
-      ],
-      [
-        "g_m3aa",
-        "g_m3ab"
-      ],
-      [
-        "g_m3ba",
-        "g_m3bb"
-      ],
-      [
-        "g_v2a",
-        "g_v2b"
-      ],
-      [
-        "g_v3aa",
-        "g_v3ab"
-      ],
-      [
-        "g_v3ba",
-        "g_v3bb"
-      ],
-      [
-        "g_a2a",
-        "g_a2b"
-      ],
-      [
-        "g_a3aa",
-        "g_a3ab"
-      ],
-      [
-        "g_a3ba",
-        "g_a3bb"
-      ],
-      [
-        "g_e2a",
-        "g_e2b"
-      ],
-      [
-        "g_e3aa",
-        "g_e3ab"
-      ],
-      [
-        "g_e3ba",
-        "g_e3bb"
-      ],
-      [
-        "g_s2a",
-        "g_s2b"
-      ],
-      [
-        "g_s3aa",
-        "g_s3ab"
-      ],
-      [
-        "g_s3ba",
-        "g_s3bb"
-      ],
-      [
-        "g_cap2a",
-        "g_cap2b"
-      ],
-      [
-        "g_cap3aa",
-        "g_cap3ab"
-      ],
-      [
-        "g_cap3ba",
-        "g_cap3bb"
+        "gn_s5_2a",
+        "gn_s5_2b"
       ]
     ]
   }

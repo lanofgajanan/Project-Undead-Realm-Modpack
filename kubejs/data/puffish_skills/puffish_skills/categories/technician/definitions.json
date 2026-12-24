@@ -1,47 +1,1424 @@
 {
-  "t_au1": {
-    "title": "Automation",
-    "description": "+0.25 Block Reach. Why do it yourself when machines can? Your setups multiply your output.",
+  "tc_core": {
+    "title": "Field Engineer",
+    "description": "+12% Mining Speed | -10% Repair Cost\nBuild stronger. Mine faster. Fix cheaper.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "immersiveengineering:hammer"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.45,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Technician Radial Core \u2022 Starting point unlocks this immediately."
+  },
+  "tc_s0_1": {
+    "title": "Power Drill Rhythm",
+    "description": "+10% Mining Speed\nTear through rock veins fast.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_pickaxe"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Industrial Excavation \u2022 Ring 1 Foundation"
+  },
+  "tc_s0_2a": {
+    "title": "Deep Bore Pick",
+    "description": "+14% Pickaxe Speed\nChew through deepslate & ores.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Industrial Excavation \u2022 Exclusive choice vs Earth Mover"
+  },
+  "tc_s0_2b": {
+    "title": "Earth Mover",
+    "description": "+14% Shovel Speed | +8% Breaking Speed\nFlatten ground for bases.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_shovel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Industrial Excavation \u2022 Exclusive choice vs Deep Bore Pick"
+  },
+  "tc_s0_3a": {
+    "title": "Hydro-Cut Rig",
+    "description": "+30% Underwater Mining | +10% Mining Speed\nExcavate flooded oil sites.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_crystals"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.submerged_mining_speed",
+          "value": 0.3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Industrial Excavation \u2022 Ring 3 Mastery"
+  },
+  "tc_s0_3b": {
+    "title": "Turbo Quarry",
+    "description": "+12% Mining Speed | +10% Pickaxe Speed\nIndustrial-grade strip mining.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:mining_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Industrial Excavation \u2022 Ring 3 Mastery"
+  },
+  "tc_s0_cap": {
+    "title": "Master Excavator",
+    "description": "+16% Mining Speed | +12% Pickaxe Speed | +10% Breaking Speed\nMove mountains in minutes.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:beacon"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:breaking_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Industrial Excavation \u2022 Unlock either Mastery branch."
+  },
+  "tc_s1_1": {
+    "title": "Ore Sense",
+    "description": "+0.4 Fortune\nExtra drops from every vein.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:raw_iron"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Salvage & Prospecting \u2022 Ring 1 Foundation"
+  },
+  "tc_s1_2a": {
+    "title": "Lucky Salvager",
+    "description": "+1.2 Luck\nBetter loot rolls across ruins.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Salvage & Prospecting \u2022 Exclusive choice vs Applied Theory"
+  },
+  "tc_s1_2b": {
+    "title": "Applied Theory",
+    "description": "+12% XP Gain\nLearn rapidly from every task.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Salvage & Prospecting \u2022 Exclusive choice vs Lucky Salvager"
+  },
+  "tc_s1_3a": {
+    "title": "Rich Veins",
+    "description": "+0.6 Fortune | +0.8 Luck\nFlood the foundry with metal.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Salvage & Prospecting \u2022 Ring 3 Mastery"
+  },
+  "tc_s1_3b": {
+    "title": "Master Scholar",
+    "description": "+12% XP Gained | +8% XP Gain\nTurbo-charge progression.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Salvage & Prospecting \u2022 Ring 3 Mastery"
+  },
+  "tc_s1_cap": {
+    "title": "Grand Prospector",
+    "description": "+0.8 Fortune | +1.5 Luck | +10% XP Gain\nEvery crate & vein is gold.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Salvage & Prospecting \u2022 Unlock either Mastery branch."
+  },
+  "tc_s2_1": {
+    "title": "Ammo Recycler",
+    "description": "+6% Reload Save Chance\nSave spare cartridges on reload.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Munitions Tech \u2022 Ring 1 Foundation"
+  },
+  "tc_s2_2a": {
+    "title": "Field Recovery",
+    "description": "+8% Ammo Recovery Chance | +1 Recovered Rounds\nReclaim brass mid-battle.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:hopper"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_au2a": {
-    "title": "Machine Tender",
-    "description": "-6% Repair Cost. Your machines produce more because you maintain them perfectly. Greased gears, clean filters.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_amount",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Munitions Tech \u2022 Exclusive choice vs Micro-Loader"
+  },
+  "tc_s2_2b": {
+    "title": "Micro-Loader",
+    "description": "+8% Bonus Ammo Chance | +1 Bonus Rounds\nExtra rounds generated on shot.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:dispenser"
+        "item": "minecraft:redstone"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
     "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:bonus_ammo_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:bonus_ammo_amount",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Munitions Tech \u2022 Exclusive choice vs Field Recovery"
+  },
+  "tc_s2_3a": {
+    "title": "Extended Feed",
+    "description": "+10% Magazine Capacity | +8% Reload Speed\nLarger mags & slicker reloads.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chest"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:magazine_capacity",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Munitions Tech \u2022 Ring 3 Mastery"
+  },
+  "tc_s2_3b": {
+    "title": "Smart Brass Press",
+    "description": "+9% Ammo Recovery Chance | +1 Recovered Rounds | +5% Reload Save Chance\nNear-endless ammo economy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.09,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_amount",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Munitions Tech \u2022 Ring 3 Mastery"
+  },
+  "tc_s2_cap": {
+    "title": "Quartermaster AI",
+    "description": "+12% Reload Speed | +12% Magazine Capacity | +10% Ammo Recovery Chance | +2 Recovered Rounds\nPeak mechanical gun efficiency.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "immersiveengineering:component_steel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:magazine_capacity",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_amount",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Munitions Tech \u2022 Unlock either Mastery branch."
+  },
+  "tc_s3_1": {
+    "title": "Anvil Efficiency",
+    "description": "-10% Repair Cost\nCheaper gear maintenance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Workshop Mastery \u2022 Ring 1 Foundation"
+  },
+  "tc_s3_2a": {
+    "title": "Blueprint Reach",
+    "description": "+0.6 Block Reach\nWire & build from afar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "immersiveengineering:screwdriver"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Workshop Mastery \u2022 Exclusive choice vs Shop Stamina"
+  },
+  "tc_s3_2b": {
+    "title": "Shop Stamina",
+    "description": "+12% Stamina\nWork longer without eating.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Workshop Mastery \u2022 Exclusive choice vs Blueprint Reach"
+  },
+  "tc_s3_3a": {
+    "title": "Motorized Transit",
+    "description": "+14% Mount Speed | +6% Sprint Speed\nZip between outpost towers.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:minecart"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Workshop Mastery \u2022 Ring 3 Mastery"
+  },
+  "tc_s3_3b": {
+    "title": "Master Machinist",
+    "description": "-14% Repair Cost | +0.5 Block Reach\nKeep top-tier gear cheap forever.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:smithing_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Workshop Mastery \u2022 Ring 3 Mastery"
+  },
+  "tc_s3_cap": {
+    "title": "Grand Architect",
+    "description": "-18% Repair Cost | +0.8 Block Reach | +8% Sprint Speed\nCommand the entire base network.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crafter"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.18,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Workshop Mastery \u2022 Unlock either Mastery branch."
+  },
+  "tc_s4_1": {
+    "title": "Hard Hat",
+    "description": "+2 Armor\nStandard industrial PPE.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_helmet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Exo-Frame Defense \u2022 Ring 1 Foundation"
+  },
+  "tc_s4_2a": {
+    "title": "Steel Plating",
+    "description": "+2 Armor Toughness\nHeavy welded armor frame.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Exo-Frame Defense \u2022 Exclusive choice vs Blast Absorber"
+  },
+  "tc_s4_2b": {
+    "title": "Blast Absorber",
+    "description": "+18% Blast KB Resist\nSurvive rogue refinery blasts.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "superbwarfare:armor_plate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.18,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Exo-Frame Defense \u2022 Exclusive choice vs Steel Plating"
+  },
+  "tc_s4_3a": {
+    "title": "Shock Capacitors",
+    "description": "+8% Damage Reflect | +2 Armor\nZap attackers on contact.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lightning_rod"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Exo-Frame Defense \u2022 Ring 3 Mastery"
+  },
+  "tc_s4_3b": {
+    "title": "Reinforced Exo",
+    "description": "+6% Damage Resist | +2 Armor Toughness\nDurable field chassis.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Exo-Frame Defense \u2022 Ring 3 Mastery"
+  },
+  "tc_s4_cap": {
+    "title": "Iron Clad Suit",
+    "description": "+3 Armor | +3 Armor Toughness | +6% Damage Resist\nBuilt like a rolling bunker.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 3.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 3.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Exo-Frame Defense \u2022 Unlock either Mastery branch."
+  },
+  "tc_s5_1": {
+    "title": "Drone Calibration",
+    "description": "+12% Companion Damage\nBuff tamed allies & hounds.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:observer"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_damage",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Companion Ops \u2022 Ring 1 Foundation"
+  },
+  "tc_s5_2a": {
+    "title": "Armored Rigging",
+    "description": "+12% Companion Resist\nKeep companions alive in sieges.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chainmail_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_resistance",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Companion Ops \u2022 Exclusive choice vs Ranged Baffle"
+  },
+  "tc_s5_2b": {
+    "title": "Ranged Baffle",
+    "description": "+8% Ranged Resist\nDeflect stray sniper shots.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Companion Ops \u2022 Exclusive choice vs Armored Rigging"
+  },
+  "tc_s5_3a": {
+    "title": "Impact Dampers",
+    "description": "+15% Fall Reduction | +4 Max Health (2 Hearts)\nSafer drops from tall builds.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:slime_ball"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Companion Ops \u2022 Ring 3 Mastery"
+  },
+  "tc_s5_3b": {
+    "title": "Alpha Pack Link",
+    "description": "+14% Companion Damage | +12% Companion Resist\nDeadly loyal strike team.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_damage",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_resistance",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Companion Ops \u2022 Ring 3 Mastery"
+  },
+  "tc_s5_cap": {
+    "title": "Automation Overlord",
+    "description": "+18% Companion Damage | +16% Companion Resist | +4 Max Health (2 Hearts)\nForce-multiply every ally.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:comparator"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_damage",
+          "value": 0.18,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_resistance",
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Companion Ops \u2022 Unlock either Mastery branch."
+  },
+  "tc_syn_0": {
+    "title": "Rich Quarry",
+    "description": "+7% Mining Speed | +0.3 Fortune\nBridge: Excavation + Salvage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:raw_gold"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.3,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Industrial Excavation + Salvage & Prospecting (Requires both Foundations)"
+  },
+  "tc_syn_1": {
+    "title": "Brass Recovery",
+    "description": "+0.75 Luck | +4% Reload Save Chance\nBridge: Salvage + Munitions.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_nugget"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.75,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Salvage & Prospecting + Munitions Tech (Requires both Foundations)"
+  },
+  "tc_syn_2": {
+    "title": "Zero-Waste Bench",
+    "description": "+6% Reload Speed | -6% Repair Cost\nBridge: Munitions + Workshop.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "immersiveengineering:wirecutter"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -51,1376 +1428,32 @@
         }
       }
     ],
-    "cost": 1
-  },
-  "t_au2b": {
-    "title": "Conveyor Boss",
-    "description": "+0.35 Block Reach. 005 Movement Speed. Keep the line moving. Efficiency is measured in blocks per minute.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:powered_rail"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.35,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_au3aa": {
-    "title": "Self-Sustaining",
-    "description": "+8% XP Gained. Your systems feed themselves. The loop is closed, the output is pure profit.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:observer"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:experience_gained",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_au3ab": {
-    "title": "Yield Optimizer",
-    "description": "+0.35 Fortune. Maximum output, minimum input. Your body has adopted the same efficiency.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:experience_bottle"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.35,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_au3ba": {
-    "title": "Speed Factory",
-    "description": "+8% Breaking Speed. Industrial automation applied to your own hands. Break speeds that rival machines.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dropper"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:breaking_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_au3bb": {
-    "title": "Full Automation",
-    "description": "+0.4 Block Reach, -8% Repair Cost. 008 Movement Speed. Human-machine hybrid workflow. You ARE the factory now.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:command_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_cap1": {
-    "title": "Master Engineer Initiate",
-    "description": "+0.3 Block Reach, +6% Mining Speed. The foundation of mastery  -  strength to endure, skill to build.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:copper_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
     "cost": 1,
-    "required_spent_points": 10
+    "required_skills": 2,
+    "extra_description": "Synergy: Munitions Tech + Workshop Mastery (Requires both Foundations)"
   },
-  "t_cap2a": {
-    "title": "Industrial Savant",
-    "description": "+0.4 Fortune, +8% XP Gained. Knowledge meets execution. Every project you touch exceeds expectations.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanting_table"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:experience_gained",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_cap2b": {
-    "title": "Enduring Craftsman",
-    "description": "-10% Repair Cost, +1.5 Armor Toughness. 005 Movement Speed. Years of dangerous work hardened your body. You build and you survive.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_cap3aa": {
-    "title": "Architect Supreme",
-    "description": "+0.5 Block Reach, +10% Breaking Speed. The master of all trades. Build empires from ash, extract gold from dust.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:beacon"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:breaking_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_cap3ab": {
-    "title": "Infrastructure God",
-    "description": "+6% Bonus Ammo Chance, +8% Reload Ammo Save. 008 Movement Speed. Civilization restarts with you. Unstoppable construction incarnate.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:end_crystal"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bonus_ammo_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_ammo_save_chance",
-          "value": 0.08,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_cap3ba": {
-    "title": "Immortal Foreman",
-    "description": "+4% Damage Resist, +15% Explosion KB Resist. 1 Knockback Resistance. The last builder standing. Unkillable, unstoppable, always working.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanted_golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.explosion_knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_cap3bb": {
-    "title": "Grand Engineer",
-    "description": "+0.5 Block Reach, +0.5 Fortune, -10% Repair Cost. 15 Knockback Resistance. The pinnacle of human industry. A one-person civilization.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:respawn_anchor"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df1": {
-    "title": "Defensive Build",
-    "description": "+1 Armor. You build walls for others  -  and one for yourself, inside your own body.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shield"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df2a": {
-    "title": "Reinforced Hull",
-    "description": "+1 Armor Toughness. Layers of protective plating applied to your own biology. You are your best construction.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df2b": {
-    "title": "Reactive Shielding",
-    "description": "+2.5% Damage Reflection. 1 Knockback Resistance. Impact-reactive materials woven into your gear. Hits bounce off.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_bars"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:damage_reflection",
-          "value": 0.025,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df3aa": {
-    "title": "Hardened Bunker",
-    "description": "+2 Armor. Your body is a bunker. Reinforced, layered, nearly indestructible.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df3ab": {
-    "title": "Shock Absorbers",
-    "description": "+15% Explosion KB Resist. 1 Knockback Resistance. Industrial shock dampeners built into your frame. Nothing rocks you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:slime_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.explosion_knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df3ba": {
-    "title": "Wall Protocol",
-    "description": "+8% Tamed Resist. 15 Knockback Resistance. Plant yourself like a wall you built. Immovable, unshakeable, permanent.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:cobbled_deepslate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:tamed_resistance",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_df3bb": {
-    "title": "Fortress Protocol",
-    "description": "+4% Damage Reflection, +10% Tamed Resist. 15 Knockback Resistance. Maximum defensive engineering applied to biology. You ARE the fortification.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:damage_reflection",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:tamed_resistance",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef1": {
-    "title": "Efficiency",
-    "description": "+6% Pickaxe Speed. You strip resources from ruins like a human jackhammer. Every swing counts.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_pickaxe"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef2a": {
-    "title": "Power Swing",
-    "description": "+8% Pickaxe Speed. Concrete crumbles under your pick. Walls that took years to build fall in minutes.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_pickaxe"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef2b": {
-    "title": "Methodical Mining",
-    "description": "+8% Shovel Speed. Precision over brute force. You extract more from every block you break.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:stone_pickaxe"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:shovel_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef3aa": {
-    "title": "Demolition Expert",
-    "description": "+10% Breaking Speed. Buildings aren't obstacles  -  they're resource caches waiting to be opened. Fast.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:tnt"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:breaking_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef3ab": {
-    "title": "Structural Analyst",
-    "description": "+25% Underwater Mining. You know load-bearing points. Hit them and everything comes down safe  -  for you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:scaffolding"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.submerged_mining_speed",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef3ba": {
-    "title": "Lucky Salvage",
-    "description": "+0.35 Fortune. The ruins give up their treasures to you willingly. Every rubble pile hides something useful.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:emerald"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.35,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ef3bb": {
-    "title": "Strip Miner",
-    "description": "+10% Pickaxe Speed, +10% Shovel Speed. Systematic, thorough, profitable. You leave nothing behind worth taking.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_pickaxe"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:shovel_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en1": {
-    "title": "Engineering",
-    "description": "-5% Repair Cost. Proper technique makes all the difference. You break with knowledge, not just force.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:redstone"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en2a": {
-    "title": "Mechanical Genius",
-    "description": "+6% XP Gained. You understand how things fit together  -  and more importantly, how they come apart.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:comparator"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:experience_gained",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en2b": {
-    "title": "Blueprint Mind",
-    "description": "+8% Tamed Damage. You see the blueprints in everything. Knowledge protects as much as armor.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:map"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:tamed_damage",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en3aa": {
-    "title": "Overclocked Tools",
-    "description": "+8% Mining Speed. Your modified tools shred through material at inhuman speeds. Engineering at its finest.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_axe"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mining_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en3ab": {
-    "title": "Calculated Precision",
-    "description": "-8% Repair Cost. Every angle computed, every strike optimal. Mathematics applied to destruction.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:repeater"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en3ba": {
-    "title": "Structural Integrity",
-    "description": "+1.5 Armor Toughness. You built yourself like you build your machines  -  redundant, reinforced, reliable.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_bars"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_en3bb": {
-    "title": "Master Builder",
-    "description": "+0.35 Block Reach, +10% Tamed Damage. Build it strong, break it fast. The complete engineer  -  creator and destroyer.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:crafting_table"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.35,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:tamed_damage",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft1": {
-    "title": "Fortune",
-    "description": "+0.25 Fortune. Lady luck favors the prepared. Your scavenging runs always turn up something good.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft2a": {
-    "title": "Scrap Magnet",
-    "description": "+0.5 Luck. Useful parts gravitate toward you. Others find junk  -  you find components.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:raw_iron"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft2b": {
-    "title": "Prospector's Eye",
-    "description": "+0.3 Fortune. See value where others see rubble. Dig fast, find fast.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spyglass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.3,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft3aa": {
-    "title": "Midas Touch",
-    "description": "+1 Luck. Everything you touch yields more than expected. The apocalypse is your goldmine.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:gold_ingot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft3ab": {
-    "title": "Treasure Hunter",
-    "description": "+5% Bonus Ammo Chance. You've survived enough ruin dives to know where the good stuff hides  -  and the traps.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chest"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bonus_ammo_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft3ba": {
-    "title": "Speed Loot",
-    "description": "+8% XP Gain. Crack open containers and walls at blinding speed. In and out before the horde arrives.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_pickaxe"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:experience",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_ft3bb": {
-    "title": "Jackpot",
-    "description": "+0.5 Fortune, +0.75 Luck. Every dig hits paydirt. Fast hands, fat loot. The scavenger's dream.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 0.75,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh1": {
-    "title": "Hard Hat",
-    "description": "+10% Explosion KB Resist. Helmet on, head down, work through the danger. Construction site rules saved more lives than bunkers.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_helmet"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.explosion_knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh2a": {
-    "title": "Reinforced Frame",
-    "description": "+1.5 Armor. Steel-toed boots, kevlar lining, and enough padding to survive a building collapse.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh2b": {
-    "title": "Impact Absorber",
-    "description": "+10% Fall Reduction. 1 Knockback Resistance. Shock-mounted joints and padded armor. Impacts disperse harmlessly.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:slime_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh3aa": {
-    "title": "Bunker Body",
-    "description": "+2 Max Health. You're built like the shelters you construct  -  reinforced, layered, nearly indestructible.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh3ab": {
-    "title": "Safety Engineer",
-    "description": "+4% Ranged Resist. 005 Movement Speed. OSHA compliant even in the apocalypse. Safe AND efficient.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_helmet"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh3ba": {
-    "title": "Blast Resistant",
-    "description": "+15% Explosion KB Resist. 15 Knockback Resistance. Explosions, impacts, charging infected  -  nothing moves you from your worksite.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.explosion_knockback_resistance",
-          "value": 0.15,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_hh3bb": {
-    "title": "Foreman's Endurance",
-    "description": "+15% Explosion KB Resist, +1.5 Armor. 1 Knockback Resistance. Years of hard labor forged an unbreakable constitution. You outlast everything.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "tc_syn_3": {
+    "title": "Reinforced Rig",
+    "description": "+0.4 Block Reach | +1.5 Armor\nBridge: Workshop + Exo-Frame.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:anvil"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.explosion_knockback_resistance",
-          "value": 0.15,
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.4,
           "operation": "addition"
         }
       },
@@ -1433,553 +1466,73 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Workshop Mastery + Exo-Frame Defense (Requires both Foundations)"
   },
-  "t_in1": {
-    "title": "Industrial",
-    "description": "+6% Mining Speed. 005 Movement Speed. Factory discipline  -  fast pace, efficient motions, zero downtime.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "tc_syn_4": {
+    "title": "Hardened Escort",
+    "description": "+1.5 Armor Toughness | +8% Companion Resist\nBridge: Exo-Frame + Companions.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:furnace"
+        "item": "minecraft:iron_bars"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_in2a": {
-    "title": "Assembly Line",
-    "description": "+7% Breaking Speed. Repetition breeds perfection. Your arms move with mechanical precision.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:piston"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:breaking_speed",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_in2b": {
-    "title": "Factory Floor",
-    "description": "+8% Mining Speed. 01 Movement Speed. Work fast, move fast. The assembly never stops.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:sticky_piston"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mining_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_in3aa": {
-    "title": "Wrecking Ball",
-    "description": "+10% Breaking Speed. You ARE the demolition machine. Walls, floors, ceilings  -  nothing withstands your onslaught.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:breaking_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_in3ab": {
-    "title": "Production Line",
-    "description": "+8% Mining Speed. Industrial output at maximum. Every block yields something, every second counts.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:blast_furnace"
-      }
-    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:mining_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_in3ba": {
-    "title": "Marathon Worker",
-    "description": "+8% Stamina. 012 Movement Speed. Twelve-hour shifts with no break. Your body runs on pure work ethic.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_in3bb": {
-    "title": "Perpetual Engine",
-    "description": "+10% Mining Speed, +8% Stamina. 008 Movement Speed. A machine that never stops. Fueled by purpose in a purposeless world.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:redstone_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mining_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.5,
+          "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:stamina",
+          "attribute": "puffish_attributes:tamed_resistance",
           "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Exo-Frame Defense + Companion Ops (Requires both Foundations)"
   },
-  "t_mb1": {
-    "title": "Mobility",
-    "description": "+0.25 Step Height. 008 Movement Speed. Quick feet on the job site. You navigate scaffolding and rubble like a mountain goat.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.step_height",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_mb2a": {
-    "title": "Site Runner",
-    "description": "+4% Sprint Speed. 012 Movement Speed. Sprint between projects without breaking a sweat. Time is resources.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_mb2b": {
-    "title": "Hauler",
-    "description": "+8% Mount Speed. 005 Movement Speed, +2 Max Health. Move heavy loads without slowing. Your spine is reinforced steel.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:barrel"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_mb3aa": {
-    "title": "Parkour Engineer",
-    "description": "+6% Jump Height. 015 Movement Speed. You designed the routes, now you run them. Urban terrain is your playground.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ladder"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_mb3ab": {
-    "title": "Supply Runner",
-    "description": "+5% Sprint Speed. 01 Movement Speed, +1 Luck. Fast delivery, lucky finds. The supply chain is your bloodline.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:minecart"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_mb3ba": {
-    "title": "Pack Mule",
-    "description": "+8% Stamina. Carry the weight of the world on your back and keep walking. Unbreakable workhorse.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chest_minecart"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_mb3bb": {
-    "title": "Logistics Master",
-    "description": "+10% Mount Speed, +0.25 Step Height. 008 Movement Speed, +2 Max Health. The perfect courier  -  fast, tough, and always on schedule.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "tc_syn_5": {
+    "title": "Site Surveyor",
+    "description": "+8% Companion Damage | +8% Breaking Speed\nBridge: Companions + Excavation.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:compass"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.1,
+          "attribute": "puffish_attributes:tamed_damage",
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.step_height",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_sa1": {
-    "title": "Salvage",
-    "description": "+4% Ammo Recovery Chance. One man's trash is your base's next wall. You see value in everything discarded.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:raw_copper"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_recovery_chance",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_sa2a": {
-    "title": "Scrap Genius",
-    "description": "+5% Reload Ammo Save. Turn worthless debris into vital components. Your workshop turns garbage into gold.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:copper_ingot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_ammo_save_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_sa2b": {
-    "title": "Disassembly",
-    "description": "+6% XP Gain. Take things apart faster and find more useful bits inside. Surgical deconstruction.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:grindstone"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:experience",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_sa3aa": {
-    "title": "Recycler Supreme",
-    "description": "+6% Ammo Recovery Chance. Nothing is wasted. You extract value from what others would burn for warmth.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lapis_lazuli"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_recovery_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_sa3ab": {
-    "title": "Component Finder",
-    "description": "+5% Bonus Ammo Chance. Experience taught you where parts hide  -  and how to survive getting to them.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bonus_ammo_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "t_sa3ba": {
-    "title": "Rapid Salvage",
-    "description": "+8% Breaking Speed. Rip apart machines and structures with practiced speed. Every second in the open is dangerous.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_axe"
-      }
-    },
-    "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -1989,41 +1542,8 @@
         }
       }
     ],
-    "cost": 1
-  },
-  "t_sa3bb": {
-    "title": "Master Scrapper",
-    "description": "+6% Ammo Recovery Chance, +6% Reload Ammo Save. The ultimate junkyard artist. Fast hands, keen eyes, maximum yield.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:smithing_table"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_recovery_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_ammo_save_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Companion Ops + Industrial Excavation (Requires both Foundations)"
   }
 }

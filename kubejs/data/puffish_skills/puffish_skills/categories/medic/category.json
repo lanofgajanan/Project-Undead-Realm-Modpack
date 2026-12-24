@@ -1,11 +1,42 @@
 {
   "unlocked_by_default": false,
+  "starting_points": 1,
+  "spent_points_limit": 28,
   "title": "Medic",
+  "description": "Combat surgeon & squad survivability anchor \u2022 6 spokes, 43 nodes.",
   "icon": {
     "type": "item",
     "data": {
-      "item": "minecraft:golden_apple"
+      "item": "superbwarfare:medical_kit"
     }
   },
-  "background": "minecraft:textures/block/deepslate.png"
+  "background": "minecraft:textures/block/prismarine_bricks.png",
+  "colors": {
+    "connections": {
+      "locked": {
+        "fill": "#2c2f36",
+        "stroke": "#14161a"
+      },
+      "available": {
+        "fill": "#7a828f",
+        "stroke": "#1d2026"
+      },
+      "affordable": {
+        "fill": "#76d7c4",
+        "stroke": "#08473a"
+      },
+      "unlocked": {
+        "fill": "#1abc9c",
+        "stroke": "#08473a"
+      },
+      "excluded": {
+        "fill": "#4a1c1c",
+        "stroke": "#1f0909"
+      }
+    },
+    "points": {
+      "fill": "#1abc9c",
+      "stroke": "#08473a"
+    }
+  }
 }

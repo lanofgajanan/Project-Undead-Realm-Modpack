@@ -3,368 +3,248 @@
     "bidirectional": [],
     "unidirectional": [
       [
-        "br_bp1",
-        "br_bp2a"
+        "br_core",
+        "br_s0_1"
       ],
       [
-        "br_bp1",
-        "br_bp2b"
+        "br_s0_1",
+        "br_s0_2a"
       ],
       [
-        "br_bp2a",
-        "br_bp3aa"
+        "br_s0_1",
+        "br_s0_2b"
       ],
       [
-        "br_bp2a",
-        "br_bp3ab"
+        "br_s0_2a",
+        "br_s0_3a"
       ],
       [
-        "br_bp2b",
-        "br_bp3ba"
+        "br_s0_2b",
+        "br_s0_3b"
       ],
       [
-        "br_bp2b",
-        "br_bp3bb"
+        "br_s0_3a",
+        "br_s0_cap"
       ],
       [
-        "br_dm1",
-        "br_dm2a"
+        "br_s0_3b",
+        "br_s0_cap"
       ],
       [
-        "br_dm1",
-        "br_dm2b"
+        "br_core",
+        "br_s1_1"
       ],
       [
-        "br_dm2a",
-        "br_dm3aa"
+        "br_s1_1",
+        "br_s1_2a"
       ],
       [
-        "br_dm2a",
-        "br_dm3ab"
+        "br_s1_1",
+        "br_s1_2b"
       ],
       [
-        "br_dm2b",
-        "br_dm3ba"
+        "br_s1_2a",
+        "br_s1_3a"
       ],
       [
-        "br_dm2b",
-        "br_dm3bb"
+        "br_s1_2b",
+        "br_s1_3b"
       ],
       [
-        "br_rs1",
-        "br_rs2a"
+        "br_s1_3a",
+        "br_s1_cap"
       ],
       [
-        "br_rs1",
-        "br_rs2b"
+        "br_s1_3b",
+        "br_s1_cap"
       ],
       [
-        "br_rs2a",
-        "br_rs3aa"
+        "br_core",
+        "br_s2_1"
       ],
       [
-        "br_rs2a",
-        "br_rs3ab"
+        "br_s2_1",
+        "br_s2_2a"
       ],
       [
-        "br_rs2b",
-        "br_rs3ba"
+        "br_s2_1",
+        "br_s2_2b"
       ],
       [
-        "br_rs2b",
-        "br_rs3bb"
+        "br_s2_2a",
+        "br_s2_3a"
       ],
       [
-        "br_vt1",
-        "br_vt2a"
+        "br_s2_2b",
+        "br_s2_3b"
       ],
       [
-        "br_vt1",
-        "br_vt2b"
+        "br_s2_3a",
+        "br_s2_cap"
       ],
       [
-        "br_vt2a",
-        "br_vt3aa"
+        "br_s2_3b",
+        "br_s2_cap"
       ],
       [
-        "br_vt2a",
-        "br_vt3ab"
+        "br_core",
+        "br_s3_1"
       ],
       [
-        "br_vt2b",
-        "br_vt3ba"
+        "br_s3_1",
+        "br_s3_2a"
       ],
       [
-        "br_vt2b",
-        "br_vt3bb"
+        "br_s3_1",
+        "br_s3_2b"
       ],
       [
-        "br_hl1",
-        "br_hl2a"
+        "br_s3_2a",
+        "br_s3_3a"
       ],
       [
-        "br_hl1",
-        "br_hl2b"
+        "br_s3_2b",
+        "br_s3_3b"
       ],
       [
-        "br_hl2a",
-        "br_hl3aa"
+        "br_s3_3a",
+        "br_s3_cap"
       ],
       [
-        "br_hl2a",
-        "br_hl3ab"
+        "br_s3_3b",
+        "br_s3_cap"
       ],
       [
-        "br_hl2b",
-        "br_hl3ba"
+        "br_core",
+        "br_s4_1"
       ],
       [
-        "br_hl2b",
-        "br_hl3bb"
+        "br_s4_1",
+        "br_s4_2a"
       ],
       [
-        "br_mn1",
-        "br_mn2a"
+        "br_s4_1",
+        "br_s4_2b"
       ],
       [
-        "br_mn1",
-        "br_mn2b"
+        "br_s4_2a",
+        "br_s4_3a"
       ],
       [
-        "br_mn2a",
-        "br_mn3aa"
+        "br_s4_2b",
+        "br_s4_3b"
       ],
       [
-        "br_mn2a",
-        "br_mn3ab"
+        "br_s4_3a",
+        "br_s4_cap"
       ],
       [
-        "br_mn2b",
-        "br_mn3ba"
+        "br_s4_3b",
+        "br_s4_cap"
       ],
       [
-        "br_mn2b",
-        "br_mn3bb"
+        "br_core",
+        "br_s5_1"
       ],
       [
-        "br_ft1",
-        "br_ft2a"
+        "br_s5_1",
+        "br_s5_2a"
       ],
       [
-        "br_ft1",
-        "br_ft2b"
+        "br_s5_1",
+        "br_s5_2b"
       ],
       [
-        "br_ft2a",
-        "br_ft3aa"
+        "br_s5_2a",
+        "br_s5_3a"
       ],
       [
-        "br_ft2a",
-        "br_ft3ab"
+        "br_s5_2b",
+        "br_s5_3b"
       ],
       [
-        "br_ft2b",
-        "br_ft3ba"
+        "br_s5_3a",
+        "br_s5_cap"
       ],
       [
-        "br_ft2b",
-        "br_ft3bb"
+        "br_s5_3b",
+        "br_s5_cap"
       ],
       [
-        "br_as1",
-        "br_as2a"
+        "br_s0_1",
+        "br_syn_0"
       ],
       [
-        "br_as1",
-        "br_as2b"
+        "br_s1_1",
+        "br_syn_0"
       ],
       [
-        "br_as2a",
-        "br_as3aa"
+        "br_s1_1",
+        "br_syn_1"
       ],
       [
-        "br_as2a",
-        "br_as3ab"
+        "br_s2_1",
+        "br_syn_1"
       ],
       [
-        "br_as2b",
-        "br_as3ba"
+        "br_s2_1",
+        "br_syn_2"
       ],
       [
-        "br_as2b",
-        "br_as3bb"
+        "br_s3_1",
+        "br_syn_2"
       ],
       [
-        "br_eod1",
-        "br_eod2a"
+        "br_s3_1",
+        "br_syn_3"
       ],
       [
-        "br_eod1",
-        "br_eod2b"
+        "br_s4_1",
+        "br_syn_3"
       ],
       [
-        "br_eod2a",
-        "br_eod3aa"
+        "br_s4_1",
+        "br_syn_4"
       ],
       [
-        "br_eod2a",
-        "br_eod3ab"
+        "br_s5_1",
+        "br_syn_4"
       ],
       [
-        "br_eod2b",
-        "br_eod3ba"
+        "br_s5_1",
+        "br_syn_5"
       ],
       [
-        "br_eod2b",
-        "br_eod3bb"
-      ],
-      [
-        "br_cap1",
-        "br_cap2a"
-      ],
-      [
-        "br_cap1",
-        "br_cap2b"
-      ],
-      [
-        "br_cap2a",
-        "br_cap3aa"
-      ],
-      [
-        "br_cap2a",
-        "br_cap3ab"
-      ],
-      [
-        "br_cap2b",
-        "br_cap3ba"
-      ],
-      [
-        "br_cap2b",
-        "br_cap3bb"
+        "br_s0_1",
+        "br_syn_5"
       ]
     ]
   },
   "exclusive": {
     "bidirectional": [
       [
-        "br_bp2a",
-        "br_bp2b"
+        "br_s0_2a",
+        "br_s0_2b"
       ],
       [
-        "br_bp3aa",
-        "br_bp3ab"
+        "br_s1_2a",
+        "br_s1_2b"
       ],
       [
-        "br_bp3ba",
-        "br_bp3bb"
+        "br_s2_2a",
+        "br_s2_2b"
       ],
       [
-        "br_dm2a",
-        "br_dm2b"
+        "br_s3_2a",
+        "br_s3_2b"
       ],
       [
-        "br_dm3aa",
-        "br_dm3ab"
+        "br_s4_2a",
+        "br_s4_2b"
       ],
       [
-        "br_dm3ba",
-        "br_dm3bb"
-      ],
-      [
-        "br_rs2a",
-        "br_rs2b"
-      ],
-      [
-        "br_rs3aa",
-        "br_rs3ab"
-      ],
-      [
-        "br_rs3ba",
-        "br_rs3bb"
-      ],
-      [
-        "br_vt2a",
-        "br_vt2b"
-      ],
-      [
-        "br_vt3aa",
-        "br_vt3ab"
-      ],
-      [
-        "br_vt3ba",
-        "br_vt3bb"
-      ],
-      [
-        "br_hl2a",
-        "br_hl2b"
-      ],
-      [
-        "br_hl3aa",
-        "br_hl3ab"
-      ],
-      [
-        "br_hl3ba",
-        "br_hl3bb"
-      ],
-      [
-        "br_mn2a",
-        "br_mn2b"
-      ],
-      [
-        "br_mn3aa",
-        "br_mn3ab"
-      ],
-      [
-        "br_mn3ba",
-        "br_mn3bb"
-      ],
-      [
-        "br_ft2a",
-        "br_ft2b"
-      ],
-      [
-        "br_ft3aa",
-        "br_ft3ab"
-      ],
-      [
-        "br_ft3ba",
-        "br_ft3bb"
-      ],
-      [
-        "br_as2a",
-        "br_as2b"
-      ],
-      [
-        "br_as3aa",
-        "br_as3ab"
-      ],
-      [
-        "br_as3ba",
-        "br_as3bb"
-      ],
-      [
-        "br_eod2a",
-        "br_eod2b"
-      ],
-      [
-        "br_eod3aa",
-        "br_eod3ab"
-      ],
-      [
-        "br_eod3ba",
-        "br_eod3bb"
-      ],
-      [
-        "br_cap2a",
-        "br_cap2b"
-      ],
-      [
-        "br_cap3aa",
-        "br_cap3ab"
-      ],
-      [
-        "br_cap3ba",
-        "br_cap3bb"
+        "br_s5_2a",
+        "br_s5_2b"
       ]
     ]
   }

@@ -1,216 +1,20 @@
 {
-  "g_a1": {
-    "title": "Quick Scope",
-    "description": "+8% ADS Speed. Snap to sights in a heartbeat. When infected burst through doorways, you're already aimed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spyglass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_a2a": {
-    "title": "Dead Eye",
-    "description": "+6% ADS Damage. Down the sights, everything sharpens. Your focused aim turns each bullet into a scalpel.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_a2b": {
-    "title": "Hip Fire Pro",
-    "description": "+6% Hip-Fire Damage. Who needs sights? Point shooting perfected  -  your barrel IS your crosshair.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:blaze_powder"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:hip_fire_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_a3aa": {
-    "title": "Marksman Elite",
-    "description": "+8% ADS Accuracy. Devastating precision while scoped. Every ADS shot carries the weight of a sniper round  -  methodical, lethal.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:target"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_accuracy",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_a3ab": {
-    "title": "Scope Stability",
-    "description": "+8% ADS Damage. Rock-steady aim down sights. Enhanced ADS damage paired with pinpoint scope accuracy.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:amethyst_shard"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_a3ba": {
-    "title": "Spray Master",
-    "description": "+8% Hip-Fire Accuracy. Controlled chaos from the hip. Your unaimed fire tears through clusters of infected like a buzzsaw.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dispenser"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:hip_fire_accuracy",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_a3bb": {
-    "title": "Point Blank Specialist",
-    "description": "+10% ADS Speed, +7% ADS Damage. Devastating at close range without sights. Hip fire damage boosted with tighter spread for CQB dominance.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:fire_charge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_cap1": {
-    "title": "Operator",
-    "description": "+5% Gun Damage, +5% Reload Speed. Full kit, full training, full lethality. A complete firearms platform.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "gn_core": {
+    "title": "Gunsmith's Oath",
+    "description": "+5% Gun Damage | +6% Reload Speed\nEvery round leaves the barrel with purpose.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:crossbow"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.45,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -224,1170 +28,494 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "tacz_attributes:reload_speed",
-          "value": 0.05,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
     "cost": 1,
-    "required_spent_points": 10
+    "extra_description": "Gunner Radial Core \u2022 Starting point unlocks this immediately."
   },
-  "g_cap2a": {
-    "title": "Elite Marksman",
-    "description": "+6% Auto Damage, +8% Auto Accuracy. Top-tier operator. Every shot surgical, every engagement won.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spectral_arrow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:auto_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:auto_accuracy",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_cap2b": {
-    "title": "Battle Hardened",
-    "description": "+5% Ammo Save Chance, +8% Mag Capacity. 012 Movement Speed, +2 Max Health. Seasoned warrior. Fast, lethal, nearly unkillable.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_save_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:magazine_capacity",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_cap3aa": {
-    "title": "God of Guns",
-    "description": "+7% Gun Damage, +8% Headshot Mult. The ultimate marksman. Every bullet finds its mark. Every shot ends a threat.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:nether_star"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_damage",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_cap3ab": {
-    "title": "Deadeye Legend",
-    "description": "+10% Bullet Pierce, +5% Fire Rate (RPM). 15 Knockback Resistance. Immovable. Unerring. The last thing they see is your muzzle flash.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:trident"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:rpm_multiplier",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_cap3ba": {
-    "title": "Bullet Storm",
-    "description": "+6% Ammo Recovery Chance, +8% Reload Ammo Save. 015 Movement Speed. Run and gun perfected. A mobile storm of lead and precision.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:firework_rocket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_recovery_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_ammo_save_chance",
-          "value": 0.08,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_cap3bb": {
-    "title": "One Man Army",
-    "description": "+8% Gun Damage, +6% Ammo Save Chance, +10% Mag Capacity. 01 Movement Speed. The apex gunner. Firepower, survivability, mobility. Everything.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:beacon"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_damage",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_save_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:magazine_capacity",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e1": {
-    "title": "Endurance",
-    "description": "+3% Ammo Save Chance. Long patrols toughened your body. You outlast your ammunition.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_save_chance",
-          "value": 0.03,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e2a": {
-    "title": "Iron Lungs",
-    "description": "+4% Ammo Recovery Chance. You can hold position for hours. Deep breathing keeps you alive and aimed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_recovery_chance",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e2b": {
-    "title": "Combat Fitness",
-    "description": "+4% Bonus Ammo Chance. 008 Movement Speed. Run and gun conditioning. Tough enough to stand, fast enough to reposition.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bonus_ammo_chance",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e3aa": {
-    "title": "Bulletproof",
-    "description": "+4% Ranged Resist. You've taken so many hits your body stopped noticing. Pain is just data.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e3ab": {
-    "title": "Marathon Shooter",
-    "description": "+5% Ammo Recovery Chance. 01 Movement Speed. Endurance for the long fight. Sprint to cover, stay alive, keep firing.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_recovery_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e3ba": {
-    "title": "Quick Feet",
-    "description": "+6% Reload Ammo Save. 012 Movement Speed. Fast repositioning. Never stay in one place long enough to get swarmed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_ammo_save_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_e3bb": {
-    "title": "War Veteran",
-    "description": "+5% Ammo Save Chance, +5% Bonus Ammo Chance. 008 Movement Speed. Years of combat forged an unstoppable soldier. Tough, fast, experienced.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_helmet"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ammo_save_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bonus_ammo_chance",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h1": {
-    "title": "Weak Spot",
-    "description": "+5% Headshot Mult. You've studied the infected long enough to know where skull meets spine. Aim there.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:skeleton_skull"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h2a": {
-    "title": "Execution",
-    "description": "+5% Auto Damage. One clean shot to the temple. The lights go out before they even know you're there.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wither_skeleton_skull"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:auto_damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h2b": {
-    "title": "Crippling Shot",
-    "description": "+4% Fire Rate (RPM). Aim for the brainstem  -  disable motor function. They drop whether you kill them or not.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:bone"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:rpm_multiplier",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h3aa": {
-    "title": "One Tap",
-    "description": "+8% Headshot Mult. A single bullet. A single kill. Your headshots delete threats from existence  -  no second chances needed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h3ab": {
-    "title": "Cranial Cascade",
-    "description": "+7% Auto Damage. Headshots that pierce through to the next skull in line. Pop one head, damage the one behind it.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chain"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:auto_damage",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h3ba": {
-    "title": "Surgical Precision",
-    "description": "+5% Fire Rate (RPM). Impossible accuracy under pressure. Even sprinting through a horde, your crosshair finds the kill zone.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shears"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:rpm_multiplier",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_h3bb": {
-    "title": "Nerve Shredder",
-    "description": "+8% Headshot Mult, +5% Fire Rate (RPM). Your headshots scramble the nervous system. Devastating cranial damage combined with raw stopping force.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:fermented_spider_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:rpm_multiplier",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m1": {
-    "title": "Combat Roll",
-    "description": "+4% Gun Move Speed. Stay mobile, stay alive. You've learned to shoot accurately even while repositioning.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m2a": {
-    "title": "Run & Gun",
-    "description": "+5% Gun Move Speed. Full sprint, full accuracy. The dead can't catch what they can't corner.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m2b": {
-    "title": "Low Profile",
-    "description": "+6% Draw Speed. Light on your feet. Move like a whisper through the ruins  -  faster, quieter, deadlier.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:draw_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m3aa": {
-    "title": "Sprint Fire",
-    "description": "-8% Hip-Fire Recoil. Full-bore sprinting with pinpoint accuracy. You're a moving fortress  -  impossible to pin down, impossible to outrun.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:sugar"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:hip_fire_recoil",
-          "value": -0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m3ab": {
-    "title": "Hip Fire Dancer",
-    "description": "+6% Gun Move Speed. Mobile warfare perfected. Dodge and weave while laying down accurate hip fire  -  a nightmare to pin down.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:blaze_rod"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m3ba": {
-    "title": "Ghost Step",
-    "description": "+2.5% Dodge Chance. Silent and swift as a phantom. Raw speed that lets you outpace even sprinting infected.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:phantom_membrane"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:dodge_chance",
-          "value": 0.025,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_m3bb": {
-    "title": "Tactical Athlete",
-    "description": "+6% Gun Move Speed, +8% Draw Speed. Peak physical conditioning. Faster legs AND better weapon handling on the move  -  the complete package.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:draw_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p1": {
-    "title": "Steady Aim",
-    "description": "+5% Bullet Pierce. Breathe slow. Squeeze, don't pull. Every bullet counts when the dead are at your door.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:arrow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p2a": {
-    "title": "Hollow Points",
-    "description": "+8% Bullet Knockback. Expanding rounds that tear through rotting flesh. Maximum tissue damage on soft targets.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:fire_charge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:knockback_multiplier",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p2b": {
-    "title": "FMJ Rounds",
-    "description": "+7% Bullet Pierce. Full metal jacket. Punches clean through bone and armor  -  line them up and drop two with one trigger pull.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_nugget"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p3aa": {
-    "title": "Stopping Power",
-    "description": "+6% Gun Damage. Each round hits like a sledgehammer. Even the biggest infected stumble backwards when you land a center-mass shot.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spectral_arrow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p3ab": {
-    "title": "Brutal Impact",
-    "description": "+12% Bullet Knockback. Your rounds cave in ribcages. Massive knockback sends the horde tumbling over each other.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:slime_ball"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:knockback_multiplier",
-          "value": 0.12,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p3ba": {
-    "title": "Penetrator",
-    "description": "+10% Bullet Pierce. Tungsten-core rounds that ignore cover entirely. Shoot through walls, doors, and the infected hiding behind them.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:pointed_dripstone"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_p3bb": {
-    "title": "Armor Shredder",
-    "description": "+10% Bullet Pierce, +5% Armor Shred. Specialized AP rounds that strip away protection. Pierce through AND deal bonus damage to armored threats.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_scrap"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:armor_shred",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_r1": {
-    "title": "Recoil Control",
-    "description": "-5% Recoil. Muscle memory from countless firefights. Your wrists absorb shock like pistons.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chain"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:recoil",
-          "value": -0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_r2a": {
-    "title": "Iron Wrists",
-    "description": "-7% Vertical Recoil. Your forearms are like steel cables. Full-auto feels like semi-auto used to.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "gn_s0_1": {
+    "title": "Rifleman Drill",
+    "description": "+6% Rifle Damage\nBalanced rifle mastery.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:iron_ingot"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:vertical_recoil",
-          "value": -0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_r2b": {
-    "title": "Compensator Mind",
-    "description": "-7% Horizontal Recoil. You instinctively counter muzzle climb. Vertical kick becomes a gentle nudge.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:piston"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:horizontal_recoil",
-          "value": -0.07,
+          "attribute": "tacz_attributes:rifle_damage",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Assault Rifles \u2022 Ring 1 Foundation"
   },
-  "g_r3aa": {
-    "title": "Dead Steady",
-    "description": "-8% ADS Recoil. Absolute stillness under fire. Your muzzle barely twitches  -  even during sustained automatic bursts at the horde.",
+  "gn_s0_2a": {
+    "title": "Full-Auto Doctrine",
+    "description": "+8% Full-Auto Damage\nSustained spray supremacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:auto_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Assault Rifles \u2022 Exclusive choice vs Burst Discipline"
+  },
+  "gn_s0_2b": {
+    "title": "Burst Discipline",
+    "description": "+9% Burst Damage\nTight controlled volleys.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:target"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:burst_damage",
+          "value": 0.09,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Assault Rifles \u2022 Exclusive choice vs Full-Auto Doctrine"
+  },
+  "gn_s0_3a": {
+    "title": "Suppression Fire",
+    "description": "+9% Full-Auto Accuracy | +7% Rifle Reload\nTighten full-auto groupings.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:auto_accuracy",
+          "value": 0.09,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rifle_reload_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Assault Rifles \u2022 Ring 3 Mastery"
+  },
+  "gn_s0_3b": {
+    "title": "Surgical Salvo",
+    "description": "+10% Burst Accuracy | +7% Rifle Reload\nPinpoint burst clusters.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:burst_accuracy",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rifle_reload_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Assault Rifles \u2022 Ring 3 Mastery"
+  },
+  "gn_s0_cap": {
+    "title": "Rifle Sovereign",
+    "description": "+12% Rifle Damage | +6% Gun Damage\nDominate every mid-range lane.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rifle_damage",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Assault Rifles \u2022 Unlock either Mastery branch."
+  },
+  "gn_s1_1": {
+    "title": "LMG Handling",
+    "description": "+6% LMG Damage\nSteady heavy machine guns.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:anvil"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.08,
+          "attribute": "tacz_attributes:mg_damage",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Heavy Ordnance \u2022 Ring 1 Foundation"
   },
-  "g_r3ab": {
-    "title": "Spray Surgeon",
-    "description": "+8% Auto Accuracy. Less kick means more hits. Your controlled recoil translates directly into higher effective DPS.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
+  "gn_s1_2a": {
+    "title": "Drum Magazines",
+    "description": "+10% Magazine Capacity\nMore brass between reloads.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:shears"
+        "item": "minecraft:chest"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:auto_accuracy",
+          "attribute": "tacz_attributes:magazine_capacity",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Heavy Ordnance \u2022 Exclusive choice vs Overclocked Bolt"
+  },
+  "gn_s1_2b": {
+    "title": "Overclocked Bolt",
+    "description": "+8% Fire Rate\nFaster cyclic fire rate.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rpm_multiplier",
           "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Heavy Ordnance \u2022 Exclusive choice vs Drum Magazines"
   },
-  "g_r3ba": {
-    "title": "Zero Drift",
-    "description": "-10% Horizontal Recoil. Horizontal sway eliminated. Your crosshair tracks in a perfect vertical line  -  no lateral jitter whatsoever.",
+  "gn_s1_3a": {
+    "title": "Belt-Fed Endurance",
+    "description": "+10% Magazine Capacity | +8% LMG Reload\nHold the horde without flinching.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:hopper"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:magazine_capacity",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:mg_reload_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Heavy Ordnance \u2022 Ring 3 Mastery"
+  },
+  "gn_s1_3b": {
+    "title": "Bullet Hurricane",
+    "description": "+8% Fire Rate | +8% LMG Damage\nShred oncoming waves.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:rail"
+        "item": "minecraft:gunpowder"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rpm_multiplier",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:mg_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Heavy Ordnance \u2022 Ring 3 Mastery"
+  },
+  "gn_s1_cap": {
+    "title": "Walking Fortress",
+    "description": "+12% LMG Damage | +12% Magazine Capacity | +10% Knockback Resist\nAn immovable wall of lead.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:mg_damage",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:magazine_capacity",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Heavy Ordnance \u2022 Unlock either Mastery branch."
+  },
+  "gn_s2_1": {
+    "title": "Compensator Grip",
+    "description": "-7% Recoil\nTame overall weapon kick.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:recoil",
+          "value": -0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Recoil & Stability \u2022 Ring 1 Foundation"
+  },
+  "gn_s2_2a": {
+    "title": "Iron Wrists",
+    "description": "-10% Vertical Recoil\nLock down muzzle climb.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:vertical_recoil",
+          "value": -0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Recoil & Stability \u2022 Exclusive choice vs Lateral Brace"
+  },
+  "gn_s2_2b": {
+    "title": "Lateral Brace",
+    "description": "-10% Horizontal Recoil\nEliminate side-to-side drift.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:compass"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1398,23 +526,62 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Recoil & Stability \u2022 Exclusive choice vs Iron Wrists"
   },
-  "g_r3bb": {
-    "title": "Laser Beam",
-    "description": "-8% Recoil, +8% Auto Accuracy. Both axes locked down. Your gun climbs predictably  -  zero horizontal AND reduced vertical. Pure beam accuracy.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "gn_s2_3a": {
+    "title": "ADS Anchor",
+    "description": "-10% ADS Recoil | +8% ADS Accuracy\nLaser-flat scoped bursts.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:end_rod"
+        "item": "minecraft:spyglass"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_recoil",
+          "value": -0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_accuracy",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Recoil & Stability \u2022 Ring 3 Mastery"
+  },
+  "gn_s2_3b": {
+    "title": "Zero Drift",
+    "description": "-8% Recoil | +8% Full-Auto Accuracy\nStay glued to center mass.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1433,605 +600,910 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Recoil & Stability \u2022 Ring 3 Mastery"
   },
-  "g_rl1": {
-    "title": "Speed Loader",
-    "description": "+5% Reload Speed. Muscle memory kicks in. Mag changes are second nature  -  you barely think about it anymore.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "gn_s2_cap": {
+    "title": "Gyroscopic Hands",
+    "description": "-12% Recoil | -10% ADS Recoil | +10% ADS Accuracy\nRecoil becomes a rumor.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:clock"
+        "item": "minecraft:end_crystal"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_rl2a": {
-    "title": "Tactical Reload",
-    "description": "+6% Reload Speed. Combat reload perfected. Drop mag, seat fresh one, rack  -  all in one fluid motion while moving.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:hopper"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_rl2b": {
-    "title": "Extended Mags",
-    "description": "+6% Mag Capacity. Jury-rigged extensions welded onto standard magazines. More rounds before you're caught empty.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:barrel"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:magazine_capacity",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_rl3aa": {
-    "title": "Lightning Hands",
-    "description": "+8% Reload Speed. Blink and you'll miss it. Your reload is so fast the infected never get a free lunge window.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lightning_rod"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_rl3ab": {
-    "title": "Bolt Mastery",
-    "description": "+10% Bolt-Action Speed. Chamber a fresh round instantly. Bolt-actions and pump-actions cycle like semi-autos in your hands.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lever"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bolt_action_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_rl3ba": {
-    "title": "Drum Mags",
-    "description": "+10% Mag Capacity. Salvaged drum magazines from a military convoy. Hold a staggering amount of rounds  -  spray all day.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:cauldron"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:magazine_capacity",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_rl3bb": {
-    "title": "Bottomless Belt",
-    "description": "+10% Mag Capacity, +6% Reload Ammo Save. Extended capacity AND ammo conservation. Each mag lasts an eternity  -  the horde runs out before your bullets do.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chest"
-      }
-    },
+    "size": 1.3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:magazine_capacity",
-          "value": 0.1,
+          "attribute": "tacz_attributes:recoil",
+          "value": -0.12,
           "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:reload_ammo_save_chance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s1": {
-    "title": "Stability",
-    "description": "+6% Knockback Resist. 1 Knockback Resistance. Planted like a turret. Nothing moves you off your firing position.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chain"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s2a": {
-    "title": "Iron Stance",
-    "description": "-6% ADS Recoil. 15 Knockback Resistance. Recoil? What recoil? Your body absorbs everything. Steady as bedrock.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:anvil"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
           "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.06,
+          "value": -0.1,
           "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s2b": {
-    "title": "Braced Position",
-    "description": "+6% Burst Damage. 1 Knockback Resistance, +3 Max Health. Lock in and hold. The horde breaks against you like waves.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shield"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:burst_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s3aa": {
-    "title": "Immovable Gunner",
-    "description": "+10% Knockback Resist. 2 Knockback Resistance. They push, you shoot. They push harder, you shoot more. Simple physics.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s3ab": {
-    "title": "Living Turret",
-    "description": "-8% ADS Recoil, +6% Burst Damage. 15 Knockback Resistance, +3 Max Health. A fortified firing platform made of flesh and determination.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:burst_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s3ba": {
-    "title": "Deep Roots",
-    "description": "+1.5 Armor Toughness. Your body is dense and grounded. Nothing pulls you from your shooting position.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:deepslate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_s3bb": {
-    "title": "Fortress Gunner",
-    "description": "+10% Knockback Resist, +8% ADS Accuracy. 15 Knockback Resistance, +4 Max Health. Part bunker, part marksman. They'll never breach your position.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:reinforced_deepslate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "tacz_attributes:ads_accuracy",
-          "value": 0.08,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Recoil & Stability \u2022 Unlock either Mastery branch."
   },
-  "g_v1": {
-    "title": "Bulletproof Vest",
-    "description": "+1 Armor. Scavenged Kevlar stitched into your jacket. Won't stop a tank round, but infected claws? Easy.",
+  "gn_s3_1": {
+    "title": "Speed Loader",
+    "description": "+8% Reload Speed\nSnap magazines home faster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.0,
-          "operation": "addition"
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Ballistic Logistics \u2022 Ring 1 Foundation"
   },
-  "g_v2a": {
-    "title": "Trauma Plates",
-    "description": "+1 Armor Toughness. Ceramic inserts over vital organs. You can take hits that would drop most survivors.",
+  "gn_s3_2a": {
+    "title": "Brass Conservation",
+    "description": "+6% Ammo Save Chance\nShots occasionally skip consumption.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_nugget"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_chestplate"
-      }
-    },
+    "size": 1.0,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
+          "attribute": "tacz_attributes:ammo_save_chance",
+          "value": 0.06,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Ballistic Logistics \u2022 Exclusive choice vs Shell Scavenger"
   },
-  "g_v2b": {
-    "title": "Adrenaline Rush",
-    "description": "+8% Use/Consume Speed. Pain fuels your combat high. Your body floods with chemicals that keep you moving when others fold.",
+  "gn_s3_2b": {
+    "title": "Shell Scavenger",
+    "description": "+8% Ammo Recovery Chance | +1 Recovered Rounds\nRecover rounds directly into reserve.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
+    "size": 1.0,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:consuming_speed",
+          "attribute": "tacz_attributes:ammo_recovery_chance",
           "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_v3aa": {
-    "title": "Walking Tank",
-    "description": "+2 Max Health. Maximum protection. Layered armor plating makes you an immovable object  -  the horde breaks against you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_v3ab": {
-    "title": "Juggernaut",
-    "description": "+2 Armor. Unstoppable mass. Raw HP combined with knockback immunity  -  nothing moves you from your position.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_v3ba": {
-    "title": "Combat Stim",
-    "description": "+8% Natural Regen. Military-grade stimulants. Enhanced vitality AND reflexes  -  your body operates beyond normal limits.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "g_v3bb": {
-    "title": "Berserker Serum",
-    "description": "+5% Overheal, +8% Use/Consume Speed. Experimental combat drugs. More health, more speed, AND your guns hit harder. Side effects? Who cares anymore.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dragon_breath"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.05,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:consuming_speed",
+          "attribute": "tacz_attributes:ammo_recovery_amount",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Ballistic Logistics \u2022 Exclusive choice vs Brass Conservation"
+  },
+  "gn_s3_3a": {
+    "title": "Phantom Mag",
+    "description": "+8% Reload Save Chance | +8% Reload Speed\nKeep spare rounds on every reload.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_ammo_save_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
           "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Ballistic Logistics \u2022 Ring 3 Mastery"
+  },
+  "gn_s3_3b": {
+    "title": "Ordnance Press",
+    "description": "+8% Bonus Ammo Chance | +1 Bonus Rounds\nGenerate free rounds mid-fight.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crafting_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:bonus_ammo_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:bonus_ammo_amount",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Ballistic Logistics \u2022 Ring 3 Mastery"
+  },
+  "gn_s3_cap": {
+    "title": "Infinite Quartermaster",
+    "description": "+12% Reload Speed | +10% Ammo Recovery Chance | +2 Recovered Rounds\nNever run dry during a siege.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_amount",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Ballistic Logistics \u2022 Unlock either Mastery branch."
+  },
+  "gn_s4_1": {
+    "title": "Weak Spot Theory",
+    "description": "+8% Headshot Mult\nPunish every clean headshot.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:headshot_multiplier",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Precision & AP \u2022 Ring 1 Foundation"
+  },
+  "gn_s4_2a": {
+    "title": "Matched Optics",
+    "description": "+8% ADS Damage\nDeadlier when aiming down sights.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Precision & AP \u2022 Exclusive choice vs Steel-Core Rounds"
+  },
+  "gn_s4_2b": {
+    "title": "Steel-Core Rounds",
+    "description": "+12% Bullet Pierce\nPunch through lined-up targets.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pierce_multiplier",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Precision & AP \u2022 Exclusive choice vs Matched Optics"
+  },
+  "gn_s4_3a": {
+    "title": "Executioner Optic",
+    "description": "+10% Headshot Mult | +8% ADS Speed\nSnap to skulls faster and harder.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:headshot_multiplier",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Precision & AP \u2022 Ring 3 Mastery"
+  },
+  "gn_s4_3b": {
+    "title": "Armor-Cracker Slugs",
+    "description": "+6% Armor Shred | +12% Bullet Pierce\nPeel heavy Spore armor plates.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pierce_multiplier",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Precision & AP \u2022 Ring 3 Mastery"
+  },
+  "gn_s4_cap": {
+    "title": "Ballistic Surgeon",
+    "description": "+14% Headshot Mult | +10% ADS Damage | +6% Armor Shred\nAP headshots melt apex mutants.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tipped_arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:headshot_multiplier",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Precision & AP \u2022 Unlock either Mastery branch."
+  },
+  "gn_s5_1": {
+    "title": "Combat Stride",
+    "description": "+7% Gun Move Speed\nStrafe faster while aiming.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Frontline Readiness \u2022 Ring 1 Foundation"
+  },
+  "gn_s5_2a": {
+    "title": "Quick Sling",
+    "description": "+10% Draw Speed\nSwap guns instantly in a pinch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lead"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Frontline Readiness \u2022 Exclusive choice vs Kevlar Rig"
+  },
+  "gn_s5_2b": {
+    "title": "Kevlar Rig",
+    "description": "+2 Armor\nLightweight torso protection.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "superbwarfare:armor_plate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Frontline Readiness \u2022 Exclusive choice vs Quick Sling"
+  },
+  "gn_s5_3a": {
+    "title": "Tactical Skirmisher",
+    "description": "+8% Gun Move Speed | +8% Hip-Fire Accuracy\nAccurate fire on the move.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:hip_fire_accuracy",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Frontline Readiness \u2022 Ring 3 Mastery"
+  },
+  "gn_s5_3b": {
+    "title": "Bulletproof Vest",
+    "description": "+4 Max Health (2 Hearts) | +7% Ranged Resist\nShrug off raider gunfire.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Frontline Readiness \u2022 Ring 3 Mastery"
+  },
+  "gn_s5_cap": {
+    "title": "Apex Operator",
+    "description": "+8% Gun Damage | +4 Max Health (2 Hearts) | +10% Draw Speed\nBuilt to survive every firefight.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Frontline Readiness \u2022 Unlock either Mastery branch."
+  },
+  "gn_syn_0": {
+    "title": "Heavy Carbine",
+    "description": "+5% Rifle Damage | +6% Magazine Capacity\nBridge: Rifles + Heavy Ordnance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rifle_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:magazine_capacity",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Assault Rifles + Heavy Ordnance (Requires both Foundations)"
+  },
+  "gn_syn_1": {
+    "title": "Mounted Stability",
+    "description": "+5% LMG Damage | -6% Recoil\nBridge: Heavy Ordnance + Stability.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tripwire_hook"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:mg_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:recoil",
+          "value": -0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Heavy Ordnance + Recoil & Stability (Requires both Foundations)"
+  },
+  "gn_syn_2": {
+    "title": "Tactical Cadence",
+    "description": "+6% Reload Speed | -5% ADS Recoil\nBridge: Stability + Logistics.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:repeater"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_recoil",
+          "value": -0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Recoil & Stability + Ballistic Logistics (Requires both Foundations)"
+  },
+  "gn_syn_3": {
+    "title": "Match-Grade Ammo",
+    "description": "+4% Ammo Save Chance | +6% Headshot Mult\nBridge: Logistics + Precision.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_save_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:headshot_multiplier",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Ballistic Logistics + Precision & AP (Requires both Foundations)"
+  },
+  "gn_syn_4": {
+    "title": "Point-Man Optic",
+    "description": "+5% ADS Damage | +5% Gun Move Speed\nBridge: Precision + Readiness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glass_pane"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Precision & AP + Frontline Readiness (Requires both Foundations)"
+  },
+  "gn_syn_5": {
+    "title": "Rifleman's Pace",
+    "description": "+6% Rifle Reload | +6% Draw Speed\nBridge: Readiness + Rifles.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chainmail_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:rifle_reload_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Frontline Readiness + Assault Rifles (Requires both Foundations)"
   }
 }

@@ -1,131 +1,150 @@
 {
-  "m_cap1": {
-    "title": "Chief Medical Officer",
-    "description": "+6% Healing, +6% Healing Received. 008 Movement Speed. You command the field hospital. Authority earned through blood and competence.",
+  "md_core": {
+    "title": "Hippocratic Oath",
+    "description": "+10% Healing Output | +2 Max Health (1 Hearts)\nKeep the squad breathing at all costs.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "superbwarfare:medical_kit"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "challenge"
       }
     },
+    "size": 1.45,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Medic Radial Core \u2022 Starting point unlocks this immediately."
+  },
+  "md_s0_1": {
+    "title": "Field Triage",
+    "description": "+9% Healing Output\nStronger medkits & heals.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:golden_apple"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.06,
+          "value": 0.09,
           "operation": "multiply_base"
         }
       }
     ],
     "cost": 1,
-    "required_spent_points": 10
+    "extra_description": "Spoke: Triage & Trauma \u2022 Ring 1 Foundation"
   },
-  "m_cap2a": {
-    "title": "Legendary Medic",
-    "description": "+10% Natural Regen, +5% Overheal. 01 Movement Speed. Survivors whisper your name. You've pulled people back from the abyss a hundred times.",
+  "md_s0_2a": {
+    "title": "Quick Application",
+    "description": "+12% Consume Speed\nPop meds & food in a blink.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Triage & Trauma \u2022 Exclusive choice vs Rapid Uptake"
+  },
+  "md_s0_2b": {
+    "title": "Rapid Uptake",
+    "description": "+10% Healing Received\nGet far more out of every heal.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Triage & Trauma \u2022 Exclusive choice vs Quick Application"
+  },
+  "md_s0_3a": {
+    "title": "Emergency Protocol",
+    "description": "+7% Cooldown Reduction | +8% Healing Output\nShorter cooldowns in crises.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanted_golden_apple"
-      }
-    },
+    "size": 1.05,
     "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cap2b": {
-    "title": "Living Legend",
-    "description": "+10% Use/Consume Speed, +5% Cooldown Reduction. 012 Movement Speed, +2 Attack Damage. The complete medic. Heals, fights, survives. Everything the apocalypse needs.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:nether_star"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cap3aa": {
-    "title": "Immortal Resolve",
-    "description": "+3 Ghost Health, +8% Healing. You've stared death in the face so many times it stopped trying. Maximum vitality achieved.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:totem_of_undying"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 3.0,
+          "value": 0.07,
           "operation": "addition"
         }
       },
@@ -138,93 +157,25 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Triage & Trauma \u2022 Ring 3 Mastery"
   },
-  "m_cap3ab": {
-    "title": "Guardian Angel",
-    "description": "+8% Overheal, +4% Damage Resist. 2 Knockback Resistance. Nothing reaches the people behind you. An immovable shield of flesh and will.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "md_s0_3b": {
+    "title": "Stabilized Vitals",
+    "description": "+12% Natural Regen | +8% Healing Received\nSteady passive recovery.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:shield"
+        "item": "minecraft:honey_bottle"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.08,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cap3ba": {
-    "title": "Apex Healer",
-    "description": "+10% Healing, +10% Healing Received. The medic who also happens to be the deadliest fighter in the squad.",
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "challenge"
+        "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cap3bb": {
-    "title": "God Complex",
-    "description": "+12% Natural Regen, +8% Overheal, +3 Ghost Health. 015 Movement Speed, +0.15 Knockback Resistance. You decide who lives and who dies. And you always live.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:beacon"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -237,6 +188,1154 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Triage & Trauma \u2022 Ring 3 Mastery"
+  },
+  "md_s0_cap": {
+    "title": "Chief Medical Officer",
+    "description": "+14% Healing Output | +14% Healing Received | +10% Consume Speed\nTurn trauma into minor scratches.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Triage & Trauma \u2022 Unlock either Mastery branch."
+  },
+  "md_s1_1": {
+    "title": "Healthy Body",
+    "description": "+4 Max Health (2 Hearts)\nExtra hearts to endure sieges.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality & Overheal \u2022 Ring 1 Foundation"
+  },
+  "md_s1_2a": {
+    "title": "Plasma Buffer",
+    "description": "+14% Overheal\nOverflow healing becomes shields.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_golden_apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.14,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality & Overheal \u2022 Exclusive choice vs Phantom Pulse"
+  },
+  "md_s1_2b": {
+    "title": "Phantom Pulse",
+    "description": "+2 Ghost Health (1 Hearts)\nTemporary damage cushion.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ghast_tear"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality & Overheal \u2022 Exclusive choice vs Plasma Buffer"
+  },
+  "md_s1_3a": {
+    "title": "Transfusion Link",
+    "description": "+5% Life Steal | +4 Max Health (2 Hearts)\nSustain yourself through combat.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality & Overheal \u2022 Ring 3 Mastery"
+  },
+  "md_s1_3b": {
+    "title": "Guardian Shield",
+    "description": "+14% Overheal | +2 Ghost Health (1 Hearts)\nDouble-layered survival buffers.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.14,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality & Overheal \u2022 Ring 3 Mastery"
+  },
+  "md_s1_cap": {
+    "title": "Living Sanctuary",
+    "description": "+6 Max Health (3 Hearts) | +16% Overheal | +2 Ghost Health (1 Hearts)\nUnkillable squad anchor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:beacon"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 6.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.16,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Vitality & Overheal \u2022 Unlock either Mastery branch."
+  },
+  "md_s2_1": {
+    "title": "Antitoxin",
+    "description": "+10% Magic Resist\nResist poisons & Spore toxins.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:milk_bucket"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Immunity \u2022 Ring 1 Foundation"
+  },
+  "md_s2_2a": {
+    "title": "Sterile Plating",
+    "description": "+2 Armor\nPhysical layer beneath scrubs.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Immunity \u2022 Exclusive choice vs Quarantine Suit"
+  },
+  "md_s2_2b": {
+    "title": "Quarantine Suit",
+    "description": "+6% Damage Resist\nFlat reduction vs all damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Immunity \u2022 Exclusive choice vs Sterile Plating"
+  },
+  "md_s2_3a": {
+    "title": "Trauma Vest",
+    "description": "+8% Melee Resist | +8% Ranged Resist\nShrug off claws and bullets.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chainmail_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Immunity \u2022 Ring 3 Mastery"
+  },
+  "md_s2_3b": {
+    "title": "Hazmat Sovereign",
+    "description": "+12% Magic Resist | +6% Damage Resist\nBuilt to wade through infection.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Immunity \u2022 Ring 3 Mastery"
+  },
+  "md_s2_cap": {
+    "title": "Immune Vanguard",
+    "description": "+15% Magic Resist | +8% Damage Resist | +2 Armor\nDiseases fear you.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Hazmat Immunity \u2022 Unlock either Mastery branch."
+  },
+  "md_s3_1": {
+    "title": "Swift Response",
+    "description": "+6% Sprint Speed\nReach downed allies faster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Rapid Medevac \u2022 Ring 1 Foundation"
+  },
+  "md_s3_2a": {
+    "title": "Second Wind",
+    "description": "+14% Stamina\nNever tire on rescue runs.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Rapid Medevac \u2022 Exclusive choice vs Combat Stride"
+  },
+  "md_s3_2b": {
+    "title": "Combat Stride",
+    "description": "+8% Gun Move Speed\nLay cover fire while moving.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Rapid Medevac \u2022 Exclusive choice vs Second Wind"
+  },
+  "md_s3_3a": {
+    "title": "Steady Extraction",
+    "description": "+14% Knockback Resist | +6% Sprint Speed\nDon't get shoved off a revive.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.14,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Rapid Medevac \u2022 Ring 3 Mastery"
+  },
+  "md_s3_3b": {
+    "title": "Field Rations",
+    "description": "+12% Consume Speed | +12% Stamina\nRefuel mid-evac effortlessly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "farmersdelight:hamburger"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Rapid Medevac \u2022 Ring 3 Mastery"
+  },
+  "md_s3_cap": {
+    "title": "Angel of Mercy",
+    "description": "+10% Sprint Speed | +15% Knockback Resist | +8% Gun Move Speed\nAlways arrive before the clock runs out.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:elytra"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Rapid Medevac \u2022 Unlock either Mastery branch."
+  },
+  "md_s4_1": {
+    "title": "Sidearm Training",
+    "description": "+8% Pistol Damage\nReliable self-defense sidearm.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Sidearms \u2022 Ring 1 Foundation"
+  },
+  "md_s4_2a": {
+    "title": "Quick Mag Swap",
+    "description": "+10% Pistol Reload\nKeep your backup ready.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_reload_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Sidearms \u2022 Exclusive choice vs Precision Taps"
+  },
+  "md_s4_2b": {
+    "title": "Precision Taps",
+    "description": "+8% Semi-Auto Damage\nClean semi-auto stopping power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:target"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:semi_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Sidearms \u2022 Exclusive choice vs Quick Mag Swap"
+  },
+  "md_s4_3a": {
+    "title": "Triage Shot",
+    "description": "+5% Crit Chance | +8% Pistol Damage\nProtect patients with surgical shots.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Sidearms \u2022 Ring 3 Mastery"
+  },
+  "md_s4_3b": {
+    "title": "Universal Reload",
+    "description": "+10% Reload Speed | +8% Pistol Reload\nFast hands on every gun.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_reload_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Sidearms \u2022 Ring 3 Mastery"
+  },
+  "md_s4_cap": {
+    "title": "Combat Medic",
+    "description": "+14% Pistol Damage | +12% Reload Speed | +5% Crit Chance\nDo no harm... unless provoked.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_damage",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:reload_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Combat Sidearms \u2022 Unlock either Mastery branch."
+  },
+  "md_s5_1": {
+    "title": "Scalpel Edge",
+    "description": "+8% Sword Damage\nClean, accurate melee defense.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "better_weaponry:iron_spear"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sword_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Surgical Precision \u2022 Ring 1 Foundation"
+  },
+  "md_s5_2a": {
+    "title": "Artery Strike",
+    "description": "+2 Armor Pierce\nBypass armor like a surgeon.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Surgical Precision \u2022 Exclusive choice vs Blood Harvest"
+  },
+  "md_s5_2b": {
+    "title": "Blood Harvest",
+    "description": "+4% Life Steal\nPatch up on melee hits.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Surgical Precision \u2022 Exclusive choice vs Artery Strike"
+  },
+  "md_s5_3a": {
+    "title": "Field Research",
+    "description": "+1.2 Luck | +5% Cooldown Reduction\nFind more medical supplies.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Surgical Precision \u2022 Ring 3 Mastery"
+  },
+  "md_s5_3b": {
+    "title": "Master Surgeon",
+    "description": "+10% Sword Damage | +2 Armor Pierce\nDissect heavy armored mutants.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sword_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Surgical Precision \u2022 Ring 3 Mastery"
+  },
+  "md_s5_cap": {
+    "title": "Mercy's Blade",
+    "description": "+12% Sword Damage | +5% Life Steal | +2.5 Armor Pierce\nPrecision cuts that keep you alive.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sword_damage",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 2.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Surgical Precision \u2022 Unlock either Mastery branch."
+  },
+  "md_syn_0": {
+    "title": "Vital Surge",
+    "description": "+6% Healing Output | +2 Max Health (1 Hearts)\nBridge: Triage + Vitality.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Triage & Trauma + Vitality & Overheal (Requires both Foundations)"
+  },
+  "md_syn_1": {
+    "title": "Bio-Armor",
+    "description": "+8% Overheal | +6% Magic Resist\nBridge: Vitality + Hazmat.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
           "attribute": "apothic_attributes:overheal",
           "value": 0.08,
           "operation": "addition"
@@ -245,111 +1344,117 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 3.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cm1": {
-    "title": "Combat Medic",
-    "description": "+5% Reload Speed. Scalpels work on the living and the dead. You know where to cut to stop anything.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:reload_speed",
-          "value": 0.05,
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Vitality & Overheal + Hazmat Immunity (Requires both Foundations)"
   },
-  "m_cm2a": {
-    "title": "Surgical Strike",
-    "description": "+2.5% Crit Chance. Target nerve clusters and arterial junctions. Medical knowledge weaponized.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "md_syn_2": {
+    "title": "Mobile Hazmat",
+    "description": "+4% Damage Resist | +5% Sprint Speed\nBridge: Hazmat + Medevac.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:diamond_sword"
+        "item": "minecraft:leather_boots"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:crit_chance",
-          "value": 0.025,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cm2b": {
-    "title": "Defensive Blade",
-    "description": "+5% Sword Damage. Fight to survive, not to kill. Every swing buys time for the real weapon: medicine.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shield"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sword_damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cm3aa": {
-    "title": "Anatomist",
-    "description": "+1.5 Armor Pierce. You know every tendon, every joint, every weakness. The dead fall apart with surgical efficiency.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Hazmat Immunity + Rapid Medevac (Requires both Foundations)"
+  },
+  "md_syn_3": {
+    "title": "Cover & Evac",
+    "description": "+6% Gun Move Speed | +6% Pistol Reload\nBridge: Medevac + Sidearms.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:bone"
+        "item": "minecraft:iron_nugget"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
     "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_reload_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Rapid Medevac + Combat Sidearms (Requires both Foundations)"
+  },
+  "md_syn_4": {
+    "title": "Critical Care",
+    "description": "+5% Pistol Damage | +1.5 Armor Pierce\nBridge: Sidearms + Surgical.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:pistol_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -359,418 +1464,35 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Combat Sidearms + Surgical Precision (Requires both Foundations)"
   },
-  "m_cm3ab": {
-    "title": "Mercy Kill",
-    "description": "+2.5% Life Steal. 01 Movement Speed. End suffering fast. Close distance, one clean cut, move on.",
+  "md_syn_5": {
+    "title": "Fast Recovery",
+    "description": "+3% Life Steal | +8% Natural Regen\nBridge: Surgical + Triage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:honey_bottle"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_sword"
-      }
-    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:life_steal",
-          "value": 0.025,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cm3ba": {
-    "title": "Unbreakable Resolve",
-    "description": "+4% Melee Resist. The will to save others makes you harder to kill. Purpose is the best armor.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:totem_of_undying"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:melee_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_cm3bb": {
-    "title": "Warrior Healer",
-    "description": "+2.5% Life Steal, +6% Semi-Auto Damage. You heal AND you hurt. The complete combat medic  -  feared by the infected.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:life_steal",
-          "value": 0.025,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:semi_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs1": {
-    "title": "Field Surgery",
-    "description": "+5% Healing. 2 Attack Speed. Steady hands, fast hands. You operate under conditions that would make surgeons faint.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shears"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs2a": {
-    "title": "Precision Cuts",
-    "description": "+6% Use/Consume Speed. 3 Attack Speed, +1 Attack Damage. Every incision deliberate, every strike lethal. Anatomy is your weapon.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs2b": {
-    "title": "Calm Under Pressure",
-    "description": "+4% Cooldown Reduction. 2 Attack Speed, +3 Max Health. When chaos erupts, you get calmer. Slow pulse, fast hands, clear head.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:clock"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs3aa": {
-    "title": "Nerve Surgeon",
-    "description": "+8% Healing. 5 Attack Speed, +2 Attack Damage. Target nerve bundles with machine precision. The dead drop instantly.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs3ab": {
-    "title": "Trauma Specialist",
-    "description": "+8% Healing Received. 3 Attack Speed, +4 Max Health. You specialize in trauma  -  both inflicting it and surviving it.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:experience_bottle"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs3ba": {
-    "title": "Bone Setter",
-    "description": "+8% Use/Consume Speed. Know how bones fit together means knowing how to keep yours intact. Structural mastery.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:bone_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_fs3bb": {
-    "title": "Master Surgeon",
-    "description": "+8% Healing, +6% Cooldown Reduction. 4 Attack Speed, +2 Attack Damage, +2 Max Health. The complete package. Fast, lethal, nearly unkillable.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_im1": {
-    "title": "Immunity",
-    "description": "+4% Magic Resist. Enhanced immune system. The spore can't get a foothold in your bloodstream.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:milk_bucket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_im2a": {
-    "title": "Disease Resistant",
-    "description": "+5% Magic Resist. Your white blood cells are monsters themselves. Nothing foreign survives inside you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ghast_tear"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_im2b": {
-    "title": "Adaptive Biology",
-    "description": "+3% Damage Resist. Your body learns from every encounter. Even bad luck teaches your cells something.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:fermented_spider_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
           "value": 0.03,
-          "operation": "multiply_base"
+          "operation": "addition"
         }
-      }
-    ],
-    "cost": 1
-  },
-  "m_im3aa": {
-    "title": "Antibody Factory",
-    "description": "+7% Magic Resist. Your immune system mass-produces countermeasures. Every threat met and neutralized.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:brewing_stand"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_im3ab": {
-    "title": "Mutant Resilience",
-    "description": "+8% Natural Regen. 1 Knockback Resistance. Your biology adapted to the apocalypse. Stronger, tougher, inhuman.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dragon_breath"
-      }
-    },
-    "rewards": [
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -780,1250 +1502,8 @@
         }
       }
     ],
-    "cost": 1
-  },
-  "m_im3ba": {
-    "title": "Lucky Survivor",
-    "description": "+0.75 Luck. You always find medicine when you need it. The universe owes you for all you've endured.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 0.75,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_im3bb": {
-    "title": "Phoenix Blood",
-    "description": "+3 Ghost Health, +6% Magic Resist. Your blood contains the cure to things that shouldn't have cures. Lucky AND immortal.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:blaze_powder"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 3.0,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc1": {
-    "title": "Recovery",
-    "description": "+5% Natural Regen. You bounce back from injuries that would hospitalize others. Built different.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc2a": {
-    "title": "Rapid Healing",
-    "description": "+7% Natural Regen. Wounds close in hours, not days. Your metabolism is a furnace burning through damage.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:glistering_melon_slice"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc2b": {
-    "title": "Pain Management",
-    "description": "+6% Healing Received. 01 Movement Speed. Control the pain, control the body. Keep moving regardless of wounds.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spider_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc3aa": {
-    "title": "Regeneration Factor",
-    "description": "+10% Natural Regen. Your cells divide at superhuman rates. What kills others barely slows you down.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanted_golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc3ab": {
-    "title": "Second Wind",
-    "description": "+2.5 Ghost Health. 012 Movement Speed. Hit the wall? Push through it. Your body finds reserves that don't exist.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wind_charge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 2.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc3ba": {
-    "title": "Endorphin Rush",
-    "description": "+8% Healing Received. 015 Movement Speed. Pain triggers speed. The worse you hurt, the faster you move. Biology's last defense.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:firework_rocket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rc3bb": {
-    "title": "Undying Constitution",
-    "description": "+10% Natural Regen, +6% Overheal. 008 Movement Speed. Your body simply refuses to quit. Death gets tired of trying.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:respawn_anchor"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs1": {
-    "title": "Steady Stance",
-    "description": "+6% Knockback Resist. 15 Knockback Resistance. Planted feet, steady hands. You don't flinch when the infected charge.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chain"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs2a": {
-    "title": "Unshakeable",
-    "description": "+8% Knockback Resist. 2 Knockback Resistance. Medical staff don't panic. You've seen worse in the field hospital  -  stay rooted.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:anvil"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.08,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs2b": {
-    "title": "Reactive Guard",
-    "description": "+3% Ranged Resist. 1 Knockback Resistance, +3 Max Health. Absorb impact, heal damage. A self-repairing wall.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shield"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs3aa": {
-    "title": "Immovable Object",
-    "description": "+10% Knockback Resist. 3 Knockback Resistance. You ARE the rallying point. The squad forms up behind you because nothing moves you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:bedrock"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs3ab": {
-    "title": "Fortress Medic",
-    "description": "+5% Ranged Resist. 15 Knockback Resistance, +4 Max Health. Rooted deep with vitality to spare. The anchor of any team.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs3ba": {
-    "title": "Regenerative Tank",
-    "description": "+5% Overheal. Your body regenerates so fast that what pushes you back just fuels more growth.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:heart_of_the_sea"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_rs3bb": {
-    "title": "Living Barricade",
-    "description": "+5% Ranged Resist, +1.5 Armor. 15 Knockback Resistance. Part healer, part wall. The infected pile up against you uselessly.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr1": {
-    "title": "Swift Response",
-    "description": "+3% Sprint Speed. 01 Movement Speed. Every second counts in triage. You sprint to the wounded before they bleed out.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr2a": {
-    "title": "Emergency Sprint",
-    "description": "+4% Sprint Speed. 015 Movement Speed. Adrenaline-fueled bursts carry you across the battlefield in heartbeats.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr2b": {
-    "title": "Nimble Healer",
-    "description": "+6% Stamina. 008 Movement Speed, +3 Max Health. Fast enough to dodge, tough enough to take a hit. Perfect field medic.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr3aa": {
-    "title": "First Responder",
-    "description": "+5% Sprint Speed. 02 Movement Speed. You arrive before the screaming stops. Speed saves more lives than any drug.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:elytra"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr3ab": {
-    "title": "Ambulance",
-    "description": "+5% Gun Move Speed. 012 Movement Speed, +4 Max Health. Mobile medical unit. You carry the hospital on your back at full sprint.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:minecart"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr3ba": {
-    "title": "Trauma Response",
-    "description": "+8% Use/Consume Speed. Your body learned to prepare for damage before it arrives. Pre-emptive resilience.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_sr3bb": {
-    "title": "Field Marathon",
-    "description": "+5% Sprint Speed, +8% Stamina. 01 Movement Speed, +3 Max Health. Run all day carrying wounded. Your endurance is legend among survivors.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:compass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg1": {
-    "title": "Toughness",
-    "description": "+1 Armor. Dense bones and thick skin. You take hits like a heavy bag  -  and hit back.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg2a": {
-    "title": "Unbreakable",
-    "description": "+1 Armor Toughness. What doesn't kill you makes you harder. And nothing has killed you yet.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_ingot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg2b": {
-    "title": "Flexible Frame",
-    "description": "+3% Melee Resist. 008 Movement Speed, +0.1 Knockback Resistance. Bend don't break. Absorb, redirect, survive.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:slime_ball"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:melee_resistance",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg3aa": {
-    "title": "Adamantine Body",
-    "description": "+1.5 Armor Toughness. Your body density rivals steel. The infected shatter their own fists punching you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg3ab": {
-    "title": "Vitality Engine",
-    "description": "+6% Healing. 1 Knockback Resistance. A biological powerplant. Energy to heal, mass to absorb.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:redstone_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg3ba": {
-    "title": "Natural Armor",
-    "description": "+2 Armor. 2 Knockback Resistance. Your body grew its own protection. Calcium deposits harder than any plate carrier.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:turtle_helmet"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tg3bb": {
-    "title": "Living Fortress",
-    "description": "+2 Armor, +4% Melee Resist. 15 Knockback Resistance. The ultimate medic tank. Unkillable, unmovable, unstoppable.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:crying_obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:melee_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr1": {
-    "title": "Triage",
-    "description": "+6% Use/Consume Speed. First rule of field medicine: keep yourself alive so you can keep others alive.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:red_bed"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr2a": {
-    "title": "Emergency Protocol",
-    "description": "+4% Cooldown Reduction. When vitals crash, your training takes over. Body stabilizes through pure medical instinct.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:red_dye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr2b": {
-    "title": "Quick Patch",
-    "description": "+8% Use/Consume Speed. 2 Attack Speed. Patch wounds in combat. Fast hands save lives  -  including your own.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:paper"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr3aa": {
-    "title": "Critical Care",
-    "description": "+7% Healing. You stabilize the unstabilizable. Death has to work harder when you're around.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:totem_of_undying"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr3ab": {
-    "title": "Adrenaline Surge",
-    "description": "+6% Cooldown Reduction. 01 Movement Speed. Emergency hormones flood your system. Faster, stronger, harder to kill.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:sugar"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr3ba": {
-    "title": "Surgical Speed",
-    "description": "+10% Use/Consume Speed. 4 Attack Speed. Your hands move with surgical precision at inhuman speed. Scalpel or machete  -  same technique.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shears"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_tr3bb": {
-    "title": "Combat Surgeon",
-    "description": "+8% Healing, +8% Use/Consume Speed. 3 Attack Speed. Operate under fire. Stitch wounds between swings. The ultimate field medic.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt1": {
-    "title": "Healthy Body",
-    "description": "+2 Max Health. Clean living in a dirty world. You take care of yourself when nobody else will.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt2a": {
-    "title": "Peak Condition",
-    "description": "+2 Max Health. Your body is a temple built for survival. Every organ optimized, every system tuned.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt2b": {
-    "title": "Balanced Vitality",
-    "description": "+4% Overheal. 008 Movement Speed. Health AND agility. The best medics arrive fast and stay standing.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_carrot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt3aa": {
-    "title": "Pinnacle",
-    "description": "+2 Max Health. Medical knowledge turned inward. You've engineered your own body beyond natural limits.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanted_golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt3ab": {
-    "title": "Cardiovascular Elite",
-    "description": "+8% Stamina. 01 Movement Speed. A heart that won't quit and legs that carry you through hell.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt3ba": {
-    "title": "Iron Blood",
-    "description": "+2.5 Ghost Health. 15 Knockback Resistance. Fortified circulatory system. Impacts that stagger others barely register.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_ingot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 2.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "m_vt3bb": {
-    "title": "Bio-Fortress",
-    "description": "+2 Max Health, +6% Overheal. 1 Knockback Resistance. Your biology is a fortress. Pathogens bounce off, impacts absorbed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:overheal",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Surgical Precision + Triage & Trauma (Requires both Foundations)"
   }
 }

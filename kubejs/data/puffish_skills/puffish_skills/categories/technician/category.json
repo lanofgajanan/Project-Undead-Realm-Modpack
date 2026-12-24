@@ -1,11 +1,42 @@
 {
   "unlocked_by_default": false,
+  "starting_points": 1,
+  "spent_points_limit": 28,
   "title": "Technician",
+  "description": "Engineer, excavator & munitions crafter \u2022 6 spokes, 43 nodes, +15% Gunsmith ammo bonus.",
   "icon": {
     "type": "item",
     "data": {
       "item": "immersiveengineering:hammer"
     }
   },
-  "background": "minecraft:textures/block/deepslate.png"
+  "background": "minecraft:textures/block/oxidized_copper.png",
+  "colors": {
+    "connections": {
+      "locked": {
+        "fill": "#2c2f36",
+        "stroke": "#14161a"
+      },
+      "available": {
+        "fill": "#7a828f",
+        "stroke": "#1d2026"
+      },
+      "affordable": {
+        "fill": "#f0b27a",
+        "stroke": "#52300e"
+      },
+      "unlocked": {
+        "fill": "#d4883a",
+        "stroke": "#52300e"
+      },
+      "excluded": {
+        "fill": "#4a1c1c",
+        "stroke": "#1f0909"
+      }
+    },
+    "points": {
+      "fill": "#d4883a",
+      "stroke": "#52300e"
+    }
+  }
 }

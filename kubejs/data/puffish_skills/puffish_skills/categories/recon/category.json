@@ -1,11 +1,42 @@
 {
   "unlocked_by_default": false,
+  "starting_points": 1,
+  "spent_points_limit": 28,
   "title": "Recon",
+  "description": "Long-range sniper & agile scout \u2022 6 spokes, 43 nodes, +20% Gunsmith ammo bonus.",
   "icon": {
     "type": "item",
     "data": {
-      "item": "minecraft:elytra"
+      "item": "minecraft:spyglass"
     }
   },
-  "background": "minecraft:textures/block/deepslate.png"
+  "background": "minecraft:textures/block/mossy_stone_bricks.png",
+  "colors": {
+    "connections": {
+      "locked": {
+        "fill": "#2c2f36",
+        "stroke": "#14161a"
+      },
+      "available": {
+        "fill": "#7a828f",
+        "stroke": "#1d2026"
+      },
+      "affordable": {
+        "fill": "#7dcea0",
+        "stroke": "#0e4726"
+      },
+      "unlocked": {
+        "fill": "#2ecc71",
+        "stroke": "#0e4726"
+      },
+      "excluded": {
+        "fill": "#4a1c1c",
+        "stroke": "#1f0909"
+      }
+    },
+    "points": {
+      "fill": "#2ecc71",
+      "stroke": "#0e4726"
+    }
+  }
 }

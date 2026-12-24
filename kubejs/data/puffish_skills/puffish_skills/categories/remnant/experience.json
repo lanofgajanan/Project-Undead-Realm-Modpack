@@ -1,9 +1,9 @@
 {
-  "level_limit": 18,
+  "level_limit": 15,
   "experience_per_level": {
     "type": "expression",
     "data": {
-      "expression": "min(level ^ 1.3 * 30 + 20, 800)"
+      "expression": "min(level ^ 1.3 * 28 + 20, 900)"
     }
   },
   "sources": [
@@ -17,13 +17,69 @@
                 "type": "get_dropped_experience"
               }
             ]
+          },
+          "is_player": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "minecraft:player"
+                }
+              }
+            ]
           }
         },
-        "experience": "dropped_xp * 2",
+        "experience": "(1 - is_player) * (dropped_xp * 2)",
         "anti_farming": {
           "limit_per_chunk": 25,
           "reset_after_seconds": 300
         }
+      }
+    },
+    {
+      "type": "puffish_skills:mine_block",
+      "data": {
+        "variables": {
+          "is_ore": {
+            "operations": [
+              {
+                "type": "get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores"
+                }
+              }
+            ]
+          },
+          "silk_touch": {
+            "operations": [
+              {
+                "type": "get_tool_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:silk_touch",
+                        "levels": {
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "experience": "(1 - silk_touch) * is_ore * 4"
       }
     }
   ]

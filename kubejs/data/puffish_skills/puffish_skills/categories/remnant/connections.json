@@ -3,152 +3,152 @@
     "bidirectional": [],
     "unidirectional": [
       [
-        "r_root",
-        "r_vit1"
+        "r_core",
+        "r_s0_1"
       ],
       [
-        "r_vit1",
-        "r_vit2a"
+        "r_s0_1",
+        "r_s0_2a"
       ],
       [
-        "r_vit1",
-        "r_vit2b"
+        "r_s0_1",
+        "r_s0_2b"
       ],
       [
-        "r_vit2a",
-        "r_vit3a"
+        "r_s0_2a",
+        "r_s0_3a"
       ],
       [
-        "r_vit2b",
-        "r_vit3b"
+        "r_s0_2b",
+        "r_s0_3b"
       ],
       [
-        "r_root",
-        "r_agi1"
+        "r_core",
+        "r_s1_1"
       ],
       [
-        "r_agi1",
-        "r_agi2a"
+        "r_s1_1",
+        "r_s1_2a"
       ],
       [
-        "r_agi1",
-        "r_agi2b"
+        "r_s1_1",
+        "r_s1_2b"
       ],
       [
-        "r_agi2a",
-        "r_agi3a"
+        "r_s1_2a",
+        "r_s1_3a"
       ],
       [
-        "r_agi2b",
-        "r_agi3b"
+        "r_s1_2b",
+        "r_s1_3b"
       ],
       [
-        "r_root",
-        "r_com1"
+        "r_core",
+        "r_s2_1"
       ],
       [
-        "r_com1",
-        "r_com2a"
+        "r_s2_1",
+        "r_s2_2a"
       ],
       [
-        "r_com1",
-        "r_com2b"
+        "r_s2_1",
+        "r_s2_2b"
       ],
       [
-        "r_com2a",
-        "r_com3a"
+        "r_s2_2a",
+        "r_s2_3a"
       ],
       [
-        "r_com2b",
-        "r_com3b"
+        "r_s2_2b",
+        "r_s2_3b"
       ],
       [
-        "r_root",
-        "r_fort1"
+        "r_core",
+        "r_s3_1"
       ],
       [
-        "r_fort1",
-        "r_fort2a"
+        "r_s3_1",
+        "r_s3_2a"
       ],
       [
-        "r_fort1",
-        "r_fort2b"
+        "r_s3_1",
+        "r_s3_2b"
       ],
       [
-        "r_fort2a",
-        "r_fort3a"
+        "r_s3_2a",
+        "r_s3_3a"
       ],
       [
-        "r_fort2b",
-        "r_fort3b"
+        "r_s3_2b",
+        "r_s3_3b"
       ],
       [
-        "r_root",
-        "r_scav1"
+        "r_core",
+        "r_s4_1"
       ],
       [
-        "r_scav1",
-        "r_scav2a"
+        "r_s4_1",
+        "r_s4_2a"
       ],
       [
-        "r_scav1",
-        "r_scav2b"
+        "r_s4_1",
+        "r_s4_2b"
       ],
       [
-        "r_scav2a",
-        "r_scav3a"
+        "r_s4_2a",
+        "r_s4_3a"
       ],
       [
-        "r_scav2b",
-        "r_scav3b"
+        "r_s4_2b",
+        "r_s4_3b"
       ],
       [
-        "r_root",
-        "r_end1"
+        "r_core",
+        "r_s5_1"
       ],
       [
-        "r_end1",
-        "r_end2a"
+        "r_s5_1",
+        "r_s5_2a"
       ],
       [
-        "r_end1",
-        "r_end2b"
+        "r_s5_1",
+        "r_s5_2b"
       ],
       [
-        "r_end2a",
-        "r_end3a"
+        "r_s5_2a",
+        "r_s5_3a"
       ],
       [
-        "r_end2b",
-        "r_end3b"
+        "r_s5_2b",
+        "r_s5_3b"
       ]
     ]
   },
   "exclusive": {
     "bidirectional": [
       [
-        "r_vit2a",
-        "r_vit2b"
+        "r_s0_2a",
+        "r_s0_2b"
       ],
       [
-        "r_agi2a",
-        "r_agi2b"
+        "r_s1_2a",
+        "r_s1_2b"
       ],
       [
-        "r_com2a",
-        "r_com2b"
+        "r_s2_2a",
+        "r_s2_2b"
       ],
       [
-        "r_fort2a",
-        "r_fort2b"
+        "r_s3_2a",
+        "r_s3_2b"
       ],
       [
-        "r_scav2a",
-        "r_scav2b"
+        "r_s4_2a",
+        "r_s4_2b"
       ],
       [
-        "r_end2a",
-        "r_end2b"
+        "r_s5_2a",
+        "r_s5_2b"
       ]
     ]
   }

@@ -158,6 +158,11 @@ public final class BallisticsConfig {
 
     // [supply_drop]
     public static final ModConfigSpec.BooleanValue ENABLE_SUPPLY_DROPS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_AMMO_COST_STACKS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_MEDIC_COST_STACKS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_CONSTRUCTION_COST_STACKS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_ENGINEERING_COST_STACKS;
+    public static final ModConfigSpec.IntValue SUPPLY_DROP_TACTICAL_COST_STACKS;
     public static final ModConfigSpec.IntValue SUPPLY_DROP_NORMAL_COST_STACKS;
     public static final ModConfigSpec.IntValue SUPPLY_DROP_SUPER_COST_STACKS;
     public static final ModConfigSpec.IntValue SUPPLY_DROP_COOLDOWN_SECONDS;
@@ -707,14 +712,30 @@ public final class BallisticsConfig {
         BUILDER.comment(
                 "------------------------------------------------------------------------------",
                 " [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)",
-                " Normal Drop (15 Cash Stacks): Safe gear crate, ZERO Spore mobs.",
-                " Super Drop  (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!",
+                " Specialized Safe Drops (0 Spore): Medic (7), Ammo (8), Construction (8),",
+                "   Engineering (10), Tactical (11), Normal (15).",
+                " Super Drop (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!",
                 " Core items are guaranteed; bonus loot rolls by chance + random Drop Modifier.",
                 "------------------------------------------------------------------------------"
         ).push("supply_drop");
         ENABLE_SUPPLY_DROPS = BUILDER
                 .comment("Enable coordinate-selectable /supplydrop and /drop commands. Default: true")
                 .define("enableSupplyDrops", true);
+        SUPPLY_DROP_AMMO_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for an Ammo Supply Drop. Default: 8")
+                .defineInRange("ammoDropCostStacks", 8, 1, 64);
+        SUPPLY_DROP_MEDIC_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Medic Supply Drop. Default: 7")
+                .defineInRange("medicDropCostStacks", 7, 1, 64);
+        SUPPLY_DROP_CONSTRUCTION_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Construction Supply Drop. Default: 8")
+                .defineInRange("constructionDropCostStacks", 8, 1, 64);
+        SUPPLY_DROP_ENGINEERING_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for an Engineering Supply Drop. Default: 10")
+                .defineInRange("engineeringDropCostStacks", 10, 1, 64);
+        SUPPLY_DROP_TACTICAL_COST_STACKS = BUILDER
+                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Tactical Supply Drop. Default: 11")
+                .defineInRange("tacticalDropCostStacks", 11, 1, 64);
         SUPPLY_DROP_NORMAL_COST_STACKS = BUILDER
                 .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 15")
                 .defineInRange("normalDropCostStacks", 15, 1, 64);

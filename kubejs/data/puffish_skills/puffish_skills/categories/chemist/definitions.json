@@ -1,449 +1,57 @@
 {
-  "ch_ac1": {
-    "title": "Acidic Touch",
-    "description": "+4% Armor Shred. Your gloves are soaked in corrosive. Flesh melts on contact.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lime_dye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:armor_shred",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ac2a": {
-    "title": "Meltdown",
-    "description": "+5% Armor Shred. Concentrated acid that dissolves bone. Nothing organic resists your formula.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:magma_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:armor_shred",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ac2b": {
-    "title": "Dissolve",
-    "description": "+5% Toughness Shred. 4 Attack Speed. Fast acid application. Each rapid strike adds another layer of corrosion.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:honeycomb"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:toughness_shred",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ac3aa": {
-    "title": "Total Dissolution",
-    "description": "+6% Armor Shred. Your acid eats through EVERYTHING. Chitin, bone, fungal armor  -  all dissolve equally.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lava_bucket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:armor_shred",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ac3ab": {
-    "title": "Corrosive Wave",
-    "description": "+6% Prot Shred. 3 Attack Speed. Spray and melt. Wide dispersal acid that catches groups.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:splash_potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:prot_shred",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ac3ba": {
-    "title": "Speed Dissolve",
-    "description": "+6% Toughness Shred. 6 Attack Speed. Rapid acid application technique. Dip, slash, dip, slash  -  relentless chemical assault.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:toughness_shred",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ac3bb": {
-    "title": "Molecular Breakdown",
-    "description": "+6% Armor Shred, +6% Prot Shred. 4 Attack Speed. Your strikes disassemble matter at the molecular level. Pure entropy.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:end_crystal"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:armor_shred",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:prot_shred",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al1": {
-    "title": "Alchemist",
-    "description": "+0.5 Luck. Turn lead into gold  -  or junk into medicine. Everything has hidden value.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "ch_core": {
+    "title": "Volatile Formula",
+    "description": "+8% Magic Damage | +1 Fire Damage\nEvery reaction ends in ash or frost.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:brewing_stand"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al2a": {
-    "title": "Philosopher",
-    "description": "+6% XP Gained. The deepest secrets of matter reveal themselves to you. Rare becomes common in your hands.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:gold_ingot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:experience_gained",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al2b": {
-    "title": "Gold Touch",
-    "description": "+0.25 Fortune. Everything you touch has value  -  or suffers. Usually both.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:gold_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al3aa": {
-    "title": "Philosopher's Stone",
-    "description": "+10% XP Gained. You've cracked the ultimate formula. Reality bends to your chemical will.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:emerald_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:experience_gained",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al3ab": {
-    "title": "Transmutation Master",
-    "description": "+1 Luck. Transform matter and enemies alike. Chemistry at its most fundamental.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al3ba": {
-    "title": "Venomous Fortune",
-    "description": "+8% Use/Consume Speed. Luck favors the poisoner. Better loot from chemically weakened prey.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:emerald"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_al3bb": {
-    "title": "Midas Poison",
-    "description": "+0.5 Fortune, +1 Luck. Golden venom. Kills yield treasures. The ultimate synthesis of greed and death.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_cap1": {
-    "title": "Mad Scientist",
-    "description": "+5% Magic Damage, +4% Cooldown Reduction. Genius or madness  -  the line blurred years ago.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:redstone"
-      }
-    },
+    "size": 1.45,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_damage",
-          "value": 0.05,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.04,
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 1.0,
           "operation": "addition"
         }
       }
     ],
     "cost": 1,
-    "required_spent_points": 10
+    "extra_description": "Chemist Radial Core \u2022 Starting point unlocks this immediately."
   },
-  "ch_cap2a": {
-    "title": "Genius Chemist",
-    "description": "+1.5 Fire Damage, +1.5 Cold Damage. Your formulas defy physics. Each concoction more deadly than the last.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
+  "ch_s0_1": {
+    "title": "Thermal Catalyst",
+    "description": "+1.5 Fire Damage\nIgnite every strike with thermite.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:beacon"
+        "item": "minecraft:blaze_powder"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -452,7 +60,206 @@
           "value": 1.5,
           "operation": "addition"
         }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Pyro-Chemistry \u2022 Ring 1 Foundation"
+  },
+  "ch_s0_2a": {
+    "title": "Volatile Projectiles",
+    "description": "+8% Projectile Damage\nBoost thrown flasks & projectiles.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:fire_charge"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:projectile_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Pyro-Chemistry \u2022 Exclusive choice vs Alchemical Surge"
+  },
+  "ch_s0_2b": {
+    "title": "Alchemical Surge",
+    "description": "+9% Magic Damage\nAmplify toxic & potion damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:magma_cream"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.09,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Pyro-Chemistry \u2022 Exclusive choice vs Volatile Projectiles"
+  },
+  "ch_s0_3a": {
+    "title": "Napalm Mix",
+    "description": "+2 Fire Damage | +3% Current HP Damage\nMelt high-health mutants.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_rod"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 2.0,
+          "operation": "addition"
+        }
       },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:current_hp_damage",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Pyro-Chemistry \u2022 Ring 3 Mastery"
+  },
+  "ch_s0_3b": {
+    "title": "Arcane Combustion",
+    "description": "+11% Magic Damage | +8% Projectile Damage\nDeadly alchemical bursts.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:dragon_breath"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.11,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:projectile_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Pyro-Chemistry \u2022 Ring 3 Mastery"
+  },
+  "ch_s0_cap": {
+    "title": "Pyro Sovereign",
+    "description": "+2.5 Fire Damage | +12% Magic Damage | +10% Projectile Damage\nTurn the field into a furnace.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 2.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:projectile_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Pyro-Chemistry \u2022 Unlock either Mastery branch."
+  },
+  "ch_s1_1": {
+    "title": "Liquid Nitrogen",
+    "description": "+1.5 Cold Damage\nBiting sub-zero payloads.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blue_ice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -462,29 +269,89 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Cryo-Toxins \u2022 Ring 1 Foundation"
   },
-  "ch_cap2b": {
-    "title": "Chaotic Formula",
-    "description": "+6% Magic Resist Shred, +1.5 Prot Pierce. 4 Attack Speed. Unstable, dangerous, uncontrollable  -  and devastatingly effective.",
+  "ch_s1_2a": {
+    "title": "Spell Breaker",
+    "description": "+8% Magic Res Shred\nStrip magical resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_crystals"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Cryo-Toxins \u2022 Exclusive choice vs Enchant Dissolution"
+  },
+  "ch_s1_2b": {
+    "title": "Enchant Dissolution",
+    "description": "+8% Prot Shred (AP)\nDissolve protective enchantments.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:prot_shred",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Cryo-Toxins \u2022 Exclusive choice vs Spell Breaker"
+  },
+  "ch_s1_3a": {
+    "title": "Deep Freeze",
+    "description": "+2.5 Cold Damage | +2 Prot Pierce\nPierce right through warded foes.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:packed_ice"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:tnt"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:magic_resistance_shred",
-          "value": 0.06,
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 2.5,
           "operation": "addition"
         }
       },
@@ -492,104 +359,206 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:prot_pierce",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_cap3aa": {
-    "title": "Nobel Prize",
-    "description": "+8% Magic Damage, +6% Cooldown Reduction. Your life's work condensed into lethal perfection. The magnum opus.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:nether_star"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_cap3ab": {
-    "title": "Chemical Supremacy",
-    "description": "+2 Fire Damage, +2 Cold Damage. 01 Movement Speed. Master of all compounds. The periodic table bows to you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:emerald_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:fire_damage",
           "value": 2.0,
           "operation": "addition"
         }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Cryo-Toxins \u2022 Ring 3 Mastery"
+  },
+  "ch_s1_3b": {
+    "title": "Cryo Decay",
+    "description": "+10% Magic Res Shred | +8% Prot Shred (AP)\nLeave enemies completely vulnerable.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.1,
+          "operation": "addition"
+        }
       },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:prot_shred",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Cryo-Toxins \u2022 Ring 3 Mastery"
+  },
+  "ch_s1_cap": {
+    "title": "Absolute Zero",
+    "description": "+3 Cold Damage | +12% Magic Res Shred | +2 Prot Pierce\nShatter even the toughest titans.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:cold_damage",
+          "value": 3.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.12,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:prot_pierce",
           "value": 2.0,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Cryo-Toxins \u2022 Unlock either Mastery branch."
   },
-  "ch_cap3ba": {
-    "title": "Extinction Agent",
-    "description": "+2% Current HP Damage, +6% Armor Shred. 5 Attack Speed. Speed and lethality beyond measurement. One-man mass extinction.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "ch_s2_1": {
+    "title": "Acid Coating",
+    "description": "+7% Armor Shred (AP)\nEat away steel and chitin.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:wither_skeleton_skull"
+        "item": "minecraft:slime_ball"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.07,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Corrosive Acid \u2022 Ring 1 Foundation"
+  },
+  "ch_s2_2a": {
+    "title": "Piercing Reagent",
+    "description": "+2 Armor Pierce\nSeep past solid armor plates.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Corrosive Acid \u2022 Exclusive choice vs Brittle Catalyst"
+  },
+  "ch_s2_2b": {
+    "title": "Brittle Catalyst",
+    "description": "+8% Toughness Shred\nWeaken elite mutant hides.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gunpowder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:toughness_shred",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Corrosive Acid \u2022 Exclusive choice vs Piercing Reagent"
+  },
+  "ch_s2_3a": {
+    "title": "Bio-Dissolver",
+    "description": "+4% Current HP Damage | +8% Armor Shred (AP)\nShred HP pools proportionally.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spider_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:current_hp_damage",
-          "value": 0.02,
+          "value": 0.04,
           "operation": "addition"
         }
       },
@@ -597,1367 +566,73 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:armor_shred",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_cap3bb": {
-    "title": "Omega Formula",
-    "description": "+10% Magic Damage, +2 Fire Damage, +2 Cold Damage. The final synthesis. Every attribute enhanced. The perfect weapon.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:end_crystal"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:fire_damage",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cold_damage",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es1": {
-    "title": "Experimental Serum",
-    "description": "+6% Use/Consume Speed. Self-injected prototype. Risky? Yes. Worth it? Absolutely.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es2a": {
-    "title": "Enhanced",
-    "description": "+4% Cooldown Reduction. Version 2.0 of your serum. Stronger, cleaner, fewer side effects.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:splash_potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es2b": {
-    "title": "Overcharged",
-    "description": "+2 Ghost Health. 2 Attack Speed. Maximum potency. Your body screams but your blade sings.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lingering_potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es3aa": {
-    "title": "Super Soldier",
-    "description": "+10% Use/Consume Speed. The perfect formula. Peak human performance without the drawbacks.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanted_golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es3ab": {
-    "title": "Refined Serum",
-    "description": "+6% Cooldown Reduction. 008 Movement Speed. Balanced formula. Enhancement without compromise.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:experience_bottle"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es3ba": {
-    "title": "Berserker Serum",
-    "description": "+3 Ghost Health. 3 Attack Speed. All limiters removed. Pain is irrelevant. Only killing matters.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:magma_cream"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:ghost_health",
-          "value": 3.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_es3bb": {
-    "title": "Apex Predator Formula",
-    "description": "+10% Use/Consume Speed, +6% Cooldown Reduction. 4 Attack Speed, +2 Max Health. The ultimate combat enhancement. Nothing survives your onslaught.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dragon_breath"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft1": {
-    "title": "Fortitude",
-    "description": "+4% Magic Resist. Your body is accustomed to toxins. What kills others barely registers in your bloodstream.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft2a": {
-    "title": "Antibodies",
-    "description": "+6% Healing Received. 1 Knockback Resistance. Your immune system is overclocked. Nothing foreign survives in you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ghast_tear"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft2b": {
-    "title": "Mutagen",
-    "description": "+6% Natural Regen. 008 Movement Speed, +1 Attack Damage. Self-experimentation. The mutations are... mostly beneficial.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chorus_fruit"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft3aa": {
-    "title": "Chemical Immunity",
-    "description": "+6% Magic Resist. Total biological resistance. Your cells reject all foreign agents  -  spore included.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:totem_of_undying"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft3ab": {
-    "title": "Hardened Cells",
-    "description": "+2 Max Health. 15 Knockback Resistance. Cell walls reinforced through exposure. You're harder to damage than concrete.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft3ba": {
-    "title": "Adaptive Mutation",
-    "description": "+8% Healing Received. 012 Movement Speed, +2 Attack Damage. Your mutations keep evolving. Faster, stronger, more lethal each day.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_pearl"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
           "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ft3bb": {
-    "title": "Transcendence",
-    "description": "+6% Magic Resist, +8% Natural Regen. 008 Movement Speed. Beyond human chemistry. You've rewritten your own biology.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dragon_egg"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ls1": {
-    "title": "Lab Safety",
-    "description": "+1 Oxygen Bonus. Hazmat protocols burned into muscle memory. You survive your own experiments.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.oxygen_bonus",
-          "value": 1.0,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Corrosive Acid \u2022 Ring 3 Mastery"
   },
-  "ch_ls2a": {
-    "title": "Hazmat Rated",
-    "description": "+4% Magic Resist. Full chemical protection. Your body is sealed against splash damage  -  your own and theirs.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ls2b": {
-    "title": "Chemical Resistance",
-    "description": "+2.5% Damage Resist. 15 Knockback Resistance. Your body adapted to toxins. Hits that should corrode you just bounce off.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:slime_ball"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.025,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ls3aa": {
-    "title": "Contamination Proof",
-    "description": "+1.5 Oxygen Bonus. Nothing toxic touches you. You walk through clouds of death like they're morning mist.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.oxygen_bonus",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ls3ab": {
-    "title": "Reinforced Suit",
-    "description": "+1.5 Armor. 15 Knockback Resistance. Military-grade protection with chemical lining. Tough inside AND out.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chainmail_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ls3ba": {
-    "title": "Toxin Immunity",
-    "description": "+6% Magic Resist. 2 Knockback Resistance. Your cells are immune to everything. The spore itself can't latch onto your biology.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:milk_bucket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_ls3bb": {
-    "title": "Walking Biohazard",
-    "description": "+6% Magic Resist, +3% Damage Resist. 1 Knockback Resistance, +1 Attack Damage. YOU are the contamination. Everything near you suffers.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wither_skeleton_skull"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb1": {
-    "title": "Light Feet",
-    "description": "+3% Sprint Speed. 01 Movement Speed. Quick and quiet. You move between workstations and killzones with equal efficiency.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb2a": {
-    "title": "Stimulant",
-    "description": "+6% Use/Consume Speed. 015 Movement Speed. Self-administered performance enhancers. The side effects are worth the speed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:sugar"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb2b": {
-    "title": "Chemical Rush",
-    "description": "+4% Sprint Speed. 008 Movement Speed, +2 Attack Damage. Adrenaline cocktail. Faster AND stronger  -  temporarily permanent.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:blaze_rod"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb3aa": {
-    "title": "Overdrive",
-    "description": "+5% Cooldown Reduction. 02 Movement Speed. Maximum chemical enhancement. Your nervous system fires at superhuman frequency.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:firework_rocket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cooldown_reduction",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb3ab": {
-    "title": "Combat Stims",
-    "description": "+8% Use/Consume Speed. 01 Movement Speed, +2 Attack Damage. Field-tested combat drugs. Side effect: everything around you dies.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:potion"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb3ba": {
-    "title": "Toxic Cloud Runner",
-    "description": "+5% Sprint Speed. Leave a trail of death wherever you sprint. Motion disperses your chemicals.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:campfire"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_mb3bb": {
-    "title": "Methane Sprint",
-    "description": "+5% Sprint Speed, +8% Stamina. 012 Movement Speed, +1 Attack Damage, +1 Luck. Volatile and fast. You ARE a chemical weapon in transit.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wind_charge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd1": {
-    "title": "Plague Doctor",
-    "description": "+0.75 Cold Damage. Knowledge of disease is knowledge of death. Both serve you equally.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:phantom_membrane"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cold_damage",
-          "value": 0.75,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd2a": {
-    "title": "Epidemic",
-    "description": "+1 Cold Damage. Your strikes spread infection through the horde. One cut, many casualties.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rotten_flesh"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cold_damage",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd2b": {
-    "title": "Quarantine",
-    "description": "+5% Magic Resist Shred. Isolate the threat, study it, exploit it. Knowledge protects and enriches.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:glass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance_shred",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd3aa": {
-    "title": "Pandemic",
-    "description": "+1.5 Cold Damage. Weaponized plague. Your chemicals cascade through connected organisms, destroying everything.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wither_rose"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cold_damage",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd3ab": {
-    "title": "Contagion Master",
-    "description": "+6% Magic Damage. Every kill yields samples. Every sample improves your next formula.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd3ba": {
-    "title": "Specimen Collector",
-    "description": "+7% Magic Resist Shred. Rare compounds from rare creatures. The more exotic the kill, the better your reagents.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:glass_bottle"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance_shred",
-          "value": 0.07,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_pd3bb": {
-    "title": "Patient Zero",
-    "description": "+1.5 Cold Damage, +6% Magic Damage. You are the origin point of something terrible. Everything radiating from you decays.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:fermented_spider_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:cold_damage",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx1": {
-    "title": "Reactive Agent",
-    "description": "+4% Magic Damage. Your blade is coated in something foul. Every cut burns worse than it should.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spider_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx2a": {
-    "title": "Concentrated Dose",
-    "description": "+1 Prot Pierce. Triple-distilled venom. A single drop eats through flesh like acid through paper.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "ch_s2_3b": {
+    "title": "Concentrated Venom",
+    "description": "+2.5 Armor Pierce | +2 Prot Pierce\nNothing resists pure acid.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:poisonous_potato"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:prot_pierce",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx2b": {
-    "title": "Slow Burn",
-    "description": "+1.5% Current HP Damage. 3 Attack Speed. Fast application, slow death. They don't realize they're dead for seconds.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:magma_cream"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:current_hp_damage",
-          "value": 0.015,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx3aa": {
-    "title": "Lethal Injection",
-    "description": "+7% Magic Damage. One precise dose of pure death. Injected directly where it hurts most.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:tipped_arrow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx3ab": {
-    "title": "Necrotic Wound",
-    "description": "+1.5 Prot Pierce. Wounds that refuse to close. The infected rot faster where your blade touches.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wither_rose"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:prot_pierce",
-          "value": 1.5,
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 2.5,
           "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx3ba": {
-    "title": "Rapid Application",
-    "description": "+2% Current HP Damage. 5 Attack Speed. Apply toxins faster than they can react. Coat, cut, coat, cut  -  machine-like efficiency.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:sugar"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:current_hp_damage",
-          "value": 0.02,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_tx3bb": {
-    "title": "Catalyst",
-    "description": "+7% Magic Damage, +1.5 Prot Pierce. 4 Attack Speed. Each strike accelerates the reaction. Faster and more lethal with every swing.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:blaze_powder"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.07,
-          "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:prot_pierce",
-          "value": 1.5,
+          "value": 2.0,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Corrosive Acid \u2022 Ring 3 Mastery"
   },
-  "ch_vc1": {
-    "title": "Volatile Compounds",
-    "description": "+0.75 Fire Damage. 3 Attack Speed. Unstable mixtures in your veins. They make you jittery  -  and deadly fast.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "ch_s2_cap": {
+    "title": "Plague Alchemist",
+    "description": "+10% Armor Shred (AP) | +3 Armor Pierce | +4% Current HP Damage\nDissolve armies on contact.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:firework_rocket"
+        "item": "minecraft:wither_skeleton_skull"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:fire_damage",
-          "value": 0.75,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_vc2a": {
-    "title": "Chain Reaction",
-    "description": "+1 Fire Damage. 5 Attack Speed. One strike triggers a cascade. Your chemistry amplifies each subsequent blow.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:tnt"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:fire_damage",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_vc2b": {
-    "title": "Measured Pour",
-    "description": "+5% Projectile Damage. 2 Attack Speed, +2 Attack Damage. Precision dosing. Not faster  -  more effective per application.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:glass_bottle"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:projectile_damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_vc3aa": {
-    "title": "Exothermic",
-    "description": "+1.5 Fire Damage. 7 Attack Speed. Your compounds generate heat on contact. The reaction is violent and instant.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:fire_charge"
-      }
-    },
+    "size": 1.3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:fire_damage",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "ch_vc3ab": {
-    "title": "Combustion",
-    "description": "+1.5 Fire Damage, +1 Armor Pierce. 4 Attack Speed, +2 Attack Damage. Strikes that ignite on impact. Chemistry weaponized to its purest form.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:flint_and_steel"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:fire_damage",
-          "value": 1.5,
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.1,
           "operation": "addition"
         }
       },
@@ -1965,60 +640,168 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:armor_pierce",
-          "value": 1.0,
+          "value": 3.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:current_hp_damage",
+          "value": 0.04,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Corrosive Acid \u2022 Unlock either Mastery branch."
   },
-  "ch_vc3ba": {
-    "title": "Potent Formula",
-    "description": "+7% Projectile Damage. Raw chemical power condensed into every strike. Maximum payload per hit.",
+  "ch_s3_1": {
+    "title": "Fast Draught",
+    "description": "+12% Consume Speed\nChug potions & tonics faster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glass_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Bio-Serums \u2022 Ring 1 Foundation"
+  },
+  "ch_s3_2a": {
+    "title": "Rapid Catalyst",
+    "description": "+6% Cooldown Reduction\nCycle abilities rapidly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Bio-Serums \u2022 Exclusive choice vs Serum Compatibility"
+  },
+  "ch_s3_2b": {
+    "title": "Serum Compatibility",
+    "description": "+10% Healing Received\nStronger effect from every tonic.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:honey_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Bio-Serums \u2022 Exclusive choice vs Rapid Catalyst"
+  },
+  "ch_s3_3a": {
+    "title": "Cell Renewal",
+    "description": "+12% Natural Regen | +8% Healing Received\nSteady cellular regeneration.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dragon_breath"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:projectile_damage",
-          "value": 0.07,
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Bio-Serums \u2022 Ring 3 Mastery"
   },
-  "ch_vc3bb": {
-    "title": "Unstable Genius",
-    "description": "+2 Fire Damage, +6% Projectile Damage. 3 Attack Speed, +1 Luck. Chaotic brilliance. Your mixtures shouldn't work  -  but they do.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "ch_s3_3b": {
+    "title": "Spectral Tonic",
+    "description": "+2 Ghost Health (1 Hearts) | +6% Cooldown Reduction\nBuffer lethal surprises.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:nether_star"
+        "item": "minecraft:ghast_tear"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:fire_damage",
+          "attribute": "apothic_attributes:ghost_health",
           "value": 2.0,
           "operation": "addition"
         }
@@ -2026,12 +809,701 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "apothic_attributes:projectile_damage",
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Bio-Serums \u2022 Ring 3 Mastery"
+  },
+  "ch_s3_cap": {
+    "title": "Panacea Master",
+    "description": "+14% Consume Speed | +8% Cooldown Reduction | +2 Ghost Health (1 Hearts)\nChemical immortality in a flask.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:cooldown_reduction",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:ghost_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Bio-Serums \u2022 Unlock either Mastery branch."
+  },
+  "ch_s4_1": {
+    "title": "Toxin Immunity",
+    "description": "+10% Magic Resist\nShrug off acid, fire & potions.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:milk_bucket"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Physiology \u2022 Ring 1 Foundation"
+  },
+  "ch_s4_2a": {
+    "title": "Respirator Seal",
+    "description": "+2 Oxygen Bonus\nBreathe clean anywhere.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:turtle_helmet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Physiology \u2022 Exclusive choice vs Chemical Guard"
+  },
+  "ch_s4_2b": {
+    "title": "Chemical Guard",
+    "description": "+6% Damage Resist\nHardened lab-grade protection.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
           "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Physiology \u2022 Exclusive choice vs Respirator Seal"
+  },
+  "ch_s4_3a": {
+    "title": "Lab Vitality",
+    "description": "+4 Max Health (2 Hearts) | +2 Armor\nExtra buffer against mishaps.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Physiology \u2022 Ring 3 Mastery"
+  },
+  "ch_s4_3b": {
+    "title": "Apex Tolerance",
+    "description": "+14% Magic Resist | +6% Damage Resist\nImmune to your own hazards.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Hazmat Physiology \u2022 Ring 3 Mastery"
+  },
+  "ch_s4_cap": {
+    "title": "Bio-Titan",
+    "description": "+16% Magic Resist | +8% Damage Resist | +4 Max Health (2 Hearts)\nWalk untouched through toxic fog.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Hazmat Physiology \u2022 Unlock either Mastery branch."
+  },
+  "ch_s5_1": {
+    "title": "Pure Yield",
+    "description": "+0.4 Fortune\nHarvest more rare ingredients.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:raw_gold"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Reagent Extraction \u2022 Ring 1 Foundation"
+  },
+  "ch_s5_2a": {
+    "title": "Curious Mind",
+    "description": "+12% XP Gained\nLearn from every experiment.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Reagent Extraction \u2022 Exclusive choice vs Field Collector"
+  },
+  "ch_s5_2b": {
+    "title": "Field Collector",
+    "description": "+1.2 Luck\nSpot rare loot effortlessly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Reagent Extraction \u2022 Exclusive choice vs Curious Mind"
+  },
+  "ch_s5_3a": {
+    "title": "Stimulant Dash",
+    "description": "+7% Sprint Speed | +12% Stamina\nFast extraction runs.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Reagent Extraction \u2022 Ring 3 Mastery"
+  },
+  "ch_s5_3b": {
+    "title": "Alchemist's Hoard",
+    "description": "+0.6 Fortune | +0.8 Luck\nStockpile reagents endlessly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Reagent Extraction \u2022 Ring 3 Mastery"
+  },
+  "ch_s5_cap": {
+    "title": "Philosopher's Touch",
+    "description": "+0.8 Fortune | +1.5 Luck | +10% XP Gained\nTurn ruins into endless riches.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Reagent Extraction \u2022 Unlock either Mastery branch."
+  },
+  "ch_syn_0": {
+    "title": "Thermal Shock",
+    "description": "+1 Fire Damage | +1 Cold Damage\nBridge: Pyro + Cryo.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:magma_cream"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:fire_damage",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:cold_damage",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Pyro-Chemistry + Cryo-Toxins (Requires both Foundations)"
+  },
+  "ch_syn_1": {
+    "title": "Frost Corrosion",
+    "description": "+5% Prot Shred (AP) | +5% Armor Shred (AP)\nBridge: Cryo + Acid.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blue_ice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:prot_shred",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_shred",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Cryo-Toxins + Corrosive Acid (Requires both Foundations)"
+  },
+  "ch_syn_2": {
+    "title": "Venom Serum",
+    "description": "+1.5 Armor Pierce | +8% Consume Speed\nBridge: Acid + Bio-Serums.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Corrosive Acid + Bio-Serums (Requires both Foundations)"
+  },
+  "ch_syn_3": {
+    "title": "Safe Dosage",
+    "description": "+7% Healing Received | +6% Magic Resist\nBridge: Bio-Serums + Hazmat.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glass_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Bio-Serums + Hazmat Physiology (Requires both Foundations)"
+  },
+  "ch_syn_4": {
+    "title": "Hazard Scavenger",
+    "description": "+4% Damage Resist | +0.75 Luck\nBridge: Hazmat + Reagents.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.75,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Hazmat Physiology + Reagent Extraction (Requires both Foundations)"
+  },
+  "ch_syn_5": {
+    "title": "Volatile Harvest",
+    "description": "+0.3 Fortune | +6% Magic Damage\nBridge: Reagents + Pyro.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Reagent Extraction + Pyro-Chemistry (Requires both Foundations)"
   }
 }

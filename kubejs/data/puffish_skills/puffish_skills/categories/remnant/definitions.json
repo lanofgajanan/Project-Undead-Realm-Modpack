@@ -1,294 +1,26 @@
 {
-  "r_root": {
+  "r_core": {
     "title": "Drifter",
-    "description": "You survived. That's more than most can say. Choose your path.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+    "description": "+1 Max Health (0.5 Hearts) | +4% Stamina\nUniversal survival radial wheel available to every class.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:map"
       }
     },
-    "rewards": [],
-    "cost": 0
-  },
-  "r_vit1": {
-    "title": "Survivor's Heart",
-    "description": "+2 Max Health. Your heart beats stronger than most. Survival hardened every fiber.",
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:red_bed"
-      }
-    },
+    "size": 1.4,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_vit2a": {
-    "title": "Iron Body",
-    "description": "+5% Natural Regen. Scar tissue layered thick. Your body forgot how to be fragile.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_vit2b": {
-    "title": "Quick Recovery",
-    "description": "+5% Healing Received. 005 Movement Speed. Heal fast, move fast. The basics of not dying.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:healing_received",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_vit3a": {
-    "title": "Unbreakable",
-    "description": "+2 Max Health. The apocalypse couldn't break you. Nothing will.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_vit3b": {
-    "title": "Resilient",
-    "description": "+6% Healing, +6% Natural Regen. 008 Movement Speed. Tough AND fast. The complete survivor.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:enchanted_golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:healing",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_agi1": {
-    "title": "Light Feet",
-    "description": "+3% Sprint Speed. 01 Movement Speed. Quick steps keep you ahead of the dead.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_agi2a": {
-    "title": "Sprinter",
-    "description": "+0.25 Step Height. 015 Movement Speed. Outrun everything. Legs like pistons.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.step_height",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_agi2b": {
-    "title": "Nimble",
-    "description": "+8% Fall Reduction. 008 Movement Speed, +2 Max Health. Fast and tough. The survivalist's combo.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_agi3a": {
-    "title": "Wind Runner",
-    "description": "+5% Jump Height. 02 Movement Speed. Nothing catches you on open ground.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:elytra"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_agi3b": {
-    "title": "Enduring Runner",
-    "description": "+15% Swim Efficiency, +6% Stamina. 012 Movement Speed, +3 Max Health. Run all day without breaking.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.water_movement_efficiency",
-          "value": 0.15,
+          "value": 1.0,
           "operation": "addition"
         }
       },
@@ -296,142 +28,474 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:stamina",
-          "value": 0.06,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Always unlocked alongside your main class tree."
   },
-  "r_com1": {
-    "title": "Scrapper",
-    "description": "+3% Melee Damage. You know how to throw a punch that counts.",
+  "r_s0_1": {
+    "title": "Survivor's Heart",
+    "description": "+2 Max Health (1 Hearts)\nOne extra heart for the long road.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:apple"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality"
+  },
+  "r_s0_2a": {
+    "title": "Iron Constitution",
+    "description": "+8% Natural Regen\nHeal passively faster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality \u2022 Exclusive vs Quick Recovery"
+  },
+  "r_s0_2b": {
+    "title": "Quick Recovery",
+    "description": "+8% Healing Received\nBoost every meal and medkit.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_carrot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality \u2022 Exclusive vs Iron Constitution"
+  },
+  "r_s0_3a": {
+    "title": "Unbreakable Pulse",
+    "description": "+4 Max Health (2 Hearts)\nTwo full bonus hearts.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality \u2022 Outer Mastery"
+  },
+  "r_s0_3b": {
+    "title": "Resilient Blood",
+    "description": "+8% Healing Output | +8% Natural Regen\nStrong steady recovery.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:honey_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vitality \u2022 Outer Mastery"
+  },
+  "r_s1_1": {
+    "title": "Light Feet",
+    "description": "+4% Sprint Speed\nKeep moving ahead of the storm.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Mobility"
+  },
+  "r_s1_2a": {
+    "title": "Trail Stride",
+    "description": "+0.5 Step Height\nWalk smoothly over rough terrain.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cobblestone_slab"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Mobility \u2022 Exclusive vs Nimble Drop"
+  },
+  "r_s1_2b": {
+    "title": "Nimble Drop",
+    "description": "+12% Fall Reduction\nSoften rough landings.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Mobility \u2022 Exclusive vs Trail Stride"
+  },
+  "r_s1_3a": {
+    "title": "Wind Runner",
+    "description": "+8% Jump Height | +5% Sprint Speed\nClear obstacles with ease.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Mobility \u2022 Outer Mastery"
+  },
+  "r_s1_3b": {
+    "title": "Amphibious Drifter",
+    "description": "+25% Swim Efficiency | +8% Stamina\nCross lakes effortlessly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.water_movement_efficiency",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Mobility \u2022 Outer Mastery"
+  },
+  "r_s2_1": {
+    "title": "Scrapper",
+    "description": "+5% Melee Damage\nReliable close-range punch.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:iron_sword"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_damage",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_com2a": {
-    "title": "Street Fighter",
-    "description": "+2% Crit Chance. Hit hard. Hit first. Don't stop.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:crit_chance",
-          "value": 0.02,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_com2b": {
-    "title": "Quick Hands",
-    "description": "+5% Draw Speed. 2 Attack Speed. Fast and lethal. Death by a hundred cuts.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:draw_speed",
           "value": 0.05,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Combat Utility"
   },
-  "r_com3a": {
-    "title": "Bone Breaker",
-    "description": "+4% Armor Shred. Every swing shatters something.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:armor_shred",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_com3b": {
-    "title": "Blitz",
-    "description": "+5% Reload Speed, +4% Attack Speed. 3 Attack Speed. Speed and power in every swing.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
+  "r_s2_2a": {
+    "title": "Street Fighter",
+    "description": "+4% Crit Chance\nLucky vital hits.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:blaze_powder"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Utility \u2022 Exclusive vs Quick Hands"
+  },
+  "r_s2_2b": {
+    "title": "Quick Hands",
+    "description": "+7% Draw Speed\nFast draw on any firearm.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Utility \u2022 Exclusive vs Street Fighter"
+  },
+  "r_s2_3a": {
+    "title": "Bone Breaker",
+    "description": "+5% Armor Shred | +5% Melee Damage\nChip down armored foes.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Combat Utility \u2022 Outer Mastery"
+  },
+  "r_s2_3b": {
+    "title": "Blitz Drill",
+    "description": "+7% Reload Speed | +6% Attack Speed\nFaster reloads & swings.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gunpowder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.15,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "tacz_attributes:reload_speed",
-          "value": 0.05,
+          "value": 0.07,
           "operation": "multiply_base"
         }
       },
@@ -439,142 +503,160 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": 0.04,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Combat Utility \u2022 Outer Mastery"
   },
-  "r_fort1": {
+  "r_s3_1": {
     "title": "Grounded",
-    "description": "+6% Knockback Resist. 15 Knockback Resistance. Planted feet. Nothing pushes you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chain"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.06,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_fort2a": {
-    "title": "Immovable",
-    "description": "+1 Armor. 2 Knockback Resistance. The horde breaks around you like water around rock.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:anvil"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_fort2b": {
-    "title": "Tough Hide",
-    "description": "+2% Damage Resist. 1 Knockback Resistance, +3 Max Health. Sturdy in every way.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+    "description": "+8% Knockback Resist\nPlant your boots firmly.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:shield"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Fortitude"
+  },
+  "r_s3_2a": {
+    "title": "Patchwork Plate",
+    "description": "+1.5 Armor\nScavenged torso defense.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Fortitude \u2022 Exclusive vs Tough Hide"
+  },
+  "r_s3_2b": {
+    "title": "Tough Hide",
+    "description": "+4% Damage Resist\nShrug off minor blows.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.02,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Fortitude \u2022 Exclusive vs Patchwork Plate"
   },
-  "r_fort3a": {
+  "r_s3_3a": {
     "title": "Bedrock Stance",
-    "description": "+12% Explosion KB Resist. 25 Knockback Resistance. Nothing moves you. Period.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
+    "description": "+16% Blast KB Resist | +8% Knockback Resist\nWeather surprise blasts.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:obsidian"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.explosion_knockback_resistance",
-          "value": 0.12,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_fort3b": {
-    "title": "Living Wall",
-    "description": "+1 Armor Toughness, +3% Damage Resist. 15 Knockback Resistance, +4 Max Health. A wall that hits back.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.explosion_knockback_resistance",
+          "value": 0.16,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Fortitude \u2022 Outer Mastery"
+  },
+  "r_s3_3b": {
+    "title": "Living Wall",
+    "description": "+1.5 Armor Toughness | +4% Damage Resist\nUniversal survivability.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:iron_block"
+        "item": "minecraft:diamond_chestplate"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.15,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -582,253 +664,155 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.03,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Fortitude \u2022 Outer Mastery"
   },
-  "r_scav1": {
+  "r_s4_1": {
     "title": "Scavenger",
-    "description": "+0.5 Luck. You find useful stuff where others see trash.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:raw_copper"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_scav2a": {
-    "title": "Lucky Break",
-    "description": "+0.25 Fortune. Good fortune follows you through the ruins.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+    "description": "+0.75 Luck\nBetter odds on every crate.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:emerald"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_scav2b": {
-    "title": "Fast Hands",
-    "description": "+6% Mining Speed. Grab and go. Efficient looting.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.75,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Scavenging"
+  },
+  "r_s4_2a": {
+    "title": "Lucky Break",
+    "description": "+0.4 Fortune\nExtra drops while mining.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:raw_gold"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Scavenging \u2022 Exclusive vs Fast Hands"
+  },
+  "r_s4_2b": {
+    "title": "Fast Hands",
+    "description": "+8% Mining Speed\nGather materials quicker.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:iron_pickaxe"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Scavenging \u2022 Exclusive vs Lucky Break"
   },
-  "r_scav3a": {
-    "title": "Treasure Nose",
-    "description": "+0.3 Block Reach. Rare loot gravitates toward you.",
+  "r_s4_3a": {
+    "title": "Long Reach",
+    "description": "+0.5 Block Reach\nBuild & loot safely from afar.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stick"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond"
-      }
-    },
+    "size": 1.15,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:player.block_interaction_range",
-          "value": 0.3,
+          "value": 0.5,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Scavenging \u2022 Outer Mastery"
   },
-  "r_scav3b": {
+  "r_s4_3b": {
     "title": "Strip Miner",
-    "description": "+0.3 Fortune, +6% XP Gain. Fast excavation, better yields.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
+    "description": "+0.4 Fortune | +8% XP Gain\nRich harvests and bonus XP.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:diamond_pickaxe"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.15,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:fortune",
-          "value": 0.3,
+          "value": 0.4,
           "operation": "addition"
         }
       },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:experience",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_end1": {
-    "title": "Determined",
-    "description": "+5% Stamina. 005 Movement Speed. Sheer willpower keeps you going.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:compass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_end2a": {
-    "title": "Marathon",
-    "description": "+1 Oxygen Bonus. 012 Movement Speed, +2 Max Health. Endless endurance.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_carrot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.oxygen_bonus",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_end2b": {
-    "title": "Resourceful",
-    "description": "+6% Use/Consume Speed. Make do with what you find. Everything is a weapon.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:flint"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "r_end3a": {
-    "title": "Apex Drifter",
-    "description": "+8% XP Gain. 01 Movement Speed. The ultimate survivor. Generalist mastery.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:totem_of_undying"
-      }
-    },
-    "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -838,29 +822,118 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Scavenging \u2022 Outer Mastery"
   },
-  "r_end3b": {
-    "title": "Jack of All",
-    "description": "-6% Repair Cost, +6% Stamina. A bit of everything. Master of survival.",
+  "r_s5_1": {
+    "title": "Determined",
+    "description": "+8% Stamina\nOutlast long treks.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Endurance"
+  },
+  "r_s5_2a": {
+    "title": "Deep Breath",
+    "description": "+1.5 Oxygen Bonus\nStay underwater longer.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:turtle_helmet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Endurance \u2022 Exclusive vs Field Rations"
+  },
+  "r_s5_2b": {
+    "title": "Field Rations",
+    "description": "+10% Consume Speed\nEat & drink faster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "farmersdelight:hamburger"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Endurance \u2022 Exclusive vs Deep Breath"
+  },
+  "r_s5_3a": {
+    "title": "Apex Drifter",
+    "description": "+10% XP Gain | +6% Stamina\nRapid all-around growth.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:nether_star"
-      }
-    },
+    "size": 1.15,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.06,
+          "attribute": "puffish_attributes:experience",
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -873,6 +946,44 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Endurance \u2022 Outer Mastery"
+  },
+  "r_s5_3b": {
+    "title": "Jack of All",
+    "description": "-10% Repair Cost | +8% Stamina\nKeep salvaged gear running.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Endurance \u2022 Outer Mastery"
   }
 }

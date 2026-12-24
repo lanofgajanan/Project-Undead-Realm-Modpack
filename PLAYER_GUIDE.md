@@ -262,7 +262,7 @@ You can only pick ONE class. Choose wisely.
 
 ---
 
-## Server Systems & Commands (v1.2.4 / Ballistics 1.2.1)
+## Server Systems & Commands (v1.2.5 / Ballistics 1.2.2)
 
 ### Supply Radio (Black Market Terminal)
 - **5 Channels** (`Sneak + Right-click` empty-handed to cycle channels 1–5):
@@ -337,3 +337,11 @@ You can only pick ONE class. Choose wisely.
 - **Gun buyback buffed:** pistols pay 18 Cash (2 stacks), shotguns/SMGs 20-24, rifles 24-30 (AK/M4 27-30), snipers 30, MGs 32, RPGs 36.
 - **No buy-then-resell profit:** a gun can never be sold for more than 90% of the cheapest possible (fully discounted) Supply Radio price. Cheap pistol buy prices were raised to match.
 - **Supply Drop guns:** guns whose sell value is a big share of the drop price are rare (or never) in drops.
+
+### Radial Skill Trees, 7 Supply Drops & Ammo Boxes (v1.2.5 / Ballistics 1.2.2)
+- **Radial Skill Trees (100% server-side):** All 8 class trees are now 43-node 6-spoke radial constellations (`28` pts, cross-spoke synergies & capstones), Drifter (`remnant`) is a refreshed 31-node wheel (`16` pts), and `Choose Class` is a hardened 9-node circular ring enforcing a single permanent class choice (no XP bar). Dead TaCZ ammo recovery/bonus procs were fixed, blank icons replaced, and XP farming exploits (PvP, Target Dummy, Silk Touch ores) removed.
+- **7 Orbital Supply Drops (`/supplydrop gui` or `/hq` Slot 13):**
+  - Safe (0 Spore): **Medic (7)**, **Ammo (8)**, **Construction (8)**, **Engineering (10)**, **Tactical (11)**, **Normal (15)**.
+  - High-Risk: **Super (25)** — spawns 10+ Spore mobs!
+  - Left-Click in the 27-slot Launcher GUI calls a drop at your location; Right-Click pre-fills custom `X Z` coordinates in chat.
+- **Tiered TaCZ Ammo Boxes:** Normal & Ammo drops guarantee a pre-loaded **Iron Ammo Box** (upgrading to **Gold** on modifier/roll), and Super drops guarantee a pre-loaded **Gold Ammo Box** (upgrading to **Diamond** on modifier/Blood Signal/roll).

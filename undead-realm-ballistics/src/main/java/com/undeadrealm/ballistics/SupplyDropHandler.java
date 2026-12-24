@@ -1,6 +1,7 @@
 package com.undeadrealm.ballistics;
 
 import com.tacz.guns.api.TimelessAPI;
+import com.tacz.guns.api.item.IAmmoBox;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.resource.index.CommonGunIndex;
 import net.minecraft.ChatFormatting;
@@ -27,6 +28,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -64,6 +66,89 @@ public final class SupplyDropHandler {
     private static final DustParticleOptions GREEN_FLARE = new DustParticleOptions(new Vector3f(0.15f, 1.0f, 0.25f), 2.4f);
     private static final DustParticleOptions SUPER_FLARE = new DustParticleOptions(new Vector3f(1.0f, 0.25f, 0.1f), 2.8f);
     private static final DustParticleOptions GOLD_FLARE = new DustParticleOptions(new Vector3f(1.0f, 0.85f, 0.15f), 2.4f);
+    private static final DustParticleOptions YELLOW_FLARE = new DustParticleOptions(new Vector3f(1.0f, 0.85f, 0.15f), 2.4f);
+    private static final DustParticleOptions MEDIC_FLARE = new DustParticleOptions(new Vector3f(1.0f, 0.30f, 0.48f), 2.4f);
+    private static final DustParticleOptions CONSTRUCTION_FLARE = new DustParticleOptions(new Vector3f(0.84f, 0.92f, 0.97f), 2.4f);
+    private static final DustParticleOptions ENGINEERING_FLARE = new DustParticleOptions(new Vector3f(1.0f, 0.55f, 0.10f), 2.4f);
+    private static final DustParticleOptions TACTICAL_FLARE = new DustParticleOptions(new Vector3f(0.15f, 0.90f, 1.0f), 2.4f);
+
+    public enum DropType {
+        MEDIC("medic", "MEDIC DROP", "\u00A7d", BossEvent.BossBarColor.PINK, false, MEDIC_FLARE,
+                "Medkits, golden apples, healing potions, water, rations & armor plates."),
+        AMMO("ammo", "AMMO DROP", "\u00A7e", BossEvent.BossBarColor.YELLOW, false, YELLOW_FLARE,
+                "Iron/Gold Ammo Box, 3 matching stacks + secondary caliber, gunpowder, grenades & ammo mod roll."),
+        CONSTRUCTION("construction", "CONSTRUCTION DROP", "\u00A7f", BossEvent.BossBarColor.WHITE, false, CONSTRUCTION_FLARE,
+                "Concrete, deepslate, treated wood, sandbags, barbed wire & SecurityCraft gear."),
+        ENGINEERING("engineering", "ENGINEERING DROP", "\u00A76", BossEvent.BossBarColor.YELLOW, false, ENGINEERING_FLARE,
+                "Create shafts/cogs/brass, IE steel/coils/components, TFMG plates & tools."),
+        TACTICAL("tactical", "TACTICAL DROP", "\u00A7b", BossEvent.BossBarColor.BLUE, false, TACTICAL_FLARE,
+                "Elite attachments, armor plates, smoke/frag grenades, claymores & backpack roll."),
+        NORMAL("normal", "NORMAL DROP", "\u00A7a", BossEvent.BossBarColor.GREEN, false, GREEN_FLARE,
+                "Loaded T2/T3 gun, Iron/Gold Ammo Box, ammo, meds, water + bonus gear."),
+        SUPER("super", "SUPER DROP", "\u00A76", BossEvent.BossBarColor.RED, true, SUPER_FLARE,
+                "T3/T4 primary, Gold/Diamond Ammo Box, rare ammo mod, heavy meds. Spore ambush!");
+
+        public final String id;
+        public final String displayName;
+        public final String color;
+        public final BossEvent.BossBarColor bossBarColor;
+        public final boolean sporeAmbush;
+        public final DustParticleOptions flare;
+        public final String summary;
+
+        DropType(String id, String displayName, String color, BossEvent.BossBarColor bossBarColor,
+                 boolean sporeAmbush, DustParticleOptions flare, String summary) {
+            this.id = id;
+            this.displayName = displayName;
+            this.color = color;
+            this.bossBarColor = bossBarColor;
+            this.sporeAmbush = sporeAmbush;
+            this.flare = flare;
+            this.summary = summary;
+        }
+
+        public int getCostStacks() {
+            return switch (this) {
+                case MEDIC -> BallisticsConfig.SUPPLY_DROP_MEDIC_COST_STACKS.get();
+                case AMMO -> BallisticsConfig.SUPPLY_DROP_AMMO_COST_STACKS.get();
+                case CONSTRUCTION -> BallisticsConfig.SUPPLY_DROP_CONSTRUCTION_COST_STACKS.get();
+                case ENGINEERING -> BallisticsConfig.SUPPLY_DROP_ENGINEERING_COST_STACKS.get();
+                case TACTICAL -> BallisticsConfig.SUPPLY_DROP_TACTICAL_COST_STACKS.get();
+                case NORMAL -> BallisticsConfig.SUPPLY_DROP_NORMAL_COST_STACKS.get();
+                case SUPER -> BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get();
+            };
+        }
+
+        public String getSummary() {
+            return summary;
+        }
+
+        public boolean isSporeAmbush() {
+            return sporeAmbush;
+        }
+
+        public DustParticleOptions getFlare() {
+            return flare;
+        }
+
+        public BossEvent.BossBarColor getBossBarColor() {
+            return bossBarColor;
+        }
+
+        public static DropType parse(String raw) {
+            if (raw == null) return null;
+            return switch (raw.toLowerCase(java.util.Locale.ROOT)) {
+                case "ammo", "munitions" -> AMMO;
+                case "medic", "med", "medical" -> MEDIC;
+                case "construction", "build", "fortify" -> CONSTRUCTION;
+                case "engineering", "eng", "tech", "industrial" -> ENGINEERING;
+                case "tactical", "tac", "gear", "recon" -> TACTICAL;
+                case "normal", "standard" -> NORMAL;
+                case "super", "elite" -> SUPER;
+                default -> null;
+            };
+        }
+    }
 
     private record GunSpec(String gunId, String ammoId, String fireMode, int magSize) {}
 
@@ -130,6 +215,10 @@ public final class SupplyDropHandler {
             "tacz:9mm", "tacz:45acp", "tacz:12g", "tacz:556x45", "tacz:762x39", "tacz:545x39"
     );
 
+    private static final List<String> AMMO_DROP_CALIBER_POOL = List.of(
+            "tacz:9mm", "tacz:45acp", "tacz:12g", "tacz:556x45", "tacz:762x39", "tacz:545x39", "tacz:308", "tacz:57x28"
+    );
+
     private static final List<String> SPORE_REGULAR_POOL = List.of(
             "spore:inf_human", "spore:inf_villager", "spore:inf_pillager",
             "spore:howler", "spore:braiomil", "spore:jagd", "spore:bloater", "spore:scavenger"
@@ -143,7 +232,7 @@ public final class SupplyDropHandler {
     private static final class PendingDrop {
         final UUID callerId;
         final String callerName;
-        final boolean isSuper;
+        final DropType dropType;
         final int targetX;
         final int targetZ;
         final int landingTick;
@@ -154,11 +243,11 @@ public final class SupplyDropHandler {
         final ServerBossEvent bossBar;
         boolean fiveSecWarned;
 
-        PendingDrop(UUID callerId, String callerName, boolean isSuper, int targetX, int targetZ,
+        PendingDrop(UUID callerId, String callerName, DropType dropType, int targetX, int targetZ,
                     int landingTick, int totalTicks, String preferredAmmoId, int paidCash, boolean adminFree) {
             this.callerId = callerId;
             this.callerName = callerName;
-            this.isSuper = isSuper;
+            this.dropType = dropType;
             this.targetX = targetX;
             this.targetZ = targetZ;
             this.landingTick = landingTick;
@@ -166,11 +255,11 @@ public final class SupplyDropHandler {
             this.preferredAmmoId = preferredAmmoId;
             this.paidCash = paidCash;
             this.adminFree = adminFree;
-            String title = (isSuper ? "\u00A76\u00A7l\u2708 SUPER DROP" : "\u00A7a\u00A7l\u2708 NORMAL DROP")
+            String title = dropType.color + "\u00A7l\u2708 " + dropType.displayName
                     + " \u00A7e@ (" + targetX + ", " + targetZ + ")";
             this.bossBar = new ServerBossEvent(
                     Component.literal(title),
-                    isSuper ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN,
+                    dropType.getBossBarColor(),
                     BossEvent.BossBarOverlay.NOTCHED_10
             );
         }
@@ -228,6 +317,10 @@ public final class SupplyDropHandler {
     // Public Command API
     // =========================================================================
     public static int requestDrop(ServerPlayer player, boolean isSuper, int targetX, int targetZ) {
+        return requestDrop(player, isSuper ? DropType.SUPER : DropType.NORMAL, targetX, targetZ);
+    }
+
+    public static int requestDrop(ServerPlayer player, DropType type, int targetX, int targetZ) {
         if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.ENABLE_SUPPLY_DROPS.get()) {
             player.displayClientMessage(Component.literal("\u00A7c[Supply Drop] Supply Drops are disabled in config."), false);
             return 0;
@@ -276,14 +369,12 @@ public final class SupplyDropHandler {
             return 0;
         }
 
-        int costStacks = isSuper
-                ? BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get()
-                : BallisticsConfig.SUPPLY_DROP_NORMAL_COST_STACKS.get();
+        int costStacks = type.getCostStacks();
         int costCash = costStacks * 9;
         if (!CommTowerHandler.tryDeductCash(player, costCash)) {
             player.displayClientMessage(Component.literal(
                     "\u00A7c[Supply Drop] Need \u00A7f" + costStacks + " Cash Stacks\u00A7c (" + costCash + " Cash) for a "
-                            + (isSuper ? "\u00A76SUPER" : "\u00A7aNORMAL") + "\u00A7c Supply Drop."
+                            + type.color + type.displayName + "\u00A7c."
             ), false);
             return 0;
         }
@@ -297,7 +388,7 @@ public final class SupplyDropHandler {
         PendingDrop drop = new PendingDrop(
                 player.getUUID(),
                 player.getGameProfile().getName(),
-                isSuper,
+                type,
                 targetX,
                 targetZ,
                 landingTick,
@@ -310,11 +401,10 @@ public final class SupplyDropHandler {
         lastDropMs.put(player.getUUID(), nowMs);
         syncDropBossBar(server, drop, totalTicks);
 
-        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.9f, isSuper ? 0.85f : 1.15f);
+        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.9f, type.isSporeAmbush() ? 0.85f : 1.15f);
 
-        String tierLabel = isSuper
-                ? "\u00A76\u00A7lSUPER SUPPLY DROP \u00A7c(SPORE AMBUSH EXPECTED!)"
-                : "\u00A7a\u00A7lNORMAL SUPPLY DROP \u00A77(Safe — no Spore mobs)";
+        String tierLabel = type.color + "\u00A7l" + type.displayName
+                + (type.isSporeAmbush() ? " \u00A7c(SPORE AMBUSH EXPECTED!)" : " \u00A77(Safe — no Spore mobs)");
         server.getPlayerList().broadcastSystemMessage(Component.literal(
                 "\u00A78[\u00A76\u2708 AIRDROP INBOUND\u00A78] " + tierLabel
                         + " \u00A77called by \u00A7f" + drop.callerName
@@ -325,6 +415,10 @@ public final class SupplyDropHandler {
     }
 
     public static int adminSpawnDrop(MinecraftServer server, ServerPlayer callerOrNull, boolean isSuper, int targetX, int targetZ) {
+        return adminSpawnDrop(server, callerOrNull, isSuper ? DropType.SUPER : DropType.NORMAL, targetX, targetZ);
+    }
+
+    public static int adminSpawnDrop(MinecraftServer server, ServerPlayer callerOrNull, DropType type, int targetX, int targetZ) {
         if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.ENABLE_SUPPLY_DROPS.get()) {
             if (callerOrNull != null) {
                 callerOrNull.displayClientMessage(Component.literal("\u00A7c[Supply Drop] Supply Drops are disabled in config."), false);
@@ -347,14 +441,13 @@ public final class SupplyDropHandler {
         int landingTick = server.getTickCount() + totalTicks;
 
         PendingDrop drop = new PendingDrop(
-                callerId, callerName, isSuper, targetX, targetZ, landingTick, totalTicks, preferredAmmo, 0, true
+                callerId, callerName, type, targetX, targetZ, landingTick, totalTicks, preferredAmmo, 0, true
         );
         pendingDrops.add(drop);
         syncDropBossBar(server, drop, totalTicks);
 
-        String tierLabel = isSuper
-                ? "\u00A76\u00A7lSUPER SUPPLY DROP \u00A7c(SPORE AMBUSH EXPECTED!)"
-                : "\u00A7a\u00A7lNORMAL SUPPLY DROP \u00A77(Safe — no Spore mobs)";
+        String tierLabel = type.color + "\u00A7l" + type.displayName
+                + (type.isSporeAmbush() ? " \u00A7c(SPORE AMBUSH EXPECTED!)" : " \u00A77(Safe — no Spore mobs)");
         server.getPlayerList().broadcastSystemMessage(Component.literal(
                 "\u00A78[\u00A76\u2708 AIRDROP INBOUND\u00A78] " + tierLabel
                         + " \u00A77dispatched by \u00A7f" + callerName
@@ -365,19 +458,19 @@ public final class SupplyDropHandler {
     }
 
     public static String formatHelp(ServerPlayer playerOrNull) {
-        int norm = BallisticsConfig.SUPPLY_DROP_NORMAL_COST_STACKS.get();
-        int sup = BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get();
         int maxDist = BallisticsConfig.SUPPLY_DROP_MAX_DISTANCE.get();
         int mobCount = BallisticsConfig.SUPPLY_DROP_SUPER_MOB_COUNT.get();
 
         StringBuilder sb = new StringBuilder();
         sb.append("\u00A76\u00A7l\u2708 [ORBITAL SUPPLY DROPS]\n");
-        sb.append("\u00A7a  Normal Drop \u00A77(\u00A7f").append(norm).append(" Cash Stacks\u00A77): ")
-                .append("Guaranteed loaded T2/T3 gun, ammo, meds & water + chance-based bonus gear & random drop modifier. \u00A7aNO Spore mobs.\n");
-        sb.append("\u00A76  Super Drop \u00A77(\u00A7f").append(sup).append(" Cash Stacks\u00A77): ")
-                .append("Guaranteed T3/T4 primary, ammo, rare ammo mod, meds & plates + chance-based secondary/C4/steel/fuel & random drop modifier. ")
-                .append("\u00A7cSpawns ").append(mobCount).append("+ Spore mobs!\n");
-        sb.append("\u00A77  Usage: \u00A7e/supplydrop normal [x z] \u00A77| \u00A7e/supplydrop super [x z] \u00A77| \u00A7e/supplydrop status\n");
+        for (DropType t : DropType.values()) {
+            sb.append(t.color).append("  ").append(t.displayName)
+                    .append(" \u00A77(\u00A7f").append(t.getCostStacks()).append(" Cash Stacks\u00A77): ")
+                    .append(t.getSummary())
+                    .append(t.isSporeAmbush() ? " \u00A7c(" + mobCount + "+ Spore!)" : " \u00A7a(Safe)")
+                    .append("\n");
+        }
+        sb.append("\u00A77  Usage: \u00A7e/supplydrop <type> [x z] \u00A77| \u00A7e/supplydrop gui \u00A77| \u00A7e/supplydrop status\n");
         sb.append("\u00A78  (Alias: /drop \u2022 Overworld only \u2022 Max distance: ").append(maxDist).append("m)");
         if (playerOrNull != null) {
             long rem = getCooldownRemainingSeconds(playerOrNull.getUUID());
@@ -389,8 +482,6 @@ public final class SupplyDropHandler {
     }
 
     public static Component buildHelpPanel(ServerPlayer playerOrNull) {
-        int norm = BallisticsConfig.SUPPLY_DROP_NORMAL_COST_STACKS.get();
-        int sup = BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get();
         int maxDist = BallisticsConfig.SUPPLY_DROP_MAX_DISTANCE.get();
         int mobCount = BallisticsConfig.SUPPLY_DROP_SUPER_MOB_COUNT.get();
         int px = playerOrNull != null ? playerOrNull.getBlockX() : 0;
@@ -399,17 +490,19 @@ public final class SupplyDropHandler {
 
         MutableComponent m = TacticalUi.header("\u00A76", "\u2708", "ORBITAL SUPPLY DROPS",
                 cd > 0 ? "\u00A7eCD " + formatSeconds(cd) : "\u00A7aREADY");
-        m.append(TacticalUi.line("\u00A7a\u25CF Normal \u00A77(\u00A7f" + norm + " Stacks\u00A77): Loaded T2/T3 gun, ammo, meds, water + bonus rolls. \u00A7aSafe (0 Spore)."));
-        m.append(TacticalUi.line("\u00A76\u25CF Super \u00A77(\u00A7f" + sup + " Stacks\u00A77): T3/T4 primary, rare ammo mod, heavy meds + bonus rolls. \u00A7c" + mobCount + "+ Spore!"));
+        for (DropType t : DropType.values()) {
+            String risk = t.isSporeAmbush() ? " \u00A7c" + mobCount + "+ Spore!" : " \u00A7a(Safe)";
+            m.append(TacticalUi.line(t.color + "\u25CF " + t.id + " \u00A77(\u00A7f" + t.getCostStacks() + " Stacks\u00A77): " + t.getSummary() + risk));
+        }
         m.append(TacticalUi.line("\u00A78Overworld only \u2022 Max " + maxDist + "m \u2022 6 Random Drop Modifiers \u2022 Auto-refund if blocked"));
         m.append(TacticalUi.actionBar(
-                TacticalUi.suggestBtn("\uD83D\uDCE6 Normal @ Here", ChatFormatting.GREEN, "/supplydrop normal " + px + " " + pz, "Pre-fills command for your position (" + norm + " Cash Stacks)"),
-                TacticalUi.suggestBtn("\uD83D\uDCCD Normal (X Z)", ChatFormatting.GREEN, "/supplydrop normal ", "Enter custom X Z coordinates"),
-                TacticalUi.suggestBtn("\uD83D\uDD25 Super @ Here", ChatFormatting.GOLD, "/supplydrop super " + px + " " + pz, "Pre-fills Super Drop here (" + sup + " Cash Stacks — Spore ambush!)")
+                TacticalUi.runBtn("\uD83D\uDDA5 Open Launcher GUI", ChatFormatting.GOLD, "/supplydrop gui", "Open the 27-slot Orbital Drop Launcher GUI"),
+                TacticalUi.suggestBtn("\uD83D\uDCE6 Ammo @ Here", ChatFormatting.YELLOW, "/supplydrop ammo " + px + " " + pz, "Call Ammo Drop at your position (" + DropType.AMMO.getCostStacks() + " Stacks)"),
+                TacticalUi.suggestBtn("\u2695 Medic @ Here", ChatFormatting.LIGHT_PURPLE, "/supplydrop medic " + px + " " + pz, "Call Medic Drop at your position (" + DropType.MEDIC.getCostStacks() + " Stacks)")
         ));
         m.append(Component.literal("\n"));
         m.append(TacticalUi.actionBar(
-                TacticalUi.suggestBtn("\uD83D\uDCCD Super (X Z)", ChatFormatting.GOLD, "/supplydrop super ", "Pick open coords away from your base!"),
+                TacticalUi.suggestBtn("\uD83D\uDCCD Custom Coords", ChatFormatting.GREEN, "/supplydrop ", "Choose type and custom X Z coordinates"),
                 TacticalUi.runBtn("\u23F1 Status", ChatFormatting.AQUA, "/supplydrop status", "Check inbound drops & cooldown"),
                 TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI")
         ));
@@ -425,7 +518,7 @@ public final class SupplyDropHandler {
         } else {
             int curTick = playerOrNull != null ? playerOrNull.serverLevel().getServer().getTickCount() : -1;
             for (PendingDrop d : pendingDrops) {
-                String tier = d.isSuper ? "\u00A76SUPER" : "\u00A7aNORMAL";
+                String tier = d.dropType.color + d.dropType.displayName;
                 String eta = curTick >= 0 ? Math.max(0, (d.landingTick - curTick + 19) / 20) + "s" : "inbound";
                 m.append(TacticalUi.line("\u2022 " + tier + " \u00A77@ \u00A7e(" + d.targetX + ", " + d.targetZ + ") \u00A78| \u00A77By: \u00A7f" + d.callerName + " \u00A78| \u00A77ETA: \u00A7f" + eta));
             }
@@ -436,7 +529,7 @@ public final class SupplyDropHandler {
         }
         m.append(TacticalUi.actionBar(
                 TacticalUi.runBtn("\u21BB Refresh", ChatFormatting.AQUA, "/supplydrop status", "Refresh inbound status"),
-                TacticalUi.runBtn("\u2708 Drop Menu", ChatFormatting.GOLD, "/supplydrop", "Open drop launcher panel"),
+                TacticalUi.runBtn("\uD83D\uDDA5 Launcher GUI", ChatFormatting.GOLD, "/supplydrop gui", "Open Orbital Drop Launcher GUI"),
                 TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI")
         ));
         m.append(TacticalUi.footer());
@@ -450,7 +543,7 @@ public final class SupplyDropHandler {
     private static void syncDropBossBar(MinecraftServer server, PendingDrop drop, int remainingTicks) {
         float progress = Math.max(0.0f, Math.min(1.0f, (float) remainingTicks / (float) drop.totalTicks));
         int etaSec = Math.max(0, (remainingTicks + 19) / 20);
-        String label = (drop.isSuper ? "\u00A76\u00A7l\u2708 SUPER DROP" : "\u00A7a\u00A7l\u2708 NORMAL DROP")
+        String label = drop.dropType.color + "\u00A7l\u2708 " + drop.dropType.displayName
                 + " \u00A7e@ (" + drop.targetX + ", " + drop.targetZ + ") \u00A77\u2014 ETA \u00A7f" + etaSec + "s";
         drop.bossBar.setName(Component.literal(label));
         drop.bossBar.setProgress(progress);
@@ -476,7 +569,7 @@ public final class SupplyDropHandler {
             int curTick = playerOrNull != null ? playerOrNull.serverLevel().getServer().getTickCount() : -1;
             sb.append("\u00A77  Inbound (\u00A7f").append(pendingDrops.size()).append("/").append(BallisticsConfig.SUPPLY_DROP_MAX_PENDING.get()).append("\u00A77):");
             for (PendingDrop d : pendingDrops) {
-                String tier = d.isSuper ? "\u00A76SUPER" : "\u00A7aNORMAL";
+                String tier = d.dropType.color + d.dropType.displayName;
                 String eta = curTick >= 0 ? Math.max(0, (d.landingTick - curTick + 19) / 20) + "s" : "inbound";
                 sb.append("\n\u00A77    \u2022 ").append(tier).append(" \u00A77@ \u00A7e(").append(d.targetX).append(", ").append(d.targetZ)
                         .append(") \u00A78| \u00A77By: \u00A7f").append(d.callerName).append(" \u00A78| \u00A77ETA: \u00A7f").append(eta);
@@ -517,7 +610,7 @@ public final class SupplyDropHandler {
 
             if (remaining <= 100 && !drop.fiveSecWarned) {
                 drop.fiveSecWarned = true;
-                String tier = drop.isSuper ? "\u00A76SUPER" : "\u00A7aNORMAL";
+                String tier = drop.dropType.color + drop.dropType.displayName;
                 server.getPlayerList().broadcastSystemMessage(Component.literal(
                         "\u00A78[\u00A76\u2708 AIRDROP\u00A78] " + tier + " \u00A77touching down in \u00A7e5 seconds \u00A77@ \u00A7e("
                                 + drop.targetX + ", " + drop.targetZ + ")\u00A77!"
@@ -529,7 +622,7 @@ public final class SupplyDropHandler {
                 if (overworld.isLoaded(checkPos)) {
                     int sy = overworld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, drop.targetX, drop.targetZ);
                     if (sy <= overworld.getMinBuildHeight()) sy = 64;
-                    DustParticleOptions flare = drop.isSuper ? SUPER_FLARE : GREEN_FLARE;
+                    DustParticleOptions flare = drop.dropType.getFlare();
                     for (int h = 0; h < 20; h += 2) {
                         overworld.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
                                 drop.targetX + 0.5, sy + 1.0 + h, drop.targetZ + 0.5,
@@ -587,19 +680,24 @@ public final class SupplyDropHandler {
             return;
         }
 
+        DropType type = drop.dropType;
         DropModifier modifier = rollModifier();
-        boolean bloodSignal = drop.isSuper && BallisticsConfig.SUPPLY_DROP_ENABLE_MODIFIERS.get() && RNG.nextDouble() < 0.25;
+        boolean bloodSignal = (type == DropType.SUPER) && BallisticsConfig.SUPPLY_DROP_ENABLE_MODIFIERS.get() && RNG.nextDouble() < 0.25;
 
         ItemStack nameStack = new ItemStack(Items.BARREL);
-        String baseName = drop.isSuper ? "\u00A76\u00A7lSUPER DROP" : "\u00A7a\u00A7lNormal Drop";
+        String baseName = type.color + "\u00A7l" + type.displayName;
         String modTag = modifier != DropModifier.STANDARD ? " " + modifier.color + "[" + modifier.label + "]" : "";
         nameStack.set(DataComponents.CUSTOM_NAME, Component.literal(baseName + modTag));
         barrel.applyComponentsFromItemStack(nameStack);
 
-        if (drop.isSuper) {
-            populateSuperLoot(barrel, modifier, bloodSignal);
-        } else {
-            populateNormalLoot(barrel, drop.preferredAmmoId, modifier);
+        switch (type) {
+            case AMMO -> populateAmmoLoot(barrel, drop.preferredAmmoId, modifier);
+            case MEDIC -> populateMedicLoot(barrel, modifier);
+            case CONSTRUCTION -> populateConstructionLoot(barrel, modifier);
+            case ENGINEERING -> populateEngineeringLoot(barrel, modifier);
+            case TACTICAL -> populateTacticalLoot(barrel, drop.preferredAmmoId, modifier);
+            case NORMAL -> populateNormalLoot(barrel, drop.preferredAmmoId, modifier);
+            case SUPER -> populateSuperLoot(barrel, modifier, bloodSignal);
         }
         barrel.setChanged();
 
@@ -610,33 +708,34 @@ public final class SupplyDropHandler {
         overworld.sendParticles(ParticleTypes.EXPLOSION_EMITTER, cx, cy, cz, 1, 0.0, 0.0, 0.0, 0.0);
         overworld.sendParticles(ParticleTypes.FIREWORK, cx, cy + 1.0, cz, 25, 0.8, 1.2, 0.8, 0.15);
         overworld.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, cx, cy + 1.5, cz, 18, 0.6, 1.5, 0.6, 0.04);
+        DustParticleOptions landingFlare = (type == DropType.SUPER) ? GOLD_FLARE : type.getFlare();
         for (int h = 1; h <= 16; h += 2) {
-            overworld.sendParticles(drop.isSuper ? GOLD_FLARE : GREEN_FLARE, cx, cy + h, cz, 3, 0.2, 0.3, 0.2, 0.0);
+            overworld.sendParticles(landingFlare, cx, cy + h, cz, 3, 0.2, 0.3, 0.2, 0.0);
         }
         overworld.playSound(null, dropPos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.4f, 0.9f);
-        overworld.playSound(null, dropPos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.2f, drop.isSuper ? 0.85f : 1.25f);
+        overworld.playSound(null, dropPos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.2f, type.isSporeAmbush() ? 0.85f : 1.25f);
 
         String coords = "(" + dropPos.getX() + ", " + dropPos.getY() + ", " + dropPos.getZ() + ")";
         String modAnnouncement = " \u00A78| " + modifier.color + "Modifier: " + modifier.label
                 + (bloodSignal ? " \u00A74+ Blood Signal (+4 elites, +15% bonus loot)" : "");
-        String titleHead = drop.isSuper ? "\u00A76\u00A7l\u2708 SUPER DROP LANDED" : "\u00A7a\u00A7l\u2708 SUPPLY DROP LANDED";
+        String titleHead = type.color + "\u00A7l\u2708 " + type.displayName + " LANDED";
         String titleSub = modifier.color + modifier.label + " \u00A78\u2022 \u00A7f" + coords;
         for (ServerPlayer sp : overworld.players()) {
             if (sp.distanceToSqr(cx, cy, cz) <= 120.0 * 120.0) {
                 TacticalUi.sendTitle(sp, titleHead, titleSub, 8, 45, 12);
             }
         }
-        if (drop.isSuper) {
+        if (type.isSporeAmbush()) {
             int spawned = spawnSuperSporeAmbush(overworld, dropPos, bloodSignal ? 4 : 0);
             overworld.playSound(null, dropPos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.8f, 0.9f);
             server.getPlayerList().broadcastSystemMessage(Component.literal(
-                    "\u00A76\u00A7l\u2708 [SUPER SUPPLY DROP LANDED] \u00A7f" + coords
+                    type.color + "\u00A7l\u2708 [" + type.displayName + " LANDED] \u00A7f" + coords
                             + modAnnouncement
                             + " \u00A78\u2022 \u00A7c" + spawned + " Spore hostiles closing in!"
             ), false);
         } else {
             server.getPlayerList().broadcastSystemMessage(Component.literal(
-                    "\u00A7a\u00A7l\u2708 [NORMAL SUPPLY DROP LANDED] \u00A7f" + coords
+                    type.color + "\u00A7l\u2708 [" + type.displayName + " LANDED] \u00A7f" + coords
                             + modAnnouncement
                             + " \u00A78\u2022 \u00A77Area clear (no Spore mobs)."
             ), false);
@@ -691,6 +790,8 @@ public final class SupplyDropHandler {
         // Guaranteed core (100%)
         GunSpec gun = pickGunSafe(NORMAL_GUNS, BallisticsConfig.SUPPLY_DROP_NORMAL_COST_STACKS.get() * 9);
         slot = put(barrel, slot, TieredLootModifier.createLoadedGun(gun.gunId(), gun.fireMode(), gun.magSize()));
+        int normBoxLevel = (mod == DropModifier.ARMORY_SURPLUS || mod == DropModifier.SPEC_OPS_JACKPOT || roll(0.30, delta)) ? 1 : 0;
+        slot = put(barrel, slot, createAmmoBox(normBoxLevel, gun.ammoId(), (int) Math.round(48 * ammoMult)));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(gun.ammoId(), (int) Math.round(24 * ammoMult)));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(gun.ammoId(), (int) Math.round(20 * ammoMult)));
         int baseMeds = (mod == DropModifier.FIELD_HOSPITAL) ? 6 : 3;
@@ -749,6 +850,8 @@ public final class SupplyDropHandler {
         // Guaranteed core (100%)
         GunSpec primary = pickGunSafe(SUPER_PRIMARY_GUNS, BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get() * 9);
         slot = put(barrel, slot, TieredLootModifier.createLoadedGun(primary.gunId(), primary.fireMode(), primary.magSize()));
+        int superBoxLevel = (mod == DropModifier.ARMORY_SURPLUS || mod == DropModifier.SPEC_OPS_JACKPOT || bloodSignal || roll(0.45, delta)) ? 2 : 1;
+        slot = put(barrel, slot, createAmmoBox(superBoxLevel, primary.ammoId(), (int) Math.round(96 * ammoMult)));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(primary.ammoId(), (int) Math.round(32 * ammoMult)));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(primary.ammoId(), (int) Math.round(24 * ammoMult)));
 
@@ -815,6 +918,278 @@ public final class SupplyDropHandler {
         return slot;
     }
 
+    private static int populateAmmoLoot(BarrelBlockEntity barrel, String preferredAmmoId, DropModifier mod) {
+        int slot = 0;
+        double delta = mod.chanceDelta;
+        double ammoMult = (mod == DropModifier.ARMORY_SURPLUS) ? 1.5 : 1.0;
+
+        // Guaranteed core: Iron/Gold Ammo Box + 3 stacks of preferred (or 3 distinct pool calibers), secondary caliber, gunpowder, grenades
+        String boxAmmoId;
+        if (preferredAmmoId != null && !preferredAmmoId.isBlank()) {
+            boxAmmoId = preferredAmmoId;
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(preferredAmmoId, (int) Math.round(32 * ammoMult)));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(preferredAmmoId, (int) Math.round(28 * ammoMult)));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(preferredAmmoId, (int) Math.round(24 * ammoMult)));
+            String sec = AMMO_DROP_CALIBER_POOL.get(RNG.nextInt(AMMO_DROP_CALIBER_POOL.size()));
+            if (sec.equals(preferredAmmoId)) {
+                sec = AMMO_DROP_CALIBER_POOL.get((AMMO_DROP_CALIBER_POOL.indexOf(sec) + 1) % AMMO_DROP_CALIBER_POOL.size());
+            }
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(sec, (int) Math.round(randBetween(24, 32) * ammoMult)));
+        } else {
+            List<String> pool = new ArrayList<>(AMMO_DROP_CALIBER_POOL);
+            java.util.Collections.shuffle(pool, RNG);
+            boxAmmoId = pool.get(0);
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(pool.get(0), (int) Math.round(32 * ammoMult)));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(pool.get(1), (int) Math.round(28 * ammoMult)));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(pool.get(2), (int) Math.round(24 * ammoMult)));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(pool.get(3), (int) Math.round(randBetween(24, 32) * ammoMult)));
+        }
+        int ammoDropBoxLevel = (mod == DropModifier.ARMORY_SURPLUS || mod == DropModifier.SPEC_OPS_JACKPOT || roll(0.30, delta)) ? 1 : 0;
+        slot = put(barrel, slot, createAmmoBox(ammoDropBoxLevel, boxAmmoId, (int) Math.round(60 * ammoMult)));
+        slot = put(barrel, slot, new ItemStack(Items.GUNPOWDER, 24));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:hand_grenade", 2));
+
+        // Rare & bonus rolls
+        if (mod == DropModifier.SPEC_OPS_JACKPOT || roll(0.30, delta)) {
+            String ammoMod = SUPER_AMMO_MODS.get(RNG.nextInt(SUPER_AMMO_MODS.size()));
+            slot = put(barrel, slot, TieredLootModifier.createAttachment(ammoMod));
+        }
+        if (mod == DropModifier.ORDNANCE_CACHE) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:c4_bomb", 1));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:hand_grenade", 2));
+        }
+        if (roll(0.75, delta)) {
+            String bonusAmmo = (preferredAmmoId != null && !preferredAmmoId.isBlank())
+                    ? preferredAmmoId
+                    : FALLBACK_AMMO.get(RNG.nextInt(FALLBACK_AMMO.size()));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(bonusAmmo, (int) Math.round(randBetween(24, 36) * ammoMult)));
+        }
+        if (roll(0.65, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:m18_smoke_grenade", randBetween(1, 2)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:rgo_grenade", randBetween(1, 2)));
+        }
+        if (mod == DropModifier.ARMORY_SURPLUS || roll(0.60, delta)) {
+            String att = NORMAL_ATTACHMENTS.get(RNG.nextInt(NORMAL_ATTACHMENTS.size()));
+            slot = put(barrel, slot, TieredLootModifier.createAttachment(att));
+        }
+        if (roll(0.45, delta)) {
+            if (RNG.nextBoolean()) {
+                slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:claymore_mine", 1));
+            } else {
+                slot = put(barrel, slot, new ItemStack(Items.TNT, 2));
+            }
+        }
+        return slot;
+    }
+
+    private static int populateMedicLoot(BarrelBlockEntity barrel, DropModifier mod) {
+        int slot = 0;
+        double delta = mod.chanceDelta;
+        boolean hospital = (mod == DropModifier.FIELD_HOSPITAL);
+
+        // Guaranteed core (arbitrage-free: zero tradeable gems/metals)
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:medical_kit", hospital ? 10 : 6));
+        slot = put(barrel, slot, new ItemStack(Items.GOLDEN_APPLE, hospital ? 8 : 4));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("toughasnails:purified_water_bottle", 4));
+        ItemStack strongHeal = PotionContents.createItemStack(Items.SPLASH_POTION, Potions.STRONG_HEALING);
+        slot = put(barrel, slot, strongHeal.copy());
+        slot = put(barrel, slot, strongHeal.copy());
+        if (hospital) {
+            slot = put(barrel, slot, strongHeal.copy());
+            slot = put(barrel, slot, strongHeal.copy());
+        }
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("farmersdelight:steak_and_potatoes", 8));
+
+        // Rare & bonus rolls
+        if (mod == DropModifier.SPEC_OPS_JACKPOT || roll(0.25, delta)) {
+            slot = put(barrel, slot, new ItemStack(RNG.nextBoolean() ? Items.ENCHANTED_GOLDEN_APPLE : Items.TOTEM_OF_UNDYING, 1));
+        }
+        if (roll(0.80, delta)) {
+            String meal = RNG.nextBoolean() ? "farmersdelight:beef_stew" : "farmersdelight:hamburger";
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(meal, randBetween(6, 10)));
+        }
+        if (roll(0.70, delta)) {
+            ItemStack regen = PotionContents.createItemStack(Items.POTION, Potions.LONG_REGENERATION);
+            slot = put(barrel, slot, regen.copy());
+            slot = put(barrel, slot, regen);
+            slot = put(barrel, slot, new ItemStack(Items.MILK_BUCKET, 1));
+        }
+        if (roll(0.65, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:armor_plate", randBetween(2, 3)));
+        }
+        if (roll(0.55, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("toughasnails:iron_purified_water_canteen", 1));
+        }
+        if (roll(0.45, delta)) {
+            slot = put(barrel, slot, new ItemStack(Items.GOLDEN_APPLE, randBetween(2, 4)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:medical_kit", randBetween(2, 3)));
+        }
+        return slot;
+    }
+
+    private static int populateConstructionLoot(BarrelBlockEntity barrel, DropModifier mod) {
+        int slot = 0;
+        double delta = mod.chanceDelta;
+
+        // Guaranteed fortification core (7 slots)
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:concrete", 64));
+        slot = put(barrel, slot, new ItemStack(Items.DEEPSLATE_BRICKS, 64));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:treated_wood_horizontal", 32));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:sandbag", 24));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:barbed_wire", 16));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:steel_scaffolding_standard", 16));
+        slot = put(barrel, slot, new ItemStack(Items.TORCH, 32));
+
+        // Key security / fortification bonus rolls first (max total <= 22 slots)
+        if (mod == DropModifier.ORDNANCE_CACHE) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:claymore_mine", 4));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:barbed_wire", 16));
+        }
+        if (roll(0.50, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:keypad", 2));
+            String reinforcer = (mod == DropModifier.ARMORY_SURPLUS || mod == DropModifier.SPEC_OPS_JACKPOT)
+                    ? "securitycraft:universal_block_reinforcer_lvl2"
+                    : "securitycraft:universal_block_reinforcer_lvl1";
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(reinforcer, 1));
+        }
+        if (roll(0.80, delta)) {
+            if (RNG.nextBoolean()) {
+                slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:reinforced_stone_bricks", randBetween(32, 64)));
+            } else {
+                slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:reinforced_deepslate", 32));
+            }
+        }
+        if (roll(0.70, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:steel_fence", randBetween(16, 32)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:reinforced_iron_bars", 16));
+        }
+        if (roll(0.65, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("tfmg:rebar", randBetween(16, 32)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(RNG.nextBoolean() ? "tfmg:concrete" : "tfmg:asphalt", 32));
+        }
+        if (roll(0.60, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:reinforced_glass_pane", randBetween(16, 32)));
+            slot = put(barrel, slot, new ItemStack(Items.LANTERN, 8));
+        }
+        if (roll(0.45, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:razor_wire", randBetween(8, 16)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:mine", randBetween(2, 3)));
+        }
+        if (roll(0.35, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:laser_block", 1));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:security_camera", 1));
+        }
+        return slot;
+    }
+
+    private static int populateEngineeringLoot(BarrelBlockEntity barrel, DropModifier mod) {
+        int slot = 0;
+        double delta = mod.chanceDelta;
+
+        // Guaranteed Create + IE industrial core (9 slots)
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:andesite_alloy", 16));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:shaft", 16));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:cogwheel", 8));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:large_cogwheel", 4));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:ingot_steel", 12));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:wirecoil_copper", 8));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:belt_connector", 8));
+        slot = put(barrel, slot, new ItemStack(Items.REDSTONE, 16));
+        slot = put(barrel, slot, new ItemStack(Items.IRON_INGOT, 12));
+
+        // Rare & high-value industrial components placed early so nothing clips past slot 27 (max 24 slots total)
+        if (mod == DropModifier.ARMORY_SURPLUS || roll(0.45, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:precision_mechanism", randBetween(2, 3)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("tfmg:circuit_board", 2));
+        }
+        if (mod == DropModifier.SPEC_OPS_JACKPOT || roll(0.30, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("tfmg:electric_motor", 1));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(RNG.nextBoolean() ? "create:wrench" : "immersiveengineering:hammer", 1));
+        }
+        if (roll(0.75, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:brass_ingot", randBetween(8, 12)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(RNG.nextBoolean() ? "create:brass_sheet" : "create:iron_sheet", randBetween(6, 10)));
+        }
+        if (roll(0.70, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(
+                    RNG.nextBoolean() ? "immersiveengineering:component_iron" : "immersiveengineering:component_steel",
+                    randBetween(6, 10)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:plate_steel", 6));
+        }
+        if (roll(0.65, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("create:electron_tube", randBetween(4, 6)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(
+                    RNG.nextBoolean() ? "create:andesite_funnel" : "create:brass_funnel",
+                    randBetween(2, 4)));
+        }
+        if (roll(0.60, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("tfmg:heavy_plate", randBetween(4, 8)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(
+                    RNG.nextBoolean() ? "tfmg:plastic_sheet" : "tfmg:copper_wire",
+                    randBetween(6, 10)));
+        }
+        if (roll(0.55, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("immersiveengineering:connector_lv", 4));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem(
+                    RNG.nextBoolean() ? "immersiveengineering:capacitor_lv" : "immersiveengineering:wirecoil_electrum",
+                    2));
+        }
+        if (roll(0.50, delta)) {
+            // Max 1 diesel bucket (sells for 18 Cash vs 90 Cash drop cost — zero arbitrage)
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("tfmg:diesel_bucket", 1));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("tfmg:coal_coke", 16));
+        }
+        return slot;
+    }
+
+    private static int populateTacticalLoot(BarrelBlockEntity barrel, String preferredAmmoId, DropModifier mod) {
+        int slot = 0;
+        double delta = mod.chanceDelta;
+
+        // Guaranteed core (6 slots)
+        slot = put(barrel, slot, TieredLootModifier.createAttachment(NORMAL_ATTACHMENTS.get(RNG.nextInt(NORMAL_ATTACHMENTS.size()))));
+        slot = put(barrel, slot, TieredLootModifier.createAttachment(NORMAL_ATTACHMENTS.get(RNG.nextInt(NORMAL_ATTACHMENTS.size()))));
+        slot = put(barrel, slot, TieredLootModifier.createAttachment(SUPER_ELITE_ATTACHMENTS.get(RNG.nextInt(SUPER_ELITE_ATTACHMENTS.size()))));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:armor_plate", 4));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:m18_smoke_grenade", 2));
+        slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:hand_grenade", 2));
+
+        // High-value & utility rolls (max <= 19 slots)
+        if (mod == DropModifier.SPEC_OPS_JACKPOT || roll(0.60, delta)) {
+            slot = put(barrel, slot, TieredLootModifier.createAttachment(SUPER_AMMO_MODS.get(RNG.nextInt(SUPER_AMMO_MODS.size()))));
+        }
+        if (roll(0.75, delta)) {
+            String ammoId = (preferredAmmoId != null && !preferredAmmoId.isBlank())
+                    ? preferredAmmoId
+                    : FALLBACK_AMMO.get(RNG.nextInt(FALLBACK_AMMO.size()));
+            slot = put(barrel, slot, TieredLootModifier.createAmmo(ammoId, randBetween(24, 32)));
+        }
+        if (roll(0.65, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:medical_kit", randBetween(2, 3)));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("toughasnails:purified_water_bottle", 3));
+        }
+        if (roll(0.55, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:claymore_mine", 2));
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:security_camera", 1));
+        }
+        if (mod == DropModifier.ORDNANCE_CACHE || roll(0.45, delta)) {
+            if (RNG.nextBoolean()) {
+                slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("superbwarfare:c4_bomb", 1));
+            } else {
+                slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("securitycraft:bouncing_betty", 2));
+            }
+        }
+        if (roll(0.40, delta)) {
+            slot = put(barrel, slot, new ItemStack(Items.ENDER_PEARL, randBetween(4, 8)));
+            slot = put(barrel, slot, new ItemStack(Items.SPYGLASS, 1));
+            slot = put(barrel, slot, new ItemStack(Items.COMPASS, 1));
+        }
+        if (roll(0.30, delta)) {
+            slot = put(barrel, slot, CommunityGoalHandler.getOptionalItem("sophisticatedbackpacks:backpack", 1));
+        }
+        return slot;
+    }
+
     /**
      * Anti-exploit: guns whose Supply Radio buyback value is a large share of the drop's price are
      * rare (weight 0.1 at >=25% of cost) and never spawn at >=100% of cost (unless nothing else exists).
@@ -843,6 +1218,23 @@ public final class SupplyDropHandler {
             if (r < 0.0) return pool.get(i);
         }
         return pool.get(pool.size() - 1);
+    }
+
+    private static ItemStack createAmmoBox(int level, String ammoId, int ammoCount) {
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tacz:ammo_box"));
+        if (item == Items.AIR) return ItemStack.EMPTY;
+        ItemStack box = new ItemStack(item);
+        if (item instanceof IAmmoBox ammoBox) {
+            ammoBox.setAmmoLevel(box, Math.max(0, Math.min(2, level)));
+            if (ammoId != null && !ammoId.isBlank() && ammoCount > 0) {
+                ResourceLocation rl = ResourceLocation.tryParse(ammoId);
+                if (rl != null) {
+                    ammoBox.setAmmoId(box, rl);
+                    ammoBox.setAmmoCount(box, ammoCount);
+                }
+            }
+        }
+        return box;
     }
 
     private static int put(BarrelBlockEntity barrel, int slot, ItemStack stack) {

@@ -1,186 +1,25 @@
 {
-  "rc_ag1": {
-    "title": "Parkour",
-    "description": "+4% Jump Height. 012 Movement Speed. Urban acrobatics. You vault, slide, and climb where others hit walls.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "rc_core": {
+    "title": "Pathfinder's Eye",
+    "description": "+6% ADS Accuracy | +5% Sprint Speed\nSee farther. Move faster. Strike first.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:ladder"
+        "item": "minecraft:spyglass"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ag2a": {
-    "title": "Free Runner",
-    "description": "+0.25 Step Height. 018 Movement Speed. No obstacle stops you. Walls become springboards, gaps become shortcuts.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:scaffolding"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.step_height",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ag2b": {
-    "title": "Wall Jump",
-    "description": "+5% Jump Height. 01 Movement Speed, +0.1 Knockback Resistance. Rebound off impacts. What pushes others back launches you forward.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:slime_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ag3aa": {
-    "title": "Apex Mobility",
-    "description": "+0.25 Step Height. 022 Movement Speed. Peak human locomotion. You move through space like physics is a suggestion.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:elytra"
-      }
-    },
+    "size": 1.45,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.step_height",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ag3ab": {
-    "title": "Momentum Master",
-    "description": "+4% Sprint Speed. 015 Movement Speed, +0.15 Knockback Resistance. Use force. Redirect it. Nothing slows your advance.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:piston"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ag3ba": {
-    "title": "Stable Platform",
-    "description": "+2 Safe Fall Distance. 15 Knockback Resistance. Rock-steady even while running. Your shots land true regardless of terrain.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:anvil"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.safe_fall_distance",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ag3bb": {
-    "title": "Wind Walker",
-    "description": "+6% Jump Height, +2 Safe Fall Distance. 015 Movement Speed, +5% Gun Movement Speed. Air resistance is for other people. You and your weapon move as one.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:breeze_rod"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
+          "attribute": "tacz_attributes:ads_accuracy",
           "value": 0.06,
           "operation": "multiply_base"
         }
@@ -188,71 +27,124 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.safe_fall_distance",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_cap1": {
-    "title": "Skyborne",
-    "description": "+5% ADS Damage, +5% Jump Height. 012 Movement Speed, +5% ADS Damage. You were born to fly. The earth is just a staging area.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:elytra"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
+          "attribute": "puffish_attributes:sprinting_speed",
           "value": 0.05,
           "operation": "multiply_base"
         }
       }
     ],
     "cost": 1,
-    "required_spent_points": 10
+    "extra_description": "Recon Radial Core \u2022 Starting point unlocks this immediately."
   },
-  "rc_cap2a": {
-    "title": "Ace Pilot",
-    "description": "+8% Headshot Mult, +8% Bolt-Action Speed. 02 Movement Speed, +10% ADS Damage, +3 Max Health. Master of air and ground. The complete combat recon.",
+  "rc_s0_1": {
+    "title": "Long-Barrel Zero",
+    "description": "+7% Sniper Damage\nExtend your lethal envelope.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:sniper_damage",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Sniper Mastery \u2022 Ring 1 Foundation"
+  },
+  "rc_s0_2a": {
+    "title": "Smooth Bolt Cycle",
+    "description": "+10% Bolt-Action Speed\nChamber follow-up shots faster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:bolt_action_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Sniper Mastery \u2022 Exclusive choice vs Vital Calibration"
+  },
+  "rc_s0_2b": {
+    "title": "Vital Calibration",
+    "description": "+10% Headshot Mult\nOne shot, one confirmed kill.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:headshot_multiplier",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Sniper Mastery \u2022 Exclusive choice vs Smooth Bolt Cycle"
+  },
+  "rc_s0_3a": {
+    "title": "Rapid Overwatch",
+    "description": "+10% Sniper Reload | +8% Bolt-Action Speed\nKeep lanes pinned nonstop.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:firework_rocket"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.08,
+          "attribute": "tacz_attributes:sniper_reload_speed",
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -265,64 +157,851 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Sniper Mastery \u2022 Ring 3 Mastery"
   },
-  "rc_cap2b": {
-    "title": "Wind Rider",
-    "description": "+5% Sprint Speed, -10% Fall Damage. 018 Movement Speed, +8% ADS Damage, +10% Gun Movement Speed. Speed is your armor. Motion is your shield.",
+  "rc_s0_3b": {
+    "title": "High-Velocity Core",
+    "description": "+10% Sniper Damage | +12% Bullet Pierce\nPunch clean through armored skulls.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wind_charge"
-      }
-    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
+          "attribute": "tacz_attributes:sniper_damage",
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.fall_damage_multiplier",
-          "value": -0.1,
-          "operation": "addition"
+          "attribute": "tacz_attributes:pierce_multiplier",
+          "value": 0.12,
+          "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Sniper Mastery \u2022 Ring 3 Mastery"
   },
-  "rc_cap3aa": {
-    "title": "Supersonic",
-    "description": "+10% ADS Speed, +8% Draw Speed. 025 Movement Speed, +5 Max Health. Faster than sound, tougher than steel. The ultimate mobile marksman.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "rc_s0_cap": {
+    "title": "Deadeye Sovereign",
+    "description": "+14% Sniper Damage | +14% Headshot Mult\nSilence threats from the horizon.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:nether_star"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:sniper_damage",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:headshot_multiplier",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Sniper Mastery \u2022 Unlock either Mastery branch."
+  },
+  "rc_s1_1": {
+    "title": "Snap Sight",
+    "description": "+8% ADS Speed\nRaise optics effortlessly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glass_pane"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "tacz_attributes:ads_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Marksman Handling \u2022 Ring 1 Foundation"
+  },
+  "rc_s1_2a": {
+    "title": "Dead-Center Reticle",
+    "description": "+10% ADS Accuracy\nShrink scoped dispersion.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:target"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_accuracy",
           "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Marksman Handling \u2022 Exclusive choice vs Semi-Auto Rhythm"
+  },
+  "rc_s1_2b": {
+    "title": "Semi-Auto Rhythm",
+    "description": "+8% Semi-Auto Damage\nReward disciplined single taps.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lever"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:semi_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Marksman Handling \u2022 Exclusive choice vs Dead-Center Reticle"
+  },
+  "rc_s1_3a": {
+    "title": "Ballistic Computer",
+    "description": "+10% ADS Accuracy | -8% ADS Recoil\nPredict every drop and sway.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:compass"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_accuracy",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_recoil",
+          "value": -0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Marksman Handling \u2022 Ring 3 Mastery"
+  },
+  "rc_s1_3b": {
+    "title": "DMR Precision",
+    "description": "+10% Semi-Auto Accuracy | +8% Semi-Auto Damage\nTurn every rifle into a laser.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:semi_accuracy",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:semi_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Marksman Handling \u2022 Ring 3 Mastery"
+  },
+  "rc_s1_cap": {
+    "title": "Hawkeye",
+    "description": "+12% ADS Damage | +12% ADS Speed | +10% ADS Accuracy\nAbsolute first-shot certainty.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_damage",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_accuracy",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Marksman Handling \u2022 Unlock either Mastery branch."
+  },
+  "rc_s2_1": {
+    "title": "Trail Runner",
+    "description": "+6% Sprint Speed\nOutrun the horde across open ground.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Field Mobility \u2022 Ring 1 Foundation"
+  },
+  "rc_s2_2a": {
+    "title": "Vaulting Stride",
+    "description": "+10% Jump Height\nClear debris and barricades cleanly.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Field Mobility \u2022 Exclusive choice vs Sure Footing"
+  },
+  "rc_s2_2b": {
+    "title": "Sure Footing",
+    "description": "+0.5 Step Height\nGlide over rough ruins unstopped.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cobblestone_slab"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Field Mobility \u2022 Exclusive choice vs Vaulting Stride"
+  },
+  "rc_s2_3a": {
+    "title": "Long-Range Scout",
+    "description": "+12% Mount Speed | +6% Sprint Speed\nCover whole biomes in minutes.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:saddle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Field Mobility \u2022 Ring 3 Mastery"
+  },
+  "rc_s2_3b": {
+    "title": "Marathon Lungs",
+    "description": "+12% Stamina | +20% Swim Efficiency\nCross rivers and hills without tiring.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.water_movement_efficiency",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Field Mobility \u2022 Ring 3 Mastery"
+  },
+  "rc_s2_cap": {
+    "title": "Horizon Wind",
+    "description": "+10% Sprint Speed | +12% Jump Height | +10% Stamina\nUntouchable open-world speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:elytra"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Field Mobility \u2022 Unlock either Mastery branch."
+  },
+  "rc_s3_1": {
+    "title": "Featherweight Pack",
+    "description": "+12% Fall Reduction\nDrop off perches safely.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vantage & Acrobatics \u2022 Ring 1 Foundation"
+  },
+  "rc_s3_2a": {
+    "title": "Rooftop Landing",
+    "description": "+3 Safe Fall Distance\nIgnore medium-height drops.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "value": 3.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vantage & Acrobatics \u2022 Exclusive choice vs Evasive Roll"
+  },
+  "rc_s3_2b": {
+    "title": "Evasive Roll",
+    "description": "+5% Dodge Chance\nSidestep incoming lunges.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:wind_charge"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vantage & Acrobatics \u2022 Exclusive choice vs Rooftop Landing"
+  },
+  "rc_s3_3a": {
+    "title": "Shock Insoles",
+    "description": "-20% Fall Damage | +10% Fall Reduction\nLeap from sniper towers safely.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:slime_ball"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.fall_damage_multiplier",
+          "value": -0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vantage & Acrobatics \u2022 Ring 3 Mastery"
+  },
+  "rc_s3_3b": {
+    "title": "Skirmish Strafe",
+    "description": "+9% Gun Move Speed | +4% Dodge Chance\nStay lethal while repositioning.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:gun_movement_speed",
+          "value": 0.09,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Vantage & Acrobatics \u2022 Ring 3 Mastery"
+  },
+  "rc_s3_cap": {
+    "title": "Skyline Phantom",
+    "description": "+4 Safe Fall Distance | -20% Fall Damage | +6% Dodge Chance\nOwn every high-ground vantage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.fall_damage_multiplier",
+          "value": -0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Vantage & Acrobatics \u2022 Unlock either Mastery branch."
+  },
+  "rc_s4_1": {
+    "title": "Camo Cloak",
+    "description": "+10% Stealth\nShrink mob detection radius.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:moss_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Overwatch Stealth \u2022 Ring 1 Foundation"
+  },
+  "rc_s4_2a": {
+    "title": "Fast Transition",
+    "description": "+10% Draw Speed\nSwap from scope to sidearm fast.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "better_weaponry:iron_katana"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:draw_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Overwatch Stealth \u2022 Exclusive choice vs Field Cover"
+  },
+  "rc_s4_2b": {
+    "title": "Field Cover",
+    "description": "+8% Ranged Resist\nReduce enemy fire damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Overwatch Stealth \u2022 Exclusive choice vs Fast Transition"
+  },
+  "rc_s4_3a": {
+    "title": "Ghost Overwatch",
+    "description": "+12% Stealth | +8% Natural Regen\nWait unseen and recover.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tinted_glass"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Overwatch Stealth \u2022 Ring 3 Mastery"
+  },
+  "rc_s4_3b": {
+    "title": "Calm Breathing",
+    "description": "-10% Vertical Recoil | +8% Draw Speed\nIce-cold control under pressure.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:vertical_recoil",
+          "value": -0.1,
           "operation": "multiply_base"
         }
       },
@@ -335,28 +1014,38 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "extra_description": "Spoke: Overwatch Stealth \u2022 Ring 3 Mastery"
   },
-  "rc_cap3ab": {
-    "title": "Hawkeye",
-    "description": "+10% Headshot Mult, +10% ADS Accuracy. Vision beyond human. Every scoped shot is a guaranteed kill.",
+  "rc_s4_cap": {
+    "title": "Silent Sentinel",
+    "description": "+15% Stealth | +10% Ranged Resist | -10% ADS Recoil\nInvisible watcher of the wasteland.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:wither_skeleton_skull"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spectral_arrow"
-      }
-    },
+    "size": 1.3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
           "value": 0.1,
           "operation": "multiply_base"
         }
@@ -364,332 +1053,286 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:ads_accuracy",
-          "value": 0.1,
+          "attribute": "tacz_attributes:ads_recoil",
+          "value": -0.1,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Overwatch Stealth \u2022 Unlock either Mastery branch."
   },
-  "rc_cap3ba": {
-    "title": "Total Velocity",
-    "description": "+10% Mount Speed, +5% Sprint Speed. 02 Movement Speed, +15% Gun Movement Speed. Pure speed incarnate. Armed and unstoppable.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "rc_s5_1": {
+    "title": "Forager's Eye",
+    "description": "+1 Luck\nBetter salvage odds everywhere.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:beacon"
+        "item": "minecraft:emerald"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_cap3bb": {
-    "title": "Shadow Raptor",
-    "description": "+10% Headshot Mult, +10% Bullet Pierce, +10% Bolt-Action Speed. 015 Movement Speed, +12% ADS Damage, +8% Gun Movement Speed, +3 Max Health. The apex recon. Silent, swift, lethal.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dragon_head"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bolt_action_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee1": {
-    "title": "Eagle Eye",
-    "description": "+6% ADS Accuracy. You see what others miss. Every shot from scope finds flesh.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "task"
       }
     },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Trail Logistics \u2022 Ring 1 Foundation"
+  },
+  "rc_s5_2a": {
+    "title": "Field Intel",
+    "description": "+10% XP Gain\nLevel faster on expeditions.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:map"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Trail Logistics \u2022 Exclusive choice vs Careful Cartridge"
+  },
+  "rc_s5_2b": {
+    "title": "Careful Cartridge",
+    "description": "+6% Ammo Save Chance\nStretch scarce sniper brass.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_save_chance",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Trail Logistics \u2022 Exclusive choice vs Field Intel"
+  },
+  "rc_s5_3a": {
+    "title": "Master Pathfinder",
+    "description": "+10% XP Gained | +1 Luck\nTurn exploration into rapid growth.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Trail Logistics \u2022 Ring 3 Mastery"
+  },
+  "rc_s5_3b": {
+    "title": "Field Brass Salvage",
+    "description": "+8% Ammo Recovery Chance | +1 Recovered Rounds\nReclaim fired rounds reliably.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_nugget"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.05,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_recovery_amount",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1,
+    "extra_description": "Spoke: Trail Logistics \u2022 Ring 3 Mastery"
+  },
+  "rc_s5_cap": {
+    "title": "Ranger Quartermaster",
+    "description": "+1.5 Luck | +8% Ammo Save Chance | +12% Consume Speed\nSelf-sufficient deep behind lines.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ammo_save_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2,
+    "required_skills": 1,
+    "extra_description": "Spoke Capstone: Trail Logistics \u2022 Unlock either Mastery branch."
+  },
+  "rc_syn_0": {
+    "title": "Quick-Scope Flow",
+    "description": "+5% Sniper Damage | +6% ADS Speed\nBridge: Sniper + Marksman.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:spyglass"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_accuracy",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee2a": {
-    "title": "Sharpshooter",
-    "description": "+6% Headshot Mult. Trained eye, trained hand. Your scoped shots are surgically precise.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spectral_arrow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee2b": {
-    "title": "Tracker",
-    "description": "+8% Semi Accuracy. You track movement through scope like a hawk tracks mice. Perfect follow-up shots.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_eye"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:semi_accuracy",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee3aa": {
-    "title": "Designated Marksman",
-    "description": "+7% Semi-Auto Damage. One shot, one kill doctrine perfected. Your scoped shots end threats instantly.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:crossbow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:semi_damage",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee3ab": {
-    "title": "Ballistic Computer",
-    "description": "+10% ADS Accuracy. Windage, elevation, lead  -  calculated instantly. Every variable accounted for.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:comparator"
-      }
-    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:ads_accuracy",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee3ba": {
-    "title": "Scope Mastery",
-    "description": "+10% ADS Speed. Your sight picture is perfect. Zero wobble, zero drift, zero missed shots.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:glass_pane"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ee3bb": {
-    "title": "Overwatch Elite",
-    "description": "+8% Headshot Mult, +6% Semi-Auto Damage. The ultimate marksman. You ARE the high ground advantage.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:trident"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.08,
+          "attribute": "tacz_attributes:sniper_damage",
+          "value": 0.05,
           "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:semi_damage",
+          "attribute": "tacz_attributes:ads_speed",
           "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Sniper Mastery + Marksman Handling (Requires both Foundations)"
   },
-  "rc_ff1": {
-    "title": "Fleet Footed",
-    "description": "+3% Sprint Speed. 015 Movement Speed. Born to run. The terrain passes under you like a river  -  smooth and endless.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.03,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ff2a": {
-    "title": "Double Time",
-    "description": "+4% Sprint Speed. 02 Movement Speed. March speed doubled. You cover ground that takes others hours in mere minutes.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "rc_syn_1": {
+    "title": "Run-and-Spot",
+    "description": "+5% ADS Accuracy | +4% Sprint Speed\nBridge: Marksman + Mobility.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:rabbit_foot"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
     "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "tacz_attributes:ads_accuracy",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -699,138 +1342,71 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Marksman Handling + Field Mobility (Requires both Foundations)"
   },
-  "rc_ff2b": {
-    "title": "Scout's Pace",
-    "description": "+6% Stamina. 012 Movement Speed, +3 Max Health. Sustainable speed. You can run all day AND fight when you arrive.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "rc_syn_2": {
+    "title": "Cliff Jumper",
+    "description": "+6% Jump Height | +8% Fall Reduction\nBridge: Mobility + Vantage.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:compass"
+        "item": "minecraft:feather"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stamina",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ff3aa": {
-    "title": "Lightning Sprint",
-    "description": "+5% Sprint Speed. 025 Movement Speed. A blur on the horizon. By the time they react, you're already gone  -  or behind them.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:firework_rocket"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ff3ab": {
-    "title": "Endurance Runner",
-    "description": "+8% Stamina. 015 Movement Speed, +4 Max Health. Ultra-marathon conditioning. Run forever, fight forever, never stop.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:stamina",
+          "attribute": "puffish_attributes:jump",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
           "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Field Mobility + Vantage & Acrobatics (Requires both Foundations)"
   },
-  "rc_ff3ba": {
-    "title": "Tactical Sprint",
-    "description": "+5% Gun Move Speed. Sprint AND shoot. Your weapon stays on target even at full speed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:arrow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_ff3bb": {
-    "title": "Phantom Runner",
-    "description": "+5% Sprint Speed, +8% Stealth. 018 Movement Speed, +8% Gun Movement Speed. Fastest scout alive. Moving and shooting are the same action for you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+  "rc_syn_3": {
+    "title": "Rooftop Shadow",
+    "description": "+1.5 Safe Fall Distance | +8% Stealth\nBridge: Vantage + Stealth.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:phantom_membrane"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "value": 1.5,
+          "operation": "addition"
         }
       },
       {
@@ -842,585 +1418,32 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Vantage & Acrobatics + Overwatch Stealth (Requires both Foundations)"
   },
-  "rc_hg1": {
-    "title": "High Ground",
-    "description": "+5% ADS Damage. 008 Movement Speed. Elevation advantage. Get up there fast, rain death down slow.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "rc_syn_4": {
+    "title": "Cold Scavenger",
+    "description": "+6% Stealth | +0.75 Luck\nBridge: Stealth + Logistics.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:pointed_dripstone"
+        "item": "minecraft:bundle"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_hg2a": {
-    "title": "Overwatch",
-    "description": "+6% Bolt-Action Speed. 005 Movement Speed. The high ground is yours by right. Everything below is a target.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:observer"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bolt_action_speed",
+          "attribute": "puffish_attributes:stealth",
           "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_hg2b": {
-    "title": "Vantage Point",
-    "description": "-6% ADS Recoil. 015 Movement Speed. Find the perfect angle fast. Speed to position, precision to execute.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lightning_rod"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_hg3aa": {
-    "title": "Sniper's Nest",
-    "description": "+8% ADS Damage. Position locked. Scope zeroed. Nothing moves below without your permission.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:crossbow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_hg3ab": {
-    "title": "Elevation Master",
-    "description": "+10% Bolt-Action Speed. 012 Movement Speed. Constant repositioning, constant threat. Impossible to pin down.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:bolt_action_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_hg3ba": {
-    "title": "Rapid Relocation",
-    "description": "+8% Bullet Pierce. 02 Movement Speed. Never fire twice from the same spot. Be gone before they look up.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_pearl"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:pierce_multiplier",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_hg3bb": {
-    "title": "Death From Above",
-    "description": "+8% ADS Damage, +8% Headshot Mult. 01 Movement Speed. The sky is your domain. Everything below is already dead  -  they just don't know it.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:trident"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_damage",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:headshot_multiplier",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw1": {
-    "title": "Lightweight",
-    "description": "+8% Fall Reduction. 01 Movement Speed. Strip everything unnecessary. Travel light, travel fast, travel far.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:string"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw2a": {
-    "title": "Featherweight",
-    "description": "-10% Fall Damage. 015 Movement Speed, +2 Max Health. Light as air but tough as nails. Minimalist survival perfected.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.fall_damage_multiplier",
-          "value": -0.1,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw2b": {
-    "title": "Minimalist",
-    "description": "+4% Gun Move Speed. 018 Movement Speed. Carry nothing but your weapon and your skills. Both are more than enough.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:glass_pane"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw3aa": {
-    "title": "Weightless",
-    "description": "+12% Fall Reduction. 022 Movement Speed. Gravity means less to you. You float over terrain others trudge through.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:phantom_membrane"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.12,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw3ab": {
-    "title": "Hardy Traveler",
-    "description": "+15% Swim Efficiency. 012 Movement Speed, +4 Max Health. The road hardens you. Thousands of miles in your legs and lungs.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_boots"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.water_movement_efficiency",
-          "value": 0.15,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw3ba": {
-    "title": "Ultra Light Gear",
-    "description": "+6% Gun Move Speed. Stripped-down weapon with custom lightweight parts. No weight penalty at all.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:paper"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_lw3bb": {
-    "title": "Zero Weight",
-    "description": "-15% Fall Damage, +5% Gun Move Speed. 015 Movement Speed, +5% Gun Movement Speed. Your loadout weighs nothing. You move as fast armed as unarmed.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:wind_charge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.fall_damage_multiplier",
-          "value": -0.15,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf1": {
-    "title": "Pathfinder",
-    "description": "+6% Mount Speed. You find routes and resources others miss. The wasteland reveals its secrets to you.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:filled_map"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf2a": {
-    "title": "Navigator",
-    "description": "+6% XP Gain. An internal compass that never fails. You always find the best path  -  and the best loot.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:recovery_compass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:experience",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf2b": {
-    "title": "Cartographer",
-    "description": "+0.5 Luck. 01 Movement Speed. Map the world fast, find everything worth finding. Speed AND fortune.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:cartography_table"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf3aa": {
-    "title": "Treasure Seeker",
-    "description": "+1 Luck. Hidden caches reveal themselves to you. Every expedition yields more than expected.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:emerald"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.luck",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf3ab": {
-    "title": "Lucky Scout",
-    "description": "+10% Mount Speed. 012 Movement Speed. Fast AND lucky. You find things while others are still looking.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf3ba": {
-    "title": "Speed Explorer",
-    "description": "+1.5 Oxygen Bonus. 018 Movement Speed. Cover more ground, find more stuff. Quantity AND quality of exploration.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:minecart"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.oxygen_bonus",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_pf3bb": {
-    "title": "Master Explorer",
-    "description": "+10% Mount Speed, +0.75 Luck. 01 Movement Speed. The ultimate scout. No territory unconquered, no cache undiscovered.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -1433,597 +1456,46 @@
         }
       }
     ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Overwatch Stealth + Trail Logistics (Requires both Foundations)"
   },
-  "rc_qd1": {
-    "title": "Quick Draw",
-    "description": "+6% Draw Speed. Weapon up before they close the gap. First shot advantage is everything.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
+  "rc_syn_5": {
+    "title": "Long-Trail Reserve",
+    "description": "+6% Sniper Reload | +4% Ammo Save Chance\nBridge: Logistics + Sniper.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:clock"
+        "item": "minecraft:tipped_arrow"
       }
     },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:draw_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_qd2a": {
-    "title": "Snap Shot",
-    "description": "+8% ADS Speed. Reload fast, aim fast, kill fast. The complete quick-draw package.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:bow"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_qd2b": {
-    "title": "Hip Fire",
-    "description": "+6% Hip-Fire Accuracy. Don't bother scoping  -  spray from the hip while sprinting.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:dispenser"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:hip_fire_accuracy",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_qd3aa": {
-    "title": "Fastest Hands",
-    "description": "+10% Draw Speed. Your mag changes are imperceptible. Blink and you'll miss it  -  the infected sure do.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:lightning_rod"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:draw_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_qd3ab": {
-    "title": "Combat Readiness",
-    "description": "+7% Reload Speed. Always ready, always lethal. Zero downtime between engagements.",
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "goal"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_sword"
-      }
-    },
+    "size": 1.1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:reload_speed",
-          "value": 0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_qd3ba": {
-    "title": "Run & Gun",
-    "description": "+5% Gun Move Speed. Full mobility, full firepower. You lose NOTHING while moving.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:gun_movement_speed",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_qd3bb": {
-    "title": "Gun Kata",
-    "description": "+10% Draw Speed, +10% ADS Speed. Weapon mastery through pure movement. Your gun is an extension of your sprint.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:draw_speed",
-          "value": 0.1,
+          "attribute": "tacz_attributes:sniper_reload_speed",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "tacz_attributes:ads_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_rs1": {
-    "title": "Steady Footing",
-    "description": "-5% ADS Recoil. 15 Knockback Resistance. Planted like a sniper. Nothing moves you off your mark.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:chain"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_rs2a": {
-    "title": "Anchored",
-    "description": "+8% Knockback Resist. 2 Knockback Resistance. Immovable when it matters. Your scope stays on target through any impact.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:anvil"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.08,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_rs2b": {
-    "title": "Balanced",
-    "description": "-7% Vertical Recoil. 1 Knockback Resistance, +0.01 Movement Speed. Perfect equilibrium. Fast on your feet, steady under fire.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:shield"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:vertical_recoil",
-          "value": -0.07,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_rs3aa": {
-    "title": "Immovable Marksman",
-    "description": "-8% ADS Recoil. 25 Knockback Resistance. They can charge all they want. Your crosshair never wavers.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:obsidian"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_rs3ab": {
-    "title": "Mobile Fortress",
-    "description": "+4% Ranged Resist. 15 Knockback Resistance, +0.012 Movement Speed. Steady AND fast. The impossible combination perfected.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
+          "attribute": "tacz_attributes:ammo_save_chance",
           "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_rs3ba": {
-    "title": "Battle Hardened",
-    "description": "+1.5 Armor. Thick skin from too many close calls. Your body remembers every near-miss.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1.5,
           "operation": "addition"
         }
       }
     ],
-    "cost": 1
-  },
-  "rc_rs3bb": {
-    "title": "Diamond Nerves",
-    "description": "-10% ADS Recoil, +4% Ranged Resist. 15 Knockback Resistance, +4 Max Health. Unshakeable composure. Calm under fire, steady under pressure, alive under anything.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_block"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "tacz_attributes:ads_recoil",
-          "value": -0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv1": {
-    "title": "Survivalist",
-    "description": "+6% Use/Consume Speed. Wilderness training hardened your body. You endure what city folk never could.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:campfire"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv2a": {
-    "title": "Hardened Scout",
-    "description": "+2 Max Health. Miles of hostile terrain toughened you. Your body is scar tissue and lean muscle.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv2b": {
-    "title": "Adaptive",
-    "description": "+6% Natural Regen. 01 Movement Speed. Adapt to anything  -  terrain, weather, threats. Flexibility IS survival.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:map"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv3aa": {
-    "title": "Indestructible Scout",
-    "description": "+2.5% Dodge Chance. Nothing in the wild kills you. Not cold, not hunger, not the infected. You simply endure.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:totem_of_undying"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:dodge_chance",
-          "value": 0.025,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv3ab": {
-    "title": "Terrain Master",
-    "description": "+0.25 Step Height. 015 Movement Speed. The land is your ally. Every hill, every valley serves your purpose.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:filled_map"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.step_height",
-          "value": 0.25,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv3ba": {
-    "title": "Ranger Speed",
-    "description": "+4% Sprint Speed. 02 Movement Speed. Forest ranger pace  -  fast enough to patrol miles, quiet enough to avoid contact.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:oak_sapling"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.04,
-          "operation": "multiply_base"
-        }
-      }
-    ],
-    "cost": 1
-  },
-  "rc_sv3bb": {
-    "title": "Ghost Recon",
-    "description": "+10% Stealth, +3% Dodge Chance. 012 Movement Speed. Invisible, fast, resilient. The perfect reconnaissance operative.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:tinted_glass"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stealth",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:dodge_chance",
-          "value": 0.03,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 1
+    "cost": 1,
+    "required_skills": 2,
+    "extra_description": "Synergy: Trail Logistics + Sniper Mastery (Requires both Foundations)"
   }
 }

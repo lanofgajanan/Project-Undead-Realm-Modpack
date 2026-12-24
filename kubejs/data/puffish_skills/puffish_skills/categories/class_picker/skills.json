@@ -6,43 +6,43 @@
     "root": true
   },
   "pick_gunner": {
-    "x": -100,
-    "y": -100,
+    "x": 0,
+    "y": -140,
     "definition": "pick_gunner"
   },
-  "pick_brawler": {
-    "x": 0,
-    "y": -100,
-    "definition": "pick_brawler"
-  },
-  "pick_technician": {
-    "x": 100,
-    "y": -100,
-    "definition": "pick_technician"
-  },
-  "pick_medic": {
-    "x": -100,
-    "y": 100,
-    "definition": "pick_medic"
-  },
-  "pick_ghost": {
-    "x": 0,
-    "y": 100,
-    "definition": "pick_ghost"
-  },
-  "pick_chemist": {
-    "x": 100,
-    "y": 100,
-    "definition": "pick_chemist"
-  },
   "pick_recon": {
-    "x": -100,
-    "y": 0,
+    "x": 99,
+    "y": -99,
     "definition": "pick_recon"
   },
-  "pick_breacher": {
-    "x": 100,
+  "pick_ghost": {
+    "x": 140,
     "y": 0,
+    "definition": "pick_ghost"
+  },
+  "pick_brawler": {
+    "x": 99,
+    "y": 99,
+    "definition": "pick_brawler"
+  },
+  "pick_breacher": {
+    "x": 0,
+    "y": 140,
     "definition": "pick_breacher"
+  },
+  "pick_technician": {
+    "x": -99,
+    "y": 99,
+    "definition": "pick_technician"
+  },
+  "pick_chemist": {
+    "x": -140,
+    "y": 0,
+    "definition": "pick_chemist"
+  },
+  "pick_medic": {
+    "x": -99,
+    "y": -99,
+    "definition": "pick_medic"
   }
 }

@@ -3,368 +3,248 @@
     "bidirectional": [],
     "unidirectional": [
       [
-        "ch_tx1",
-        "ch_tx2a"
+        "ch_core",
+        "ch_s0_1"
       ],
       [
-        "ch_tx1",
-        "ch_tx2b"
+        "ch_s0_1",
+        "ch_s0_2a"
       ],
       [
-        "ch_tx2a",
-        "ch_tx3aa"
+        "ch_s0_1",
+        "ch_s0_2b"
       ],
       [
-        "ch_tx2a",
-        "ch_tx3ab"
+        "ch_s0_2a",
+        "ch_s0_3a"
       ],
       [
-        "ch_tx2b",
-        "ch_tx3ba"
+        "ch_s0_2b",
+        "ch_s0_3b"
       ],
       [
-        "ch_tx2b",
-        "ch_tx3bb"
+        "ch_s0_3a",
+        "ch_s0_cap"
       ],
       [
-        "ch_vc1",
-        "ch_vc2a"
+        "ch_s0_3b",
+        "ch_s0_cap"
       ],
       [
-        "ch_vc1",
-        "ch_vc2b"
+        "ch_core",
+        "ch_s1_1"
       ],
       [
-        "ch_vc2a",
-        "ch_vc3aa"
+        "ch_s1_1",
+        "ch_s1_2a"
       ],
       [
-        "ch_vc2a",
-        "ch_vc3ab"
+        "ch_s1_1",
+        "ch_s1_2b"
       ],
       [
-        "ch_vc2b",
-        "ch_vc3ba"
+        "ch_s1_2a",
+        "ch_s1_3a"
       ],
       [
-        "ch_vc2b",
-        "ch_vc3bb"
+        "ch_s1_2b",
+        "ch_s1_3b"
       ],
       [
-        "ch_ls1",
-        "ch_ls2a"
+        "ch_s1_3a",
+        "ch_s1_cap"
       ],
       [
-        "ch_ls1",
-        "ch_ls2b"
+        "ch_s1_3b",
+        "ch_s1_cap"
       ],
       [
-        "ch_ls2a",
-        "ch_ls3aa"
+        "ch_core",
+        "ch_s2_1"
       ],
       [
-        "ch_ls2a",
-        "ch_ls3ab"
+        "ch_s2_1",
+        "ch_s2_2a"
       ],
       [
-        "ch_ls2b",
-        "ch_ls3ba"
+        "ch_s2_1",
+        "ch_s2_2b"
       ],
       [
-        "ch_ls2b",
-        "ch_ls3bb"
+        "ch_s2_2a",
+        "ch_s2_3a"
       ],
       [
-        "ch_mb1",
-        "ch_mb2a"
+        "ch_s2_2b",
+        "ch_s2_3b"
       ],
       [
-        "ch_mb1",
-        "ch_mb2b"
+        "ch_s2_3a",
+        "ch_s2_cap"
       ],
       [
-        "ch_mb2a",
-        "ch_mb3aa"
+        "ch_s2_3b",
+        "ch_s2_cap"
       ],
       [
-        "ch_mb2a",
-        "ch_mb3ab"
+        "ch_core",
+        "ch_s3_1"
       ],
       [
-        "ch_mb2b",
-        "ch_mb3ba"
+        "ch_s3_1",
+        "ch_s3_2a"
       ],
       [
-        "ch_mb2b",
-        "ch_mb3bb"
+        "ch_s3_1",
+        "ch_s3_2b"
       ],
       [
-        "ch_pd1",
-        "ch_pd2a"
+        "ch_s3_2a",
+        "ch_s3_3a"
       ],
       [
-        "ch_pd1",
-        "ch_pd2b"
+        "ch_s3_2b",
+        "ch_s3_3b"
       ],
       [
-        "ch_pd2a",
-        "ch_pd3aa"
+        "ch_s3_3a",
+        "ch_s3_cap"
       ],
       [
-        "ch_pd2a",
-        "ch_pd3ab"
+        "ch_s3_3b",
+        "ch_s3_cap"
       ],
       [
-        "ch_pd2b",
-        "ch_pd3ba"
+        "ch_core",
+        "ch_s4_1"
       ],
       [
-        "ch_pd2b",
-        "ch_pd3bb"
+        "ch_s4_1",
+        "ch_s4_2a"
       ],
       [
-        "ch_ac1",
-        "ch_ac2a"
+        "ch_s4_1",
+        "ch_s4_2b"
       ],
       [
-        "ch_ac1",
-        "ch_ac2b"
+        "ch_s4_2a",
+        "ch_s4_3a"
       ],
       [
-        "ch_ac2a",
-        "ch_ac3aa"
+        "ch_s4_2b",
+        "ch_s4_3b"
       ],
       [
-        "ch_ac2a",
-        "ch_ac3ab"
+        "ch_s4_3a",
+        "ch_s4_cap"
       ],
       [
-        "ch_ac2b",
-        "ch_ac3ba"
+        "ch_s4_3b",
+        "ch_s4_cap"
       ],
       [
-        "ch_ac2b",
-        "ch_ac3bb"
+        "ch_core",
+        "ch_s5_1"
       ],
       [
-        "ch_ft1",
-        "ch_ft2a"
+        "ch_s5_1",
+        "ch_s5_2a"
       ],
       [
-        "ch_ft1",
-        "ch_ft2b"
+        "ch_s5_1",
+        "ch_s5_2b"
       ],
       [
-        "ch_ft2a",
-        "ch_ft3aa"
+        "ch_s5_2a",
+        "ch_s5_3a"
       ],
       [
-        "ch_ft2a",
-        "ch_ft3ab"
+        "ch_s5_2b",
+        "ch_s5_3b"
       ],
       [
-        "ch_ft2b",
-        "ch_ft3ba"
+        "ch_s5_3a",
+        "ch_s5_cap"
       ],
       [
-        "ch_ft2b",
-        "ch_ft3bb"
+        "ch_s5_3b",
+        "ch_s5_cap"
       ],
       [
-        "ch_al1",
-        "ch_al2a"
+        "ch_s0_1",
+        "ch_syn_0"
       ],
       [
-        "ch_al1",
-        "ch_al2b"
+        "ch_s1_1",
+        "ch_syn_0"
       ],
       [
-        "ch_al2a",
-        "ch_al3aa"
+        "ch_s1_1",
+        "ch_syn_1"
       ],
       [
-        "ch_al2a",
-        "ch_al3ab"
+        "ch_s2_1",
+        "ch_syn_1"
       ],
       [
-        "ch_al2b",
-        "ch_al3ba"
+        "ch_s2_1",
+        "ch_syn_2"
       ],
       [
-        "ch_al2b",
-        "ch_al3bb"
+        "ch_s3_1",
+        "ch_syn_2"
       ],
       [
-        "ch_es1",
-        "ch_es2a"
+        "ch_s3_1",
+        "ch_syn_3"
       ],
       [
-        "ch_es1",
-        "ch_es2b"
+        "ch_s4_1",
+        "ch_syn_3"
       ],
       [
-        "ch_es2a",
-        "ch_es3aa"
+        "ch_s4_1",
+        "ch_syn_4"
       ],
       [
-        "ch_es2a",
-        "ch_es3ab"
+        "ch_s5_1",
+        "ch_syn_4"
       ],
       [
-        "ch_es2b",
-        "ch_es3ba"
+        "ch_s5_1",
+        "ch_syn_5"
       ],
       [
-        "ch_es2b",
-        "ch_es3bb"
-      ],
-      [
-        "ch_cap1",
-        "ch_cap2a"
-      ],
-      [
-        "ch_cap1",
-        "ch_cap2b"
-      ],
-      [
-        "ch_cap2a",
-        "ch_cap3aa"
-      ],
-      [
-        "ch_cap2a",
-        "ch_cap3ab"
-      ],
-      [
-        "ch_cap2b",
-        "ch_cap3ba"
-      ],
-      [
-        "ch_cap2b",
-        "ch_cap3bb"
+        "ch_s0_1",
+        "ch_syn_5"
       ]
     ]
   },
   "exclusive": {
     "bidirectional": [
       [
-        "ch_tx2a",
-        "ch_tx2b"
+        "ch_s0_2a",
+        "ch_s0_2b"
       ],
       [
-        "ch_tx3aa",
-        "ch_tx3ab"
+        "ch_s1_2a",
+        "ch_s1_2b"
       ],
       [
-        "ch_tx3ba",
-        "ch_tx3bb"
+        "ch_s2_2a",
+        "ch_s2_2b"
       ],
       [
-        "ch_vc2a",
-        "ch_vc2b"
+        "ch_s3_2a",
+        "ch_s3_2b"
       ],
       [
-        "ch_vc3aa",
-        "ch_vc3ab"
+        "ch_s4_2a",
+        "ch_s4_2b"
       ],
       [
-        "ch_vc3ba",
-        "ch_vc3bb"
-      ],
-      [
-        "ch_ls2a",
-        "ch_ls2b"
-      ],
-      [
-        "ch_ls3aa",
-        "ch_ls3ab"
-      ],
-      [
-        "ch_ls3ba",
-        "ch_ls3bb"
-      ],
-      [
-        "ch_mb2a",
-        "ch_mb2b"
-      ],
-      [
-        "ch_mb3aa",
-        "ch_mb3ab"
-      ],
-      [
-        "ch_mb3ba",
-        "ch_mb3bb"
-      ],
-      [
-        "ch_pd2a",
-        "ch_pd2b"
-      ],
-      [
-        "ch_pd3aa",
-        "ch_pd3ab"
-      ],
-      [
-        "ch_pd3ba",
-        "ch_pd3bb"
-      ],
-      [
-        "ch_ac2a",
-        "ch_ac2b"
-      ],
-      [
-        "ch_ac3aa",
-        "ch_ac3ab"
-      ],
-      [
-        "ch_ac3ba",
-        "ch_ac3bb"
-      ],
-      [
-        "ch_ft2a",
-        "ch_ft2b"
-      ],
-      [
-        "ch_ft3aa",
-        "ch_ft3ab"
-      ],
-      [
-        "ch_ft3ba",
-        "ch_ft3bb"
-      ],
-      [
-        "ch_al2a",
-        "ch_al2b"
-      ],
-      [
-        "ch_al3aa",
-        "ch_al3ab"
-      ],
-      [
-        "ch_al3ba",
-        "ch_al3bb"
-      ],
-      [
-        "ch_es2a",
-        "ch_es2b"
-      ],
-      [
-        "ch_es3aa",
-        "ch_es3ab"
-      ],
-      [
-        "ch_es3ba",
-        "ch_es3bb"
-      ],
-      [
-        "ch_cap2a",
-        "ch_cap2b"
-      ],
-      [
-        "ch_cap3aa",
-        "ch_cap3ab"
-      ],
-      [
-        "ch_cap3ba",
-        "ch_cap3bb"
+        "ch_s5_2a",
+        "ch_s5_2b"
       ]
     ]
   }

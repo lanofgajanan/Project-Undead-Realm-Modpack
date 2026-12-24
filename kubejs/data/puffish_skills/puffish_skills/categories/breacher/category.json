@@ -1,11 +1,42 @@
 {
   "unlocked_by_default": false,
+  "starting_points": 1,
+  "spent_points_limit": 28,
   "title": "Breacher",
+  "description": "Shotgun vanguard & demolition expert \u2022 6 spokes, 43 nodes, +20% Gunsmith ammo bonus.",
   "icon": {
     "type": "item",
     "data": {
       "item": "minecraft:tnt"
     }
   },
-  "background": "minecraft:textures/block/deepslate.png"
+  "background": "minecraft:textures/block/deepslate_bricks.png",
+  "colors": {
+    "connections": {
+      "locked": {
+        "fill": "#2c2f36",
+        "stroke": "#14161a"
+      },
+      "available": {
+        "fill": "#7a828f",
+        "stroke": "#1d2026"
+      },
+      "affordable": {
+        "fill": "#f8c471",
+        "stroke": "#5c3605"
+      },
+      "unlocked": {
+        "fill": "#f39c12",
+        "stroke": "#5c3605"
+      },
+      "excluded": {
+        "fill": "#4a1c1c",
+        "stroke": "#1f0909"
+      }
+    },
+    "points": {
+      "fill": "#f39c12",
+      "stroke": "#5c3605"
+    }
+  }
 }

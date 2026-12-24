@@ -3,368 +3,248 @@
     "bidirectional": [],
     "unidirectional": [
       [
-        "b_if1",
-        "b_if2a"
+        "bw_core",
+        "bw_s0_1"
       ],
       [
-        "b_if1",
-        "b_if2b"
+        "bw_s0_1",
+        "bw_s0_2a"
       ],
       [
-        "b_if2a",
-        "b_if3aa"
+        "bw_s0_1",
+        "bw_s0_2b"
       ],
       [
-        "b_if2a",
-        "b_if3ab"
+        "bw_s0_2a",
+        "bw_s0_3a"
       ],
       [
-        "b_if2b",
-        "b_if3ba"
+        "bw_s0_2b",
+        "bw_s0_3b"
       ],
       [
-        "b_if2b",
-        "b_if3bb"
+        "bw_s0_3a",
+        "bw_s0_cap"
       ],
       [
-        "b_bl1",
-        "b_bl2a"
+        "bw_s0_3b",
+        "bw_s0_cap"
       ],
       [
-        "b_bl1",
-        "b_bl2b"
+        "bw_core",
+        "bw_s1_1"
       ],
       [
-        "b_bl2a",
-        "b_bl3aa"
+        "bw_s1_1",
+        "bw_s1_2a"
       ],
       [
-        "b_bl2a",
-        "b_bl3ab"
+        "bw_s1_1",
+        "bw_s1_2b"
       ],
       [
-        "b_bl2b",
-        "b_bl3ba"
+        "bw_s1_2a",
+        "bw_s1_3a"
       ],
       [
-        "b_bl2b",
-        "b_bl3bb"
+        "bw_s1_2b",
+        "bw_s1_3b"
       ],
       [
-        "b_th1",
-        "b_th2a"
+        "bw_s1_3a",
+        "bw_s1_cap"
       ],
       [
-        "b_th1",
-        "b_th2b"
+        "bw_s1_3b",
+        "bw_s1_cap"
       ],
       [
-        "b_th2a",
-        "b_th3aa"
+        "bw_core",
+        "bw_s2_1"
       ],
       [
-        "b_th2a",
-        "b_th3ab"
+        "bw_s2_1",
+        "bw_s2_2a"
       ],
       [
-        "b_th2b",
-        "b_th3ba"
+        "bw_s2_1",
+        "bw_s2_2b"
       ],
       [
-        "b_th2b",
-        "b_th3bb"
+        "bw_s2_2a",
+        "bw_s2_3a"
       ],
       [
-        "b_gr1",
-        "b_gr2a"
+        "bw_s2_2b",
+        "bw_s2_3b"
       ],
       [
-        "b_gr1",
-        "b_gr2b"
+        "bw_s2_3a",
+        "bw_s2_cap"
       ],
       [
-        "b_gr2a",
-        "b_gr3aa"
+        "bw_s2_3b",
+        "bw_s2_cap"
       ],
       [
-        "b_gr2a",
-        "b_gr3ab"
+        "bw_core",
+        "bw_s3_1"
       ],
       [
-        "b_gr2b",
-        "b_gr3ba"
+        "bw_s3_1",
+        "bw_s3_2a"
       ],
       [
-        "b_gr2b",
-        "b_gr3bb"
+        "bw_s3_1",
+        "bw_s3_2b"
       ],
       [
-        "b_ag1",
-        "b_ag2a"
+        "bw_s3_2a",
+        "bw_s3_3a"
       ],
       [
-        "b_ag1",
-        "b_ag2b"
+        "bw_s3_2b",
+        "bw_s3_3b"
       ],
       [
-        "b_ag2a",
-        "b_ag3aa"
+        "bw_s3_3a",
+        "bw_s3_cap"
       ],
       [
-        "b_ag2a",
-        "b_ag3ab"
+        "bw_s3_3b",
+        "bw_s3_cap"
       ],
       [
-        "b_ag2b",
-        "b_ag3ba"
+        "bw_core",
+        "bw_s4_1"
       ],
       [
-        "b_ag2b",
-        "b_ag3bb"
+        "bw_s4_1",
+        "bw_s4_2a"
       ],
       [
-        "b_rg1",
-        "b_rg2a"
+        "bw_s4_1",
+        "bw_s4_2b"
       ],
       [
-        "b_rg1",
-        "b_rg2b"
+        "bw_s4_2a",
+        "bw_s4_3a"
       ],
       [
-        "b_rg2a",
-        "b_rg3aa"
+        "bw_s4_2b",
+        "bw_s4_3b"
       ],
       [
-        "b_rg2a",
-        "b_rg3ab"
+        "bw_s4_3a",
+        "bw_s4_cap"
       ],
       [
-        "b_rg2b",
-        "b_rg3ba"
+        "bw_s4_3b",
+        "bw_s4_cap"
       ],
       [
-        "b_rg2b",
-        "b_rg3bb"
+        "bw_core",
+        "bw_s5_1"
       ],
       [
-        "b_ab1",
-        "b_ab2a"
+        "bw_s5_1",
+        "bw_s5_2a"
       ],
       [
-        "b_ab1",
-        "b_ab2b"
+        "bw_s5_1",
+        "bw_s5_2b"
       ],
       [
-        "b_ab2a",
-        "b_ab3aa"
+        "bw_s5_2a",
+        "bw_s5_3a"
       ],
       [
-        "b_ab2a",
-        "b_ab3ab"
+        "bw_s5_2b",
+        "bw_s5_3b"
       ],
       [
-        "b_ab2b",
-        "b_ab3ba"
+        "bw_s5_3a",
+        "bw_s5_cap"
       ],
       [
-        "b_ab2b",
-        "b_ab3bb"
+        "bw_s5_3b",
+        "bw_s5_cap"
       ],
       [
-        "b_en1",
-        "b_en2a"
+        "bw_s0_1",
+        "bw_syn_0"
       ],
       [
-        "b_en1",
-        "b_en2b"
+        "bw_s1_1",
+        "bw_syn_0"
       ],
       [
-        "b_en2a",
-        "b_en3aa"
+        "bw_s1_1",
+        "bw_syn_1"
       ],
       [
-        "b_en2a",
-        "b_en3ab"
+        "bw_s2_1",
+        "bw_syn_1"
       ],
       [
-        "b_en2b",
-        "b_en3ba"
+        "bw_s2_1",
+        "bw_syn_2"
       ],
       [
-        "b_en2b",
-        "b_en3bb"
+        "bw_s3_1",
+        "bw_syn_2"
       ],
       [
-        "b_pi1",
-        "b_pi2a"
+        "bw_s3_1",
+        "bw_syn_3"
       ],
       [
-        "b_pi1",
-        "b_pi2b"
+        "bw_s4_1",
+        "bw_syn_3"
       ],
       [
-        "b_pi2a",
-        "b_pi3aa"
+        "bw_s4_1",
+        "bw_syn_4"
       ],
       [
-        "b_pi2a",
-        "b_pi3ab"
+        "bw_s5_1",
+        "bw_syn_4"
       ],
       [
-        "b_pi2b",
-        "b_pi3ba"
+        "bw_s5_1",
+        "bw_syn_5"
       ],
       [
-        "b_pi2b",
-        "b_pi3bb"
-      ],
-      [
-        "b_cap1",
-        "b_cap2a"
-      ],
-      [
-        "b_cap1",
-        "b_cap2b"
-      ],
-      [
-        "b_cap2a",
-        "b_cap3aa"
-      ],
-      [
-        "b_cap2a",
-        "b_cap3ab"
-      ],
-      [
-        "b_cap2b",
-        "b_cap3ba"
-      ],
-      [
-        "b_cap2b",
-        "b_cap3bb"
+        "bw_s0_1",
+        "bw_syn_5"
       ]
     ]
   },
   "exclusive": {
     "bidirectional": [
       [
-        "b_if2a",
-        "b_if2b"
+        "bw_s0_2a",
+        "bw_s0_2b"
       ],
       [
-        "b_if3aa",
-        "b_if3ab"
+        "bw_s1_2a",
+        "bw_s1_2b"
       ],
       [
-        "b_if3ba",
-        "b_if3bb"
+        "bw_s2_2a",
+        "bw_s2_2b"
       ],
       [
-        "b_bl2a",
-        "b_bl2b"
+        "bw_s3_2a",
+        "bw_s3_2b"
       ],
       [
-        "b_bl3aa",
-        "b_bl3ab"
+        "bw_s4_2a",
+        "bw_s4_2b"
       ],
       [
-        "b_bl3ba",
-        "b_bl3bb"
-      ],
-      [
-        "b_th2a",
-        "b_th2b"
-      ],
-      [
-        "b_th3aa",
-        "b_th3ab"
-      ],
-      [
-        "b_th3ba",
-        "b_th3bb"
-      ],
-      [
-        "b_gr2a",
-        "b_gr2b"
-      ],
-      [
-        "b_gr3aa",
-        "b_gr3ab"
-      ],
-      [
-        "b_gr3ba",
-        "b_gr3bb"
-      ],
-      [
-        "b_ag2a",
-        "b_ag2b"
-      ],
-      [
-        "b_ag3aa",
-        "b_ag3ab"
-      ],
-      [
-        "b_ag3ba",
-        "b_ag3bb"
-      ],
-      [
-        "b_rg2a",
-        "b_rg2b"
-      ],
-      [
-        "b_rg3aa",
-        "b_rg3ab"
-      ],
-      [
-        "b_rg3ba",
-        "b_rg3bb"
-      ],
-      [
-        "b_ab2a",
-        "b_ab2b"
-      ],
-      [
-        "b_ab3aa",
-        "b_ab3ab"
-      ],
-      [
-        "b_ab3ba",
-        "b_ab3bb"
-      ],
-      [
-        "b_en2a",
-        "b_en2b"
-      ],
-      [
-        "b_en3aa",
-        "b_en3ab"
-      ],
-      [
-        "b_en3ba",
-        "b_en3bb"
-      ],
-      [
-        "b_pi2a",
-        "b_pi2b"
-      ],
-      [
-        "b_pi3aa",
-        "b_pi3ab"
-      ],
-      [
-        "b_pi3ba",
-        "b_pi3bb"
-      ],
-      [
-        "b_cap2a",
-        "b_cap2b"
-      ],
-      [
-        "b_cap3aa",
-        "b_cap3ab"
-      ],
-      [
-        "b_cap3ba",
-        "b_cap3bb"
+        "bw_s5_2a",
+        "bw_s5_2b"
       ]
     ]
   }

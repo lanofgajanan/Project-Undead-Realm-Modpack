@@ -488,38 +488,39 @@ public final class UndeadRealmCommands {
                             }
                             return 1;
                         }))
-                        .then(Commands.literal("supplydrop")
-                                .then(Commands.literal("status").executes(ctx -> {
-                                    String msg = SupplyDropHandler.formatStatus(ctx.getSource().getPlayer());
-                                    ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
-                                    return 1;
-                                }))
-                                .then(Commands.literal("normal")
-                                        .then(Commands.argument("x", IntegerArgumentType.integer(-29999900, 29999900))
-                                                .then(Commands.argument("z", IntegerArgumentType.integer(-29999900, 29999900))
-                                                        .executes(ctx -> SupplyDropHandler.adminSpawnDrop(
-                                                                ctx.getSource().getServer(),
-                                                                ctx.getSource().getPlayer(),
-                                                                false,
-                                                                IntegerArgumentType.getInteger(ctx, "x"),
-                                                                IntegerArgumentType.getInteger(ctx, "z")
-                                                        )))))
-                                .then(Commands.literal("super")
-                                        .then(Commands.argument("x", IntegerArgumentType.integer(-29999900, 29999900))
-                                                .then(Commands.argument("z", IntegerArgumentType.integer(-29999900, 29999900))
-                                                        .executes(ctx -> SupplyDropHandler.adminSpawnDrop(
-                                                                ctx.getSource().getServer(),
-                                                                ctx.getSource().getPlayer(),
-                                                                true,
-                                                                IntegerArgumentType.getInteger(ctx, "x"),
-                                                                IntegerArgumentType.getInteger(ctx, "z")
-                                                        )))))
-                        )
+                        .then(buildAdminSupplyDropBranch())
         );
     }
 
+    private static LiteralArgumentBuilder<CommandSourceStack> buildAdminSupplyDropBranch() {
+        LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal("supplydrop")
+                .then(Commands.literal("status").executes(ctx -> {
+                    String msg = SupplyDropHandler.formatStatus(ctx.getSource().getPlayer());
+                    ctx.getSource().sendSuccess(() -> Component.literal(msg), false);
+                    return 1;
+                }));
+        for (SupplyDropHandler.DropType type : SupplyDropHandler.DropType.values()) {
+            addAdminDropLiteral(b, type.id, type);
+        }
+        return b;
+    }
+
+    private static void addAdminDropLiteral(LiteralArgumentBuilder<CommandSourceStack> parent,
+                                            String name, SupplyDropHandler.DropType type) {
+        parent.then(Commands.literal(name)
+                .then(Commands.argument("x", IntegerArgumentType.integer(-29999900, 29999900))
+                        .then(Commands.argument("z", IntegerArgumentType.integer(-29999900, 29999900))
+                                .executes(ctx -> SupplyDropHandler.adminSpawnDrop(
+                                        ctx.getSource().getServer(),
+                                        ctx.getSource().getPlayer(),
+                                        type,
+                                        IntegerArgumentType.getInteger(ctx, "x"),
+                                        IntegerArgumentType.getInteger(ctx, "z")
+                                )))));
+    }
+
     private static LiteralArgumentBuilder<CommandSourceStack> buildSupplyDropCommand(String literal) {
-        return Commands.literal(literal)
+        LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal(literal)
                 .executes(ctx -> {
                     Component help = SupplyDropHandler.buildHelpPanel(ctx.getSource().getPlayer());
                     ctx.getSource().sendSuccess(() -> help, false);
@@ -530,54 +531,57 @@ public final class UndeadRealmCommands {
                     ctx.getSource().sendSuccess(() -> msg, false);
                     return 1;
                 }))
-                .then(Commands.literal("normal")
-                        .executes(ctx -> {
-                            ServerPlayer sp = ctx.getSource().getPlayer();
-                            if (sp == null) {
-                                ctx.getSource().sendFailure(Component.literal("[Supply Drop] Only players can call paid drops; use /undeadrealm supplydrop normal <x> <z>."));
-                                return 0;
-                            }
-                            return SupplyDropHandler.requestDrop(sp, false, sp.getBlockX(), sp.getBlockZ());
-                        })
-                        .then(Commands.argument("x", IntegerArgumentType.integer(-29999900, 29999900))
-                                .then(Commands.argument("z", IntegerArgumentType.integer(-29999900, 29999900))
-                                        .executes(ctx -> {
-                                            ServerPlayer sp = ctx.getSource().getPlayer();
-                                            if (sp == null) {
-                                                ctx.getSource().sendFailure(Component.literal("[Supply Drop] Only players can call paid drops; use /undeadrealm supplydrop normal <x> <z>."));
-                                                return 0;
-                                            }
-                                            return SupplyDropHandler.requestDrop(
-                                                    sp,
-                                                    false,
-                                                    IntegerArgumentType.getInteger(ctx, "x"),
-                                                    IntegerArgumentType.getInteger(ctx, "z")
-                                            );
-                                        }))))
-                .then(Commands.literal("super")
-                        .executes(ctx -> {
-                            ServerPlayer sp = ctx.getSource().getPlayer();
-                            if (sp == null) {
-                                ctx.getSource().sendFailure(Component.literal("[Supply Drop] Only players can call paid drops; use /undeadrealm supplydrop super <x> <z>."));
-                                return 0;
-                            }
-                            return SupplyDropHandler.requestDrop(sp, true, sp.getBlockX(), sp.getBlockZ());
-                        })
-                        .then(Commands.argument("x", IntegerArgumentType.integer(-29999900, 29999900))
-                                .then(Commands.argument("z", IntegerArgumentType.integer(-29999900, 29999900))
-                                        .executes(ctx -> {
-                                            ServerPlayer sp = ctx.getSource().getPlayer();
-                                            if (sp == null) {
-                                                ctx.getSource().sendFailure(Component.literal("[Supply Drop] Only players can call paid drops; use /undeadrealm supplydrop super <x> <z>."));
-                                                return 0;
-                                            }
-                                            return SupplyDropHandler.requestDrop(
-                                                    sp,
-                                                    true,
-                                                    IntegerArgumentType.getInteger(ctx, "x"),
-                                                    IntegerArgumentType.getInteger(ctx, "z")
-                                            );
-                                        }))));
+                .then(Commands.literal("gui").executes(ctx -> {
+                    ServerPlayer sp = ctx.getSource().getPlayer();
+                    if (sp == null) {
+                        ctx.getSource().sendFailure(Component.literal("[Supply Drop] Only players can open the Orbital Drop Launcher GUI."));
+                        return 0;
+                    }
+                    CommandTerminalGui.openSupplyDropLauncher(sp);
+                    return 1;
+                }));
+
+        addPlayerDropLiteral(b, "ammo", SupplyDropHandler.DropType.AMMO);
+        addPlayerDropLiteral(b, "medic", SupplyDropHandler.DropType.MEDIC);
+        addPlayerDropLiteral(b, "construction", SupplyDropHandler.DropType.CONSTRUCTION);
+        addPlayerDropLiteral(b, "build", SupplyDropHandler.DropType.CONSTRUCTION);
+        addPlayerDropLiteral(b, "engineering", SupplyDropHandler.DropType.ENGINEERING);
+        addPlayerDropLiteral(b, "eng", SupplyDropHandler.DropType.ENGINEERING);
+        addPlayerDropLiteral(b, "tactical", SupplyDropHandler.DropType.TACTICAL);
+        addPlayerDropLiteral(b, "gear", SupplyDropHandler.DropType.TACTICAL);
+        addPlayerDropLiteral(b, "normal", SupplyDropHandler.DropType.NORMAL);
+        addPlayerDropLiteral(b, "super", SupplyDropHandler.DropType.SUPER);
+        return b;
+    }
+
+    private static void addPlayerDropLiteral(LiteralArgumentBuilder<CommandSourceStack> parent,
+                                             String alias, SupplyDropHandler.DropType type) {
+        parent.then(Commands.literal(alias)
+                .executes(ctx -> {
+                    ServerPlayer sp = ctx.getSource().getPlayer();
+                    if (sp == null) {
+                        ctx.getSource().sendFailure(Component.literal(
+                                "[Supply Drop] Only players can call paid drops; use /undeadrealm supplydrop " + type.id + " <x> <z>."));
+                        return 0;
+                    }
+                    return SupplyDropHandler.requestDrop(sp, type, sp.getBlockX(), sp.getBlockZ());
+                })
+                .then(Commands.argument("x", IntegerArgumentType.integer(-29999900, 29999900))
+                        .then(Commands.argument("z", IntegerArgumentType.integer(-29999900, 29999900))
+                                .executes(ctx -> {
+                                    ServerPlayer sp = ctx.getSource().getPlayer();
+                                    if (sp == null) {
+                                        ctx.getSource().sendFailure(Component.literal(
+                                                "[Supply Drop] Only players can call paid drops; use /undeadrealm supplydrop " + type.id + " <x> <z>."));
+                                        return 0;
+                                    }
+                                    return SupplyDropHandler.requestDrop(
+                                            sp,
+                                            type,
+                                            IntegerArgumentType.getInteger(ctx, "x"),
+                                            IntegerArgumentType.getInteger(ctx, "z")
+                                    );
+                                }))));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> buildHqCommand(String literal) {

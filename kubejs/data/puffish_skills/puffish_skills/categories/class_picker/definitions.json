@@ -1,189 +1,40 @@
 {
   "class_root": {
     "title": "Choose Your Path",
-    "description": "Select a specialization. This choice is permanent.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+    "description": "Click this center star to unlock the 8 class choices around the ring.\nYou may choose only ONE class permanently.",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:nether_star"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
     "rewards": [],
-    "cost": 0
-  },
-  "pick_brawler": {
-    "title": "Brawler",
-    "description": "Melee powerhouse.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_sword"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:tag",
-        "data": {
-          "tag": "class_brawler"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "function undead_realm:kit/brawler"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "puffish_skills category unlock @s puffish_skills:brawler"
-        }
-      }
-    ],
     "cost": 0,
-    "required_skills": 0
-  },
-  "pick_breacher": {
-    "title": "Breacher",
-    "description": "Demolition expert.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:tnt"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:tag",
-        "data": {
-          "tag": "class_breacher"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "function undead_realm:kit/breacher"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "puffish_skills category unlock @s puffish_skills:breacher"
-        }
-      }
-    ],
-    "cost": 0,
-    "required_skills": 0
-  },
-  "pick_chemist": {
-    "title": "Chemist",
-    "description": "Poison specialist.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:brewing_stand"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:tag",
-        "data": {
-          "tag": "class_chemist"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "function undead_realm:kit/chemist"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "puffish_skills category unlock @s puffish_skills:chemist"
-        }
-      }
-    ],
-    "cost": 0,
-    "required_skills": 0
-  },
-  "pick_ghost": {
-    "title": "Ghost",
-    "description": "Stealth assassin.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "better_weaponry:iron_dagger"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:tag",
-        "data": {
-          "tag": "class_ghost"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "function undead_realm:kit/ghost"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "puffish_skills category unlock @s puffish_skills:ghost"
-        }
-      }
-    ],
-    "cost": 0,
-    "required_skills": 0
+    "extra_description": "Tip: Drifter (Universal tree) is always unlocked alongside your class."
   },
   "pick_gunner": {
     "title": "Gunner",
-    "description": "Master of firearms.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
+    "description": "Heavy firearms & sustained fire specialist.\n\nPerks:\n\u2022 +50% Gunsmith ammo crafting bonus\n\u2022 Class-exclusive ammo & gunsmith recipes\n\u2022 Starts with CZ-75, DB Short, Coyote sight & armor plate",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:crossbow"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.25,
     "rewards": [
       {
         "type": "puffish_skills:tag",
@@ -204,62 +55,27 @@
         }
       }
     ],
-    "cost": 0,
-    "required_skills": 0
-  },
-  "pick_medic": {
-    "title": "Medic",
-    "description": "Healer.",
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:golden_apple"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:tag",
-        "data": {
-          "tag": "class_medic"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "function undead_realm:kit/medic"
-        }
-      },
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "command": "puffish_skills category unlock @s puffish_skills:medic"
-        }
-      }
-    ],
-    "cost": 0,
-    "required_skills": 0
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
   },
   "pick_recon": {
     "title": "Recon",
-    "description": "Scout and sniper.",
+    "description": "Long-range marksman & high-mobility scout.\n\nPerks:\n\u2022 +20% Gunsmith ammo crafting bonus\n\u2022 Class-exclusive sniper & utility recipes\n\u2022 Starts with Kar98k, Katana, Spyglass & unbreakable boots",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:elytra"
-      }
-    },
+    "size": 1.25,
     "rewards": [
       {
         "type": "puffish_skills:tag",
@@ -280,24 +96,150 @@
         }
       }
     ],
-    "cost": 0,
-    "required_skills": 0
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
   },
-  "pick_technician": {
-    "title": "Technician",
-    "description": "Engineer.",
+  "pick_ghost": {
+    "title": "Ghost",
+    "description": "Stealth assassin & agile CQB skirmisher.\n\nPerks:\n\u2022 +25% Gunsmith ammo crafting bonus\n\u2022 Class-exclusive stealth & sidearm recipes\n\u2022 Starts with suppressed-style kit, Iron Dagger & light gear",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "better_weaponry:iron_dagger"
+      }
+    },
     "frame": {
       "type": "advancement",
       "data": {
         "frame": "challenge"
       }
     },
+    "size": 1.25,
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "class_ghost"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "function undead_realm:kit/ghost"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "puffish_skills category unlock @s puffish_skills:ghost"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
+  },
+  "pick_brawler": {
+    "title": "Brawler",
+    "description": "Frontline melee bruiser & armor shredder.\n\nPerks:\n\u2022 Dominates close quarters with AP shred & lifesteal\n\u2022 Class-exclusive melee & armor recipes\n\u2022 Unlocks the Crimson Juggernaut radial wheel",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.25,
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "class_brawler"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "function undead_realm:kit/brawler"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "puffish_skills category unlock @s puffish_skills:brawler"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
+  },
+  "pick_breacher": {
+    "title": "Breacher",
+    "description": "Close-quarters demolition & shotgun vanguard.\n\nPerks:\n\u2022 +20% Gunsmith ammo crafting bonus\n\u2022 Class-exclusive explosive & breacher recipes\n\u2022 Built for shotguns, RPGs, and blast survival",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tnt"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.25,
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "class_breacher"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "function undead_realm:kit/breacher"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "puffish_skills category unlock @s puffish_skills:breacher"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
+  },
+  "pick_technician": {
+    "title": "Technician",
+    "description": "Field engineer, excavator & munitions crafter.\n\nPerks:\n\u2022 +15% Gunsmith ammo crafting bonus\n\u2022 Cheaper Supply Radio & industrial recipes\n\u2022 Starts with Glock-17, IE Hammer, ingots & Supply Radio",
     "icon": {
       "type": "item",
       "data": {
         "item": "immersiveengineering:hammer"
       }
     },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.25,
     "rewards": [
       {
         "type": "puffish_skills:tag",
@@ -318,7 +260,91 @@
         }
       }
     ],
-    "cost": 0,
-    "required_skills": 0
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
+  },
+  "pick_chemist": {
+    "title": "Chemist",
+    "description": "Elemental alchemist & bio-hazard specialist.\n\nPerks:\n\u2022 Class-exclusive medkit & chemical recipes\n\u2022 Masters fire, cryo, corrosion & bio-serums\n\u2022 Excels at shredding heavy armor & protections",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:brewing_stand"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.25,
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "class_chemist"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "function undead_realm:kit/chemist"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "puffish_skills category unlock @s puffish_skills:chemist"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
+  },
+  "pick_medic": {
+    "title": "Medic",
+    "description": "Combat surgeon & squad survivability anchor.\n\nPerks:\n\u2022 Half-price Golden Apple & Medkit recipes\n\u2022 Starts with Glock-17, Spear, 4 Medkits & 2 Golden Apples\n\u2022 Masters overheal, trauma triage & hazmat resist",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "superbwarfare:medical_kit"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.25,
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "class_medic"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "function undead_realm:kit/medic"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "puffish_skills category unlock @s puffish_skills:medic"
+        }
+      }
+    ],
+    "cost": 1,
+    "required_skills": 1,
+    "required_exclusions": 1,
+    "extra_description": "Permanent class choice \u2014 unlocks your class radial tree and delivers your starter kit."
   }
 }

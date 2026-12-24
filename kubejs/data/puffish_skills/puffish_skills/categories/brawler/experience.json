@@ -1,9 +1,9 @@
 {
-  "level_limit": 21,
+  "level_limit": 27,
   "experience_per_level": {
     "type": "expression",
     "data": {
-      "expression": "min(level ^ 1.3 * 35 + 20, 1500)"
+      "expression": "min(level ^ 1.32 * 32 + 25, 1600)"
     }
   },
   "sources": [
@@ -17,11 +17,83 @@
                 "type": "get_dropped_experience"
               }
             ]
+          },
+          "is_player": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "minecraft:player"
+                }
+              }
+            ]
           }
         },
-        "experience": "dropped_xp * 3",
+        "experience": "(1 - is_player) * (dropped_xp * 3)",
         "anti_farming": {
           "limit_per_chunk": 25,
+          "reset_after_seconds": 300
+        }
+      }
+    },
+    {
+      "type": "puffish_skills:deal_damage",
+      "data": {
+        "variables": {
+          "dmg": {
+            "operations": [
+              {
+                "type": "get_dealt_damage"
+              }
+            ]
+          },
+          "is_dummy": {
+            "operations": [
+              {
+                "type": "get_damaged_living_entity"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "dummmmmmy:target_dummy"
+                }
+              }
+            ]
+          },
+          "is_player": {
+            "operations": [
+              {
+                "type": "get_damaged_living_entity"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "minecraft:player"
+                }
+              }
+            ]
+          },
+          "melee": {
+            "operations": [
+              {
+                "type": "get_damage_source"
+              },
+              {
+                "type": "puffish_skills:is_melee"
+              }
+            ]
+          }
+        },
+        "experience": "(1 - is_dummy) * (1 - is_player) * (melee * min(dmg, 35) * 0.30)",
+        "anti_farming_per_entity": {
+          "limit_per_entity": 120,
+          "reset_after_seconds": 300
+        },
+        "anti_farming_per_chunk": {
+          "limit_per_chunk": 500,
           "reset_after_seconds": 300
         }
       }
