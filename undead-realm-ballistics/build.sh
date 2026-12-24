@@ -8,7 +8,7 @@ MODS="/home/raughav/.local/share/PrismLauncher/instances/1.21.1(1)/minecraft/mod
 
 BUILD_DIR="$PROJECT_DIR/build"
 CLASSES_DIR="$BUILD_DIR/classes"
-OUT_JAR="$BUILD_DIR/undead_realm_ballistics-1.2.0.jar"
+OUT_JAR="$BUILD_DIR/undead_realm_ballistics-1.2.1.jar"
 
 rm -rf "$BUILD_DIR"
 mkdir -p "$CLASSES_DIR"

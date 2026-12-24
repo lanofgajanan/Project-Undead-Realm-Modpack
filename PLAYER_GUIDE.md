@@ -262,7 +262,7 @@ You can only pick ONE class. Choose wisely.
 
 ---
 
-## Server Systems & Commands (v1.2.3 / Ballistics 1.2.0)
+## Server Systems & Commands (v1.2.4 / Ballistics 1.2.1)
 
 ### Supply Radio (Black Market Terminal)
 - **5 Channels** (`Sneak + Right-click` empty-handed to cycle channels 1–5):
@@ -332,3 +332,8 @@ You can only pick ONE class. Choose wisely.
 ### Atmospheric Radio & Live Dispatches (v1.2.3)
 - 26 informative radio broadcasts covering AP thresholds, melee Armor-Crack/Slayer Momentum, Supply Drops, class recipes, Gunsmith ammo bonuses, orbital projects, and squad tools.
 - Every 3rd broadcast rotates through **4 live telemetry dispatches**: Active Goal, Market/Chapter Discounts, Bio-Sat & Relay Status, and Tower Fuel + Blood Moon Countdown.
+
+### Economy Anti-Exploit & Gun Prices (v1.2.4)
+- **Gun buyback buffed:** pistols pay 18 Cash (2 stacks), shotguns/SMGs 20-24, rifles 24-30 (AK/M4 27-30), snipers 30, MGs 32, RPGs 36.
+- **No buy-then-resell profit:** a gun can never be sold for more than 90% of the cheapest possible (fully discounted) Supply Radio price. Cheap pistol buy prices were raised to match.
+- **Supply Drop guns:** guns whose sell value is a big share of the drop price are rare (or never) in drops.

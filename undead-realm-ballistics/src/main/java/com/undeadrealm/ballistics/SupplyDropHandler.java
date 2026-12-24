@@ -689,7 +689,7 @@ public final class SupplyDropHandler {
         double ammoMult = (mod == DropModifier.ARMORY_SURPLUS) ? 1.5 : 1.0;
 
         // Guaranteed core (100%)
-        GunSpec gun = NORMAL_GUNS.get(RNG.nextInt(NORMAL_GUNS.size()));
+        GunSpec gun = pickGunSafe(NORMAL_GUNS, BallisticsConfig.SUPPLY_DROP_NORMAL_COST_STACKS.get() * 9);
         slot = put(barrel, slot, TieredLootModifier.createLoadedGun(gun.gunId(), gun.fireMode(), gun.magSize()));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(gun.ammoId(), (int) Math.round(24 * ammoMult)));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(gun.ammoId(), (int) Math.round(20 * ammoMult)));
@@ -747,7 +747,7 @@ public final class SupplyDropHandler {
         double ammoMult = (mod == DropModifier.ARMORY_SURPLUS) ? 1.5 : 1.0;
 
         // Guaranteed core (100%)
-        GunSpec primary = SUPER_PRIMARY_GUNS.get(RNG.nextInt(SUPER_PRIMARY_GUNS.size()));
+        GunSpec primary = pickGunSafe(SUPER_PRIMARY_GUNS, BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get() * 9);
         slot = put(barrel, slot, TieredLootModifier.createLoadedGun(primary.gunId(), primary.fireMode(), primary.magSize()));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(primary.ammoId(), (int) Math.round(32 * ammoMult)));
         slot = put(barrel, slot, TieredLootModifier.createAmmo(primary.ammoId(), (int) Math.round(24 * ammoMult)));
@@ -761,7 +761,7 @@ public final class SupplyDropHandler {
 
         // Chance-based bonus loot (modified by DropModifier + Blood Signal)
         if (roll(0.65, delta)) {
-            GunSpec secondary = SUPER_SECONDARY_GUNS.get(RNG.nextInt(SUPER_SECONDARY_GUNS.size()));
+            GunSpec secondary = pickGunSafe(SUPER_SECONDARY_GUNS, BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get() * 9);
             slot = put(barrel, slot, TieredLootModifier.createLoadedGun(secondary.gunId(), secondary.fireMode(), secondary.magSize()));
             slot = put(barrel, slot, TieredLootModifier.createAmmo(secondary.ammoId(), (int) Math.round(28 * ammoMult)));
         }
@@ -813,6 +813,36 @@ public final class SupplyDropHandler {
             }
         }
         return slot;
+    }
+
+    /**
+     * Anti-exploit: guns whose Supply Radio buyback value is a large share of the drop's price are
+     * rare (weight 0.1 at >=25% of cost) and never spawn at >=100% of cost (unless nothing else exists).
+     */
+    private static GunSpec pickGunSafe(List<GunSpec> pool, int dropCostCash) {
+        double[] w = new double[pool.size()];
+        double total = 0.0;
+        for (int i = 0; i < pool.size(); i++) {
+            GunSpec g = pool.get(i);
+            double weight = 1.0;
+            try {
+                int value = SupplyRadioMerchant.appraiseGun(
+                        TieredLootModifier.createLoadedGun(g.gunId(), g.fireMode(), g.magSize()), true);
+                double ratio = dropCostCash > 0 ? (double) value / dropCostCash : 0.0;
+                if (ratio >= 1.0) weight = 0.0;
+                else if (ratio >= 0.25) weight = 0.1;
+            } catch (Throwable ignored) {
+            }
+            w[i] = weight;
+            total += weight;
+        }
+        if (total <= 0.0) return pool.get(RNG.nextInt(pool.size()));
+        double r = RNG.nextDouble() * total;
+        for (int i = 0; i < w.length; i++) {
+            r -= w[i];
+            if (r < 0.0) return pool.get(i);
+        }
+        return pool.get(pool.size() - 1);
     }
 
     private static int put(BarrelBlockEntity barrel, int slot, ItemStack stack) {

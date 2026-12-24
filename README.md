@@ -5,21 +5,23 @@ I've been working on it for a long time — it's got everything you'd want in an
 
 ---
 
-## Download (v1.2.3)
+## Download (v1.2.4)
 
 Grab the latest release from the [Releases page](https://github.com/lanofgajanan/Project-Undead-Realm-Modpack/releases/latest):
 
 | File | Size | Best For |
 |---|---:|---|
-| **`UNDEAD_REALM_MODPACK_V1.2.3.mrpack`** *(recommended)* | ~101 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 106 Modrinth mods directly from CDN) |
-| **`UNDEAD_REALM_MODPACK_V1.2.3.zip`** | ~456 MB | **TLauncher / manual / offline installs** — self-contained with all 156 mods |
-| **`undead_realm_ballistics-1.2.0.jar`** | ~298 KB | Standalone custom gameplay mod (already bundled inside both modpacks above) |
+| **`UNDEAD_REALM_MODPACK_V1.2.4.mrpack`** *(recommended)* | ~101 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 106 Modrinth mods directly from CDN) |
+| **`UNDEAD_REALM_MODPACK_V1.2.4.zip`** | ~456 MB | **TLauncher / manual / offline installs** — self-contained with all 156 mods |
+| **`undead_realm_ballistics-1.2.1.jar`** | ~298 KB | Standalone custom gameplay mod (already bundled inside both modpacks above) |
 
 > See [`INSTALL_README.txt`](INSTALL_README.txt) for step-by-step setup and recommended Java 21 ZGC flags, and [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) for gameplay mechanics, commands, and sorted keybinds.
 
 ---
 
-## What's New in v1.2.3 (`undead_realm_ballistics` v1.2.0)
+## What's New in v1.2.4 (`undead_realm_ballistics` v1.2.1)
+
+- **Gun Buyback Buff + Anti-Exploit** — guns now sell for 2–3 Cash Stacks scaling by tier (pistols 18 → rifles 27–30 Cash), but can never be resold for more than 90% of the cheapest discounted Supply Radio price (pistol buy prices raised), and high-value guns are rare in Supply Drops.
 
 - **Interactive Tactical HQ Chest GUI (`/hq`, `/terminal`, `/menu`)** — pure server-side 27-slot dashboard with live tooltips, glints, and left/right-click shortcuts for Sitrep, Bio-Satellite, Orbital Relay, Comm Towers, Supply Drops, Weekly Goal, Daily Contract/Stats, Hall of Fame/Last Death, Sell/Appraise Gun, Squad Comms, and the AP Combat Cheat Sheet.
 - **Upgraded Clickable/Hoverable Chat Dashboards** — framed interactive panels across `/bio-satellite`, `/relay`, `/tower`, `/supplydrop`, `/goal`, `/sitrep`, `/stats`, `/contract`, `/realmhall`, `/sellgun`, and the login briefing, plus screen titles on major milestones.

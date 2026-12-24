@@ -109,7 +109,36 @@ public final class SupplyRadioMerchant implements Merchant {
             int bonusPct = BallisticsConfig.RELAY_GUN_BUYBACK_BONUS_PCT.get();
             base = Math.max(base, (int) Math.round(base * (1.0 + bonusPct / 100.0)));
         }
+        // Anti-arbitrage: never pay more than 90% of the cheapest possible (fully discounted) radio price
+        // of the same gun, so buy-then-resell loops can never profit.
+        if (gunId != null) {
+            int lowest = lowestRadioBuyPrice(cfg, gunId.toString());
+            if (lowest > 0) {
+                base = Math.min(base, Math.max(1, (int) Math.floor(lowest * 0.9)));
+            }
+        }
         return base;
+    }
+
+    private static int lowestRadioBuyPrice(RadioTradesConfig.TradesFile cfg, String gunId) {
+        int best = -1;
+        if (cfg == null || cfg.channels == null) return best;
+        for (RadioTradesConfig.ChannelConfig ch : cfg.channels) {
+            if (ch == null || ch.offers == null) continue;
+            for (RadioTradesConfig.OfferEntry o : ch.offers) {
+                if (o == null || o.cost == null || o.result == null || o.result.tacz_gun == null) continue;
+                if (!gunId.equalsIgnoreCase(o.result.tacz_gun)) continue;
+                int unit;
+                if (o.cost.item != null && o.cost.item.endsWith(":cash_bundle")) unit = 9;
+                else if (o.cost.item != null && o.cost.item.endsWith(":cash")) unit = 1;
+                else continue;
+                int cnt = Math.min(64, Math.max(1, o.cost.count));
+                if (o.discountable) cnt = Math.min(cnt, applyDiscount(cnt, true, true));
+                int price = cnt * unit;
+                if (best < 0 || price < best) best = price;
+            }
+        }
+        return best;
     }
 
     public static void payoutCash(ServerPlayer player, int totalCash) {

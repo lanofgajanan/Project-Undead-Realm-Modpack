@@ -361,32 +361,32 @@ public final class RadioTradesConfig {
                 + "Un-modded TaCZ guns in your inventory also auto-appear at the top of Channel 4 (Salvage).";
 
         // Gun buyback prices (in single Survivor Cash; 9 Cash = 1 Cash Stack)
-        f.gunBuybackPrices.put("tacz:glock_17", 10);
-        f.gunBuybackPrices.put("tacz:m1911", 12);
-        f.gunBuybackPrices.put("tacz:cz75", 12);
-        f.gunBuybackPrices.put("tacz:m9a4", 14);
-        f.gunBuybackPrices.put("tacz:db_short", 12);
-        f.gunBuybackPrices.put("tacz:db_long", 14);
-        f.gunBuybackPrices.put("tacz:uzi", 18);
-        f.gunBuybackPrices.put("tacz:hk_mp5a5", 20);
-        f.gunBuybackPrices.put("tacz:kar98", 20);
-        f.gunBuybackPrices.put("tacz:m870", 22);
-        f.gunBuybackPrices.put("tacz:p90", 24);
-        f.gunBuybackPrices.put("tacz:vector45", 26);
-        f.gunBuybackPrices.put("tacz:spas_12", 26);
+        f.gunBuybackPrices.put("tacz:glock_17", 18);
+        f.gunBuybackPrices.put("tacz:m1911", 18);
+        f.gunBuybackPrices.put("tacz:cz75", 18);
+        f.gunBuybackPrices.put("tacz:m9a4", 18);
+        f.gunBuybackPrices.put("tacz:db_short", 18);
+        f.gunBuybackPrices.put("tacz:db_long", 20);
+        f.gunBuybackPrices.put("tacz:uzi", 22);
+        f.gunBuybackPrices.put("tacz:hk_mp5a5", 22);
+        f.gunBuybackPrices.put("tacz:kar98", 24);
+        f.gunBuybackPrices.put("tacz:m870", 20);
+        f.gunBuybackPrices.put("tacz:p90", 23);
+        f.gunBuybackPrices.put("tacz:vector45", 23);
+        f.gunBuybackPrices.put("tacz:spas_12", 24);
         f.gunBuybackPrices.put("tacz:ak47", 27);
         f.gunBuybackPrices.put("tacz:ak74m", 27);
-        f.gunBuybackPrices.put("tacz:ak12", 36);
-        f.gunBuybackPrices.put("tacz:m4a1", 36);
+        f.gunBuybackPrices.put("tacz:ak12", 30);
+        f.gunBuybackPrices.put("tacz:m4a1", 30);
 
-        f.defaultBuybackByType.put("pistol", 12);
-        f.defaultBuybackByType.put("smg", 20);
+        f.defaultBuybackByType.put("pistol", 18);
+        f.defaultBuybackByType.put("smg", 22);
         f.defaultBuybackByType.put("shotgun", 22);
-        f.defaultBuybackByType.put("rifle", 30);
-        f.defaultBuybackByType.put("sniper", 45);
-        f.defaultBuybackByType.put("mg", 48);
-        f.defaultBuybackByType.put("rpg", 54);
-        f.defaultBuybackByType.put("default", 15);
+        f.defaultBuybackByType.put("rifle", 27);
+        f.defaultBuybackByType.put("sniper", 30);
+        f.defaultBuybackByType.put("mg", 32);
+        f.defaultBuybackByType.put("rpg", 36);
+        f.defaultBuybackByType.put("default", 20);
 
         // Channel 0: Arms & Ammo
         List<OfferEntry> ch0 = new ArrayList<>();
@@ -395,11 +395,11 @@ public final class RadioTradesConfig {
         ch0.add(buyCash(1, 7, resAmmo("tacz:45acp", 10)));
         ch0.add(buyCash(1, 8, resAmmo("tacz:357mag", 6)));
         ch0.add(buyCash(1, 9, resAmmo("tacz:792x57", 8)));
-        ch0.add(buyCash(1, 24, resGun("tacz:glock_17", "SEMI", 17)));
-        ch0.add(buyCash(1, 28, resGun("tacz:m1911", "SEMI", 7)));
-        ch0.add(buyBundle(1, 3, resGun("tacz:cz75", "SEMI", 16)));
+        ch0.add(buyCash(1, 36, resGun("tacz:glock_17", "SEMI", 17)));
+        ch0.add(buyCash(1, 36, resGun("tacz:m1911", "SEMI", 7)));
+        ch0.add(buyBundle(1, 4, resGun("tacz:cz75", "SEMI", 16)));
         ch0.add(buyBundle(1, 4, resGun("tacz:m9a4", "SEMI", 17)));
-        ch0.add(buyCash(1, 34, resGun("tacz:db_short", "SEMI", 2)));
+        ch0.add(buyCash(1, 36, resGun("tacz:db_short", "SEMI", 2)));
         ch0.add(buyCash(2, 10, resAmmo("tacz:57x28", 16)));
         ch0.add(buyCash(2, 10, resAmmo("tacz:308", 6)));
         ch0.add(buyCash(2, 12, resAmmo("tacz:545x39", 10)));
