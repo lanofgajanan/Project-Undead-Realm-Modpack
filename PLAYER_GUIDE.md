@@ -272,6 +272,7 @@ You can only pick ONE class. Choose wisely.
   4. Industrial, Oil & Vehicles
   5. Salvage & Cash Exchange
   6. Bio-Salvage (Spore drops buyback + Ch.3 Syringe/Ice Canister/P.C.I.)
+  6. Bio-Salvage (Spore drops buyback + Ch.3 Syringe/Ice Canister/P.C.I.)
 - **Gun Appraisal & Buyback (ADS-Free!):**
   - **Method 1 — Channel 5 (1-Click UI):** Open a Supply Radio tuned to **Channel 5 (`107.6 MHz • Salvage`)** with an **empty hand**. Every un-modded TaCZ gun in your inventory automatically appears at the top of the trade list for 1-click sale!
   - **Method 2 — Command:** Stand within 8 blocks of any Supply Radio while holding a TaCZ gun and run `/appraise` or `/sellgun` (then `/sellgun confirm` within 10s).
@@ -346,6 +347,20 @@ You can only pick ONE class. Choose wisely.
   - High-Risk: **Super (25)** — spawns 10+ Spore mobs!
   - Left-Click in the 27-slot Launcher GUI calls a drop at your location; Right-Click pre-fills custom `X Z` coordinates in chat.
 - **Tiered TaCZ Ammo Boxes:** Normal & Ammo drops guarantee a pre-loaded **Iron Ammo Box** (upgrading to **Gold** on modifier/roll), and Super drops guarantee a pre-loaded **Gold Ammo Box** (upgrading to **Diamond** on modifier/Blood Signal/roll).
+
+### Supply Radio Ch.6 Bio-Salvage, Bio-Surge, Ammo Boxes & Copper (v1.2.6 / Ballistics 1.2.3)
+- **Channel 6 (`111.4 MHz • Bio-Salvage (Spore)`):**
+  - Sell **25 non-craftable Spore drops** from Chapter 1: bulk mob parts (`8–11` Cash), organs & lab drops (`7–18` Cash, `vigil_eye` = `2` Stacks), and Calamity boss trophies (`5–6` Cash Stacks).
+  - **Chapter 3 Bio-Research Gear (expensive, discountable):** `Syringe` (`6` Stacks), `Ice Canister` (`10` Stacks), and `P.C.I.` (`36` Stacks).
+- **Daily Bio-Research Surge (`+50%` Cash):** One rotating Spore drop pays **`+50%` Cash** every day (rotates midnight IST). Pinned at the top of Ch.6 and broadcast on Atmospheric Radio!
+- **Tiered TaCZ Ammo Boxes (Ch.1 Arms & Ammo):** Empty **Iron** (`2` Stacks, Ch.1), **Gold** (`5` Stacks, Ch.2), and **Diamond** (`10` Stacks, Ch.3).
+- **Copper Ingot Trades:** Buy `12x` for `6` Cash on Ch.4 (`Industrial`); sell `16x` for `3` Cash on Ch.5 (`Salvage`).
+
+### Combined Arms, Simple Enemy Mod & Serene Seasons (v1.2.7)
+- **Simple Enemy Mod:** RU/US patrols spawn around the world (`12%` gun drops, `35%` ammo drops). Craft a **Recruit Table** to hire allied PMCs (default: `16` Emeralds). Press `;` for Commander Menu.
+- **[TaCZ/SBW] Combined Arms:** Craft a **Tactical Data Terminal** (press `,`), **Doctrine Ledger**, and **Handheld Radio** (voice nets + fire missions). Hold `'` for the Quick Command Wheel; press `F7`/`F8` on Xaero's World Map for RTS Panel & Frontline Territory Mode. Friendly Medics auto-revive downed players via PlayerRevive! Artillery shelling & vehicle theft are disabled on the server.
+- **Serene Seasons:** Replaces Ecliptic Seasons with lightweight Glitchfiend seasons integrated with ToughAsNails temperature. Craft a **Calendar** or **Season Sensor** to track seasons.
+- **Distant Horizons:** Now client-side only — your client still builds LODs locally as you explore while the server runs faster with zero C2ME errors!
 
 ### Supply Radio Ch.6 Bio-Salvage, Bio-Surge, Ammo Boxes & Copper (v1.2.6 / Ballistics 1.2.3)
 - **Channel 6 (`111.4 MHz • Bio-Salvage (Spore)`):**

@@ -1,4 +1,4 @@
-Project Undead Realm — Client Modpack v1.2.6
+Project Undead Realm — Client Modpack v1.2.7
 =============================================
 Minecraft: 1.21.1
 Modloader: NeoForge 21.1.268
@@ -6,14 +6,14 @@ Java:      Java 21 (64-bit)
 Core Mod:  undead_realm_ballistics 1.2.3
 
 Recommended Install — Prism Launcher / Modrinth App / ATLauncher:
-1. Drag and drop UNDEAD_REALM_MODPACK_V1.2.6.mrpack directly into your launcher.
+1. Drag and drop UNDEAD_REALM_MODPACK_V1.2.7.mrpack directly into your launcher.
 2. The launcher automatically downloads Modrinth mods, installs NeoForge
    21.1.268, and places all configs, KubeJS scripts, custom mods, and pre-sorted
    zero-conflict keybinds (options.txt).
 
 Manual / TLauncher / Offline Install:
 1. Create a fresh Minecraft 1.21.1 instance with NeoForge 21.1.268.
-2. Extract UNDEAD_REALM_MODPACK_V1.2.6.zip and copy mods/, config/, kubejs/,
+2. Extract UNDEAD_REALM_MODPACK_V1.2.7.zip and copy mods/, config/, kubejs/,
    resourcepacks/, and options.txt into your instance's .minecraft/ (or minecraft/) folder.
    (Note: TaCZ automatically extracts its default gun pack into tacz/ on first launch.
    options.txt ONLY sets keybinds + autoJump:false — your graphics/FOV stay yours!)
@@ -23,25 +23,34 @@ Performance Settings:
 - Recommended JVM args (smooth low-stutter GC on Java 21):
   -XX:+UseZGC -XX:+ZGenerational -XX:+ZUncommit -XX:ZUncommitDelay=30
 
-What's New in v1.2.6 (undead_realm_ballistics 1.2.3):
-- New 6th Supply Radio Channel — Ch.6 (111.4 MHz • Bio-Salvage (Spore)):
-  - 25 non-craftable Spore sell offers (Ch.1, non-discountable):
-    - Tier 1 bulk mob drops: 8–11 Cash (fiber, claw, armor, tendons, fang, spike,
-      tumor, wing membrane, innards, spine segment).
-    - Tier 2 organs & lab drops: 7–18 Cash (heart, cerebrum, sacks, sickle/shield
-      fragments, spleen, organoid membrane, documents, vigil eye = 2 Stacks).
-    - Tier 3 Calamity boss trophies: 5–6 Cash Stacks (ligaments, fins, amalgamated
-      heart, hyperbolized liver, acidic gland).
-  - Expensive Chapter 3 ONLY Bio-Research gear (discountable):
-    - Syringe (6 Cash Stacks), Ice Canister (10 Cash Stacks), P.C.I. (36 Cash Stacks).
-- Daily Bio-Research Surge (+50% Cash):
-  - 1 rotating Spore item pays +50% Cash each day (rotates midnight IST),
-    pinned at the top of Ch.6 and announced on Atmospheric Radio live dispatches.
-- Tiered TaCZ Ammo Boxes in Ch.1 (Arms & Ammo):
-  - Iron Ammo Box (2 Stacks, Ch.1), Gold (5 Stacks, Ch.2), Diamond (10 Stacks, Ch.3).
-- Copper Ingot Trades:
-  - Buy 12x Copper Ingot for 6 Cash on Ch.4 (Industrial).
-  - Sell 16x Copper Ingot for 3 Cash on Ch.5 (Salvage) — zero arbitrage.
-- Includes everything from v1.2.5: 43-node radial class skill trees, 7 Supply Drops
-  + 27-slot Launcher GUI, tiered pre-loaded Ammo Boxes in drops, Tactical HQ GUI (/hq),
-  ADS-free gun selling, DH 3.5.0 & JEI sync, Voice Chat (24454/udp), sorted keybinds.
+What's New in v1.2.7 (Performance Overhaul + Combined Arms + Serene Seasons):
+- NEW MODS ADDED:
+  - [TaCZ/SBW] Combined Arms 0.1.8a (tacz_sewv) — NPCs crew Superb Warfare tanks,
+    helicopters, mortars, and TOWs; Doctrine Ledger, Tactical Data Terminal, Quick
+    Command Wheel, Xaero's World Map RTS Panel & Frontline Territory Mode, Handheld
+    Radio (Simple Voice Chat nets), Medics (PlayerRevive auto-revive), Combat Engineers,
+    FOB fortifications (sandbags, trenches, helipads, runways, ammo stockpiles, FPAS),
+    and desert/forest outposts.
+  - TaCZ: Simple Enemy Mod (UNOFFICIAL PORT 1.21.1-0.1.6-hotfix.1) — RU/US hostile
+    factions and recruitable allied PMCs (Recruit Table, 16 Emeralds default) with
+    tactical cover, suppression, hearing, and squad combat memory.
+  - Serene Seasons 10.1.0.9 — lightweight Glitchfiend replacement for Ecliptic Seasons
+    with native ToughAsNails seasonal temperature integration, Calendar, and Season Sensor.
+- REMOVED FOR PERFORMANCE (client + server unless noted):
+  - Create Aeronautics + Sable + Veil (client), Ecliptic Seasons, TaCZ Pack Upgrader,
+    GWOLF's API + GWOLFLib + Mod File Verifier API + End Memory Leak API,
+    Berezka API TaCZ Addon, InControl, Custom BattleRoyale, TaCZ Armor Scaling.
+  - Distant Horizons 3.5.0 removed from SERVER only (still kept on clients — fixes
+    the server-side C2ME ClassCastException and removes 95 MB server SQLite load!).
+  - Kept hidden dependencies of kept mods: resourcefulconfig (structure_layout_optimizer),
+    berezka_api (the_lost_city), and client-only anvianslib (SodiumExtraInformation).
+- BALANCED SERVER TUNING:
+  - Economy: gunDropChance = 0.12 (12%), ammoDropChance = 0.35 (35%).
+  - Base safety: shellingEventsEnabled = false, autoBoardStealsPlayerVehicles = false.
+  - 2-OCPU smooth combat: largeCombat, naval, planes, overflight disabled for launch;
+    ground patrols, armored vehicles, convoys, derelicts, FOBs & rare helis enabled.
+- NEW ZERO-CONFLICT KEYBINDS (auto-applied in options.txt):
+  - SEM Commander Menu: ; | Quick Command Wheel: ' | TDT: , | Map Markers: .
+  - Dismiss Toast: Backslash | Spawn Zone Map: 0 | Voice Order: F6 | RTS Panel: F7 | Frontline: F8
+- Includes everything from v1.2.6 (Ballistics 1.2.3 Ch.6 Bio-Salvage, Daily Bio-Surge,
+  Ammo Boxes, Copper trades, 43-node radial skill trees, 7 Supply Drops & /hq GUI).

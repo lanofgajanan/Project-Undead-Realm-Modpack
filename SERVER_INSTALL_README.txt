@@ -1,4 +1,4 @@
-Project Undead Realm — Dedicated Server Pack v1.2.6
+Project Undead Realm — Dedicated Server Pack v1.2.7
 ===================================================
 Minecraft: 1.21.1
 Modloader: NeoForge 21.1.268
@@ -25,8 +25,13 @@ Java & JVM Notes:
   - If using Java 21, remove the `-XX:+UseCompactObjectHeaders` line from user_jvm_args.txt.
 
 Key Server Tuning Included:
-- Distant Horizons 3.5.0: savedLodsOnly=true, enableRealTimeUpdates=false,
-  chunkGeneratorMode="SURFACE", threadRunTimeRatio="0.2" (prevents chunk-gen lag spikes).
+- Distant Horizons 3.5.0 is now CLIENT-ONLY (removed from server to fix C2ME
+  ClassCastException and drop 95 MB server SQLite load).
+- Sable, Create Aeronautics, Ecliptic Seasons, BattleRoyale, ArmorScaling,
+  InControl, GWOLF suite, TaCZ Pack Upgrader, and Berezka TaCZ Addon removed.
+- Added Simple Enemy Mod (12% gun drop, 35% ammo drop), Combined Arms 0.1.8a
+  (shelling=false, autoBoardSteals=false, 2-OCPU throttled events), and
+  Serene Seasons 10.1.0.9 (ToughAsNails integration).
 - server.properties: region-file-compression=lz4, simulation-distance=5, view-distance=7.
   (NOTE: online-mode is set to false to match our Tailscale private server — change to
    online-mode=true if hosting publicly!)
