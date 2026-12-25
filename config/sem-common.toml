@@ -1,12 +1,12 @@
 [general_settings]
 	#When set to true, soldiers will spawn in villages. When set to false, the event is disabled
-	enableVillageGarrison = true
+	enableVillageGarrison = false
 
 [Factions]
 	#If true, Ru Units will be friendly with Players and PMC Units
-	ruUnitsFriendly = false
+	ruUnitsFriendly = true
 	#If true, Us Units will be friendly with Players and PMC Units
-	usUnitsFriendly = false
+	usUnitsFriendly = true
 
 [unit_attributes]
 	#Max Health for All Units
@@ -86,7 +86,7 @@
 	#Minimum ticks between repeated line-of-sight checks against the same target.
 	# Default: 4
 	# Range: 1 ~ 40
-	aiLosCacheTicks = 4
+	aiLosCacheTicks = 8
 
 [tactical_ai_phase_2]
 	#Use scored tactical cover selection instead of returning the first adjacent blocking block.
@@ -98,7 +98,7 @@
 	#Cooldown applied after expensive cover searches to protect server performance.
 	# Default: 30
 	# Range: 5 ~ 200
-	coverSearchCooldownTicks = 30
+	coverSearchCooldownTicks = 45
 	#Additional radius used for the relaxed fallback cover pass after strict cover search fails.
 	# Default: 4
 	# Range: 0 ~ 12
@@ -110,7 +110,7 @@
 	#Maximum number of cheap cover candidates scored per search pass before path validation. Lower values protect TPS in large fights.
 	# Default: 96
 	# Range: 8 ~ 512
-	coverSearchMaxCandidates = 96
+	coverSearchMaxCandidates = 48
 	#Maximum number of vanilla createPath checks allowed per cover/evasion search pass. Pathfinding is intentionally deferred to the top-scored candidates only.
 	# Default: 3
 	# Range: 1 ~ 32
@@ -118,7 +118,7 @@
 	#Global server-thread budget for expensive cover searches per tick. Extra units retry with a short jittered delay.
 	# Default: 2
 	# Range: 1 ~ 20
-	coverSearchesPerTick = 2
+	coverSearchesPerTick = 1
 	#Small per-unit retry jitter when the global cover-search budget is exhausted, preventing synchronized pathfinding spikes.
 	# Default: 6
 	# Range: 1 ~ 40
@@ -234,17 +234,17 @@
 	#Per-unit interval for scanning close-threat target switches while already engaged.
 	# Default: 6
 	# Range: 1 ~ 40
-	closeThreatSwitchScanIntervalTicks = 6
+	closeThreatSwitchScanIntervalTicks = 12
 	#Automatically run Spark profiler for each /sem test loop_all scenario and attach the Spark URL to the scenario JSONL log. Requires Spark to be installed.
-	enableSemLoopSparkProfiling = true
+	enableSemLoopSparkProfiling = false
 	#Ticks to wait after scenario setup before starting Spark profiling in /sem test loop_all. This keeps arena setup, spawning, loadout assignment and first-tick initialization out of the profiler.
 	# Default: 40
 	# Range: 0 ~ 600
 	semLoopSparkWarmupTicks = 40
 	#Log lightweight server-tick timing samples and slow-tick warnings into active /sem scenario JSONL logs.
-	enableSemTickProfiler = true
+	enableSemTickProfiler = false
 	#Write periodic TICK_SAMPLE entries while a /sem scenario is running. TICK_WARN entries are still written when the threshold is exceeded.
-	enableSemTickSamples = true
+	enableSemTickSamples = false
 	#Interval for periodic TICK_SAMPLE entries in active /sem scenario logs.
 	# Default: 20
 	# Range: 1 ~ 1200
@@ -263,56 +263,56 @@
 	#Global cooldown ticks between events. 20 ticks = 1 second. 4800 = 4 minutes
 	# Default: 4800
 	# Range: 100 ~ 72000
-	eventGlobalCooldownTicks = 4800
+	eventGlobalCooldownTicks = 12000
 	#Ticks between event evaluation attempts per player. 20 ticks = 1 second. Default: 1200 = 1 minute
 	# Default: 1200
 	# Range: 100 ~ 72000
-	eventTickWindow = 1200
+	eventTickWindow = 2400
 	#Base spawn chance for Patrol Event (per minute)
 	# Default: 0.1
 	# Range: 0.01 ~ 1.0
-	patrolBaseChance = 0.1
+	patrolBaseChance = 0.03
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Patrol Event
 	# Default: 0.15
 	# Range: 0.01 ~ 0.5
-	patrolFailureMultiplier = 0.15
+	patrolFailureMultiplier = 0.03
 	#--------------------------------------------------
 	#Minimum squad size for Patrol Event
 	# Default: 3
 	# Range: 1 ~ 10
-	patrolMinSize = 3
+	patrolMinSize = 2
 	#Maximum squad size for Patrol Event
 	# Default: 4
 	# Range: 1 ~ 20
-	patrolMaxSize = 4
+	patrolMaxSize = 3
 	#Base spawn chance for Combat Event (per minute)
 	# Default: 0.08
 	# Range: 0.01 ~ 1.0
-	combatBaseChance = 0.08
+	combatBaseChance = 0.01
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Combat Event
 	# Default: 0.12
 	# Range: 0.01 ~ 0.5
-	combatFailureMultiplier = 0.12
+	combatFailureMultiplier = 0.01
 	#--------------------------------------------------
 	#Minimum squad size for Combat Event (per faction)
 	# Default: 3
 	# Range: 1 ~ 10
-	combatMinSize = 3
+	combatMinSize = 1
 	#Maximum squad size for Combat Event (per faction)
 	# Default: 5
 	# Range: 1 ~ 20
-	combatMaxSize = 5
+	combatMaxSize = 1
 	#Base spawn chance for Cave Extraction Event (per minute)
 	# Default: 0.02
 	# Range: 0.01 ~ 1.0
-	caveBaseChance = 0.02
+	caveBaseChance = 0.01
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Cave Extraction Event
 	# Default: 0.2
 	# Range: 0.01 ~ 0.5
-	caveFailureMultiplier = 0.2
+	caveFailureMultiplier = 0.01
 	#--------------------------------------------------
 	#Minimum squad size for Cave Extraction Event
 	# Default: 2

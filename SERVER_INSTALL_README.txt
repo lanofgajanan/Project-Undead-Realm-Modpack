@@ -1,8 +1,8 @@
-Project Undead Realm — Dedicated Server Pack v1.2.7
+Project Undead Realm — Dedicated Server Pack v1.2.8
 ===================================================
 Minecraft: 1.21.1
 Modloader: NeoForge 21.1.268
-Core Mod:  undead_realm_ballistics 1.2.3 (100% server-side compatible)
+Core Mod:  undead_realm_ballistics 1.2.4 (100% server-side compatible)
 
 Setup Instructions:
 1. Install the NeoForge 21.1.268 dedicated server into a fresh folder:
@@ -29,9 +29,10 @@ Key Server Tuning Included:
   ClassCastException and drop 95 MB server SQLite load).
 - Sable, Create Aeronautics, Ecliptic Seasons, BattleRoyale, ArmorScaling,
   InControl, GWOLF suite, TaCZ Pack Upgrader, and Berezka TaCZ Addon removed.
-- Added Simple Enemy Mod (12% gun drop, 35% ammo drop), Combined Arms 0.1.8a
-  (shelling=false, autoBoardSteals=false, 2-OCPU throttled events), and
-  Serene Seasons 10.1.0.9 (ToughAsNails integration).
+- Added Simple Enemy Mod (friendly RU/US, 12% gun drop, 35% ammo drop, no
+  village garrisons, SEM profilers off), Combined Arms 0.1.8a (auto-allied
+  RU<->US via Ballistics 1.2.4, derelict-only events, boosted 512m/1024m FOB
+  support ranges, aggressive 2-OCPU #PERF. tuning), and Serene Seasons 10.1.0.9.
 - server.properties: region-file-compression=lz4, simulation-distance=5, view-distance=7.
   (NOTE: online-mode is set to false to match our Tailscale private server — change to
    online-mode=true if hosting publicly!)

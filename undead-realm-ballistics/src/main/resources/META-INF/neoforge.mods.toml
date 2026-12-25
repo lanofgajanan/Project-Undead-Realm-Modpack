@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="undead_realm_ballistics"
-version="1.2.3"
+version="1.2.4"
 displayName="Undead Realm Ballistics"
 authors="Project Undead Realm"
 description='''
@@ -21,6 +21,7 @@ Unified core gameplay mod for Project Undead Realm:
 - Saturday Blood Moon siege (timezone-aware, ground-surface spawning, admin commands)
 - Live-generated in-game Ballistics Manual handbook
 - Native SuperbWarfare firearm/part recipe removal
+- Optional [TaCZ/SBW] Combined Arms peaceful RU <-> US auto-alliance on server start
 '''
 
 [[mixins]]

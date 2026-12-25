@@ -6,7 +6,7 @@
 	gracePeriodDays = 5
 	#Allow ground vehicles (ground pool) in events: distant fights, large battles, convoys,
 	#invasions and village garrisons.
-	groundInEvents = true
+	groundInEvents = false
 	#Chance an RU ground vehicle appears when Simple Enemy Mod rolls a distant fight.
 	# Default: 0.12
 	# Range: 0.0 ~ 1.0
@@ -16,7 +16,7 @@
 	# Range: 0.0 ~ 1.0
 	groundSpawnChanceUs = 0.12
 	#Allow helicopters (rotor pool) in events: distant fights and large battles.
-	rotorInEvents = true
+	rotorInEvents = false
 	#Chance an RU helicopter appears when Simple Enemy Mod rolls a distant fight.
 	#Rolled separately from the ground vehicle, so a fight can bring both.
 	# Default: 0.06
@@ -47,10 +47,10 @@
 	#After an event fires for a player, marks cannot fire for that player for this long.
 	# Default: 180
 	# Range: 0 ~ 3600
-	eventMarkCooldownSeconds = 420
+	eventMarkCooldownSeconds = 480
 	#A player who stays in one area but keeps playing has their marks drift in toward them, so
 	#staying put is not a way to avoid events. Idle (AFK) players are never crept on.
-	eventMarkCreep = true
+	eventMarkCreep = false
 	#How long a player must stay within 32 blocks before marks creep in.
 	# Default: 300
 	# Range: 60 ~ 1800
@@ -66,7 +66,7 @@
 	# Range: 0.0 ~ 1.0
 	planeSpawnChanceUs = 0.02
 	#Allow convoy events (vehicles on the move).
-	convoyEventsEnabled = true
+	convoyEventsEnabled = false
 	#Starting chance each time Simple Enemy Mod checks for a convoy.
 	# Default: 0.06
 	# Range: 0.0 ~ 1.0
@@ -116,7 +116,7 @@
 	# Range: 0 ~ 12
 	navalSurfacePerSide = 4
 	#Allow invasion events (attackers vs a defended position).
-	invasionEventsEnabled = true
+	invasionEventsEnabled = false
 	#Starting chance each time Simple Enemy Mod checks for an invasion.
 	# Default: 0.03
 	# Range: 0.0 ~ 1.0
@@ -184,7 +184,7 @@
 	#How much the derelict chance grows after each miss.
 	# Default: 0.05
 	# Range: 0.0 ~ 1.0
-	derelictFailureMultiplier = 0.05
+	derelictFailureMultiplier = 0.04
 	#How healthy a derelict hull is (0.15 = 15%). Keep this below autoBoardMinHealthFraction
 	#so nearby enemy infantry do not climb in and drive it away.
 	# Default: 0.15
@@ -193,7 +193,7 @@
 	#Max survivors standing near a derelict hull.
 	# Default: 4
 	# Range: 0 ~ 12
-	derelictGuards = 4
+	derelictGuards = 3
 	#How much ammo is left inside a derelict hull.
 	# Default: 2
 	# Range: 0 ~ 64
@@ -213,7 +213,7 @@
 	# Range: 1 ~ 3
 	overflightPlanes = 1
 	#Let village garrisons sometimes get one crewed tank.
-	garrisonVehiclesEnabled = true
+	garrisonVehiclesEnabled = false
 	#Chance a village garrison gets that tank.
 	# Default: 0.5
 	# Range: 0.0 ~ 1.0
@@ -251,12 +251,12 @@
 	#Player corpses are untouched. 0 = never (CorpseMod's own rules only).
 	# Default: 20
 	# Range: 0 ~ 1440
-	unitCorpseDespawnMinutes = 10
+	unitCorpseDespawnMinutes = 8
 	#Keep at most this many SEM unit corpses per dimension; the oldest is removed, loot included.
 	#Counts corpses spawned since the server started. Player corpses are untouched. 0 = no cap.
 	# Default: 64
 	# Range: 0 ~ 4096
-	unitCorpseMaxPerDimension = 20
+	unitCorpseMaxPerDimension = 16
 
 [npc_armor]
 	#Give armor to spawned Simple Enemy Mod soldiers.
@@ -326,7 +326,7 @@
 	#Max vehicles one of those bases can have.
 	# Default: 5
 	# Range: 1 ~ 16
-	structureVehicleMaxCount = 2
+	structureVehicleMaxCount = 1
 	#In-game days until bases go from 1 vehicle up to the max.
 	# Default: 24
 	# Range: 0 ~ 1000
@@ -375,7 +375,7 @@
 	#may draw a few extra ticks of fire.
 	# Default: 8
 	# Range: 1 ~ 40
-	aiLosCacheTicks = 8
+	aiLosCacheTicks = 12
 	#How many degrees off-target an AI crew may still pull the trigger.
 	#Wider = more missed shots but less sitting silent. Existing configs keep their old value until you edit them.
 	# Default: 35.0
@@ -562,7 +562,7 @@
 	#Pistols PMC Commanders may carry (TACZ gun ids).
 	commanderSidearmPool = ["tacz:m9a1", "tacz:m1911", "tacz:glock_17"]
 	#RU/US engineers may deploy and fly attack drones. Off parks any drone they already have out.
-	engineerDronesEnabled = true
+	engineerDronesEnabled = false
 	#Max attack drones each RU/US engineer may have out at once.
 	# Default: 1
 	# Range: 0 ~ 8
@@ -608,7 +608,7 @@
 	#If on, RU/US may take vehicles you have driven before. Off by default.
 	autoBoardStealsPlayerVehicles = false
 	#Idle RU/US drivers may tow friendly hulls flagged as needing recovery.
-	towAutoEnabled = true
+	towAutoEnabled = false
 	#How far (blocks) a tower looks for stuck/submerged allies. Values above 64 are expensive.
 	# Default: 64.0
 	# Range: 8.0 ~ 128.0
@@ -626,15 +626,15 @@
 	# Range: 4.0 ~ 128.0
 	towPlayerOrderMaxDistance = 16.0
 	#Idle RU/US soldiers may crew an empty, unclaimed mortar (same feature as autoBoardEnabled, for mortars).
-	autoManMortarEnabled = true
+	autoManMortarEnabled = false
 	#How far (blocks) they look for empty mortars.
 	# Default: 32.0
 	# Range: 4.0 ~ 128.0
 	autoManMortarScanRadius = 32.0
 	#RU/US combat engineers may dig one foxhole trench on their own.
-	combatEngineerDigEnabled = true
+	combatEngineerDigEnabled = false
 	#Idle RU/US soldiers may claim nearby trench networks, emplacements, or free sandbags.
-	autoEntrenchEnabled = true
+	autoEntrenchEnabled = false
 	#How far (blocks) they look for trench cells, emplacements, or sandbags.
 	# Default: 48.0
 	# Range: 8.0 ~ 128.0
@@ -642,7 +642,7 @@
 	#How far sideways (blocks) crewed vehicles look for enemies.
 	# Default: 96.0
 	# Range: 8.0 ~ 128.0
-	vehicleTargetScanRadius = 96.0
+	vehicleTargetScanRadius = 80.0
 	#How far up/down (blocks) crewed vehicles look for enemies.
 	#For ground hulls this is the downward half and the legacy upward half; upward for
 	#ground AA is vehicleTargetScanAirHeight. Helicopters and planes keep this band
@@ -658,7 +658,7 @@
 	#How often (game ticks) crewed vehicles refresh their target list.
 	# Default: 30
 	# Range: 1 ~ 200
-	vehicleTargetScanIntervalTicks = 30
+	vehicleTargetScanIntervalTicks = 40
 	#Crewed vehicles only lock enemies they can see (no wall hacks).
 	vehicleTargetRequireLineOfSight = true
 	#Faction contact board: what one unit has spotted, the rest of its side may act on.
@@ -682,7 +682,7 @@
 	contactBoardMoveThreshold = 6.0
 	#Wide detection: crewed vehicles detect each other out to wideScanRadius with no raycast.
 	#Off = only the close scan and setTarget locks feed the contact board.
-	wideScanEnabled = true
+	wideScanEnabled = false
 	#How far (blocks) crewed vehicles detect each other. HARD SERVER DEPENDENCY: both entities must be
 	#loaded (view-distance) and ticking (simulation-distance). 256 needs both >= 16 chunks; on a
 	#stock 10/10 server the effective range is about 160. A warning is logged at startup.
@@ -698,12 +698,12 @@
 	#so it bounds how stale their candidate lists can be.
 	# Default: 20
 	# Range: 5 ~ 100
-	combatantIndexIntervalTicks = 20
+	combatantIndexIntervalTicks = 30
 	#PERF. Max ground-vehicle path searches per level per game tick (0 = unlimited, the old behaviour).
 	#A search costs ~5 ms; a deferred hull keeps following its current route until it gets a slot.
 	# Default: 0
 	# Range: 0 ~ 16
-	pathSearchesPerTick = 0
+	pathSearchesPerTick = 1
 	#PERF. A hull deferred by pathSearchesPerTick this long (game ticks) searches anyway, so none starves.
 	# Default: 10
 	# Range: 1 ~ 100
@@ -712,12 +712,12 @@
 	#turns long detours into partial paths.
 	# Default: 512
 	# Range: 128 ~ 1024
-	pathMaxVisitedNodes = 512
+	pathMaxVisitedNodes = 256
 	#PERF. Horizontal reach (blocks) of one ground-vehicle path search (32 = old behaviour). Lower is
 	#cheaper; far destinations are reached in more partial legs.
 	# Default: 32
 	# Range: 16 ~ 48
-	pathSearchRange = 32
+	pathSearchRange = 24
 	#Preferred pathways: a unit must be within this distance (blocks) of either END node to take the
 	#path from that end. Hulls add their own width. Nobody joins mid-path.
 	# Default: 16.0
@@ -745,27 +745,27 @@
 	#A block changed in front of a hull is seen up to this many ticks late.
 	# Default: 5
 	# Range: 1 ~ 20
-	sensorColumnTtlTicks = 5
+	sensorColumnTtlTicks = 8
 	#PERF. How often (game ticks) a moving hull scans for trees it is pushing (1 = old behaviour).
 	#Trees still fall after the same contact time, up to this many ticks later.
 	# Default: 3
 	# Range: 1 ~ 10
-	treeScanIntervalTicks = 3
+	treeScanIntervalTicks = 5
 	#PERF. Time budget (nanoseconds) for cover-table baking per tick, on top of the cell budget
 	#(0 = cell budget only, the old behaviour). Unbaked cover reads as exposed.
 	# Default: 0
 	# Range: 0 ~ 5000000
-	coverBakeNanosPerTick = 0
+	coverBakeNanosPerTick = 1000000
 	#PERF. How far (blocks) the cover table looks for an occluder (48 = old behaviour). Occluders
 	#further than this count as open ground.
 	# Default: 48
 	# Range: 16 ~ 48
-	coverMaxRange = 48
+	coverMaxRange = 32
 	#PERF. An idle ground hull (no target, no order) with no player within this many blocks runs
 	#cheaper: lowest path priority and doubled sensor/tree intervals (0 = off).
 	# Default: 0.0
 	# Range: 0.0 ~ 512.0
-	groundFarLodBlocks = 0.0
+	groundFarLodBlocks = 64.0
 	#How far (blocks) to count nearby allies when deciding to hold or fall back.
 	# Default: 128.0
 	# Range: 0.0 ~ 256.0
@@ -782,20 +782,20 @@
 	#Raising this cuts pathfinding cost while chasing a moving target.
 	# Default: 40
 	# Range: 5 ~ 200
-	pathRecalcCooldownTicks = 40
+	pathRecalcCooldownTicks = 60
 	#Back-off (game ticks) after a failed A* search before trying again.
 	# Default: 60
 	# Range: 10 ~ 400
-	pathFailCooldownTicks = 60
+	pathFailCooldownTicks = 100
 	#Force a fresh A* search even if the destination has not drifted, after this many game ticks.
 	# Default: 100
 	# Range: 20 ~ 600
-	pathMaxAgeTicks = 100
+	pathMaxAgeTicks = 160
 	#Recompute the ground path when the destination moves more than this many blocks.
 	#Combat chases a live target, so a small value repaths nearly every second.
 	# Default: 6.0
 	# Range: 1.0 ~ 32.0
-	pathTargetDriftBlocks = 6.0
+	pathTargetDriftBlocks = 8.0
 	#Client-only. Komodo's retained-rendering fallback (used for the first frame or two of a
 	#newly seen vehicle model+texture, before its GPU-instanced path is baked) can call into
 	#vanilla's DynamicTexture off the render thread, which crashes the client with an NPE on
@@ -814,14 +814,14 @@
 	patrolRotateIntervalTicks = 3600
 	#Ship crews with nothing to do may wander nearby on water.
 	#Ground hulls use hybrid idle (IDLE_HOLD / IDLE_TRAVEL) when idleHybridEnabled.
-	idleWanderEnabled = true
+	idleWanderEnabled = false
 	#Max wander distance (blocks) from where they started waiting.
 	# Default: 16
 	# Range: 4 ~ 64
 	idleWanderRadius = 16
 	#Ground crews use polygon formation hold + constant-bearing travel when idle
 	#instead of random wander. Ships still use idleWanderEnabled.
-	idleHybridEnabled = true
+	idleHybridEnabled = false
 	#Friendly idle ground vehicles within this range form an idle group.
 	# Default: 50.0
 	# Range: 8.0 ~ 128.0
@@ -884,9 +884,9 @@
 	#How often (game ticks) a ground crew rethinks attack / hold / fall back.
 	# Default: 30
 	# Range: 5 ~ 200
-	utilityRefreshIntervalTicks = 30
+	utilityRefreshIntervalTicks = 40
 	#RU/US crews can call mortars/TOWs/air support without holding a radio item.
-	factionOrganicComms = true
+	factionOrganicComms = false
 	#HUD notifications reach a player only while they carry a handheld radio. Off = everyone gets them.
 	notificationsRequireRadio = true
 	#With Simple Voice Chat installed, talking with a handheld radio in hand reaches allied radios on the same net.
@@ -1064,7 +1064,7 @@
 	#leash near the bubble size recalls it in the middle of every run-in.
 	# Default: 512.0
 	# Range: 32.0 ~ 4096.0
-	planeCommandRadius = 512.0
+	planeCommandRadius = 1024.0
 	#Hard limit (blocks) on how far ANY AI plane may get from the nearest player. Past it
 	#the plane turns back toward that player, whatever it was doing, and is released again
 	#inside 80% of it. Bounds force-loaded chunks and stops planes wandering off forever.
@@ -1072,7 +1072,7 @@
 	#No player in the dimension: no limit (nothing to measure from).
 	# Default: 384.0
 	# Range: 192.0 ~ 2048.0
-	planeMaxRange = 384.0
+	planeMaxRange = 1024.0
 	#Widest angle (degrees) off the gun line at which a plane will fire guns, rockets
 	#and bombs. This is a ceiling, not the gate itself: the plane works out the angle
 	#at which the shot would still land inside the weapon's own blast radius at the
@@ -1324,7 +1324,7 @@
 	#Needs to be long enough for mortar range (raise toward ~2000 for the longest guns).
 	# Default: 768.0
 	# Range: 16.0 ~ 2048.0
-	mortarRadioRange = 768.0
+	mortarRadioRange = 1024.0
 
 [chunk_tickets]
 	#Drop a helicopter/plane/mortar/artillery chunk ticket while a player is already
@@ -1412,7 +1412,7 @@
 	#How far (blocks) Quick Evac looks for owned PMC helicopters with a free seat.
 	# Default: 256.0
 	# Range: 16.0 ~ 512.0
-	quickEvacHeliSearchRadius = 256.0
+	quickEvacHeliSearchRadius = 512.0
 	#How far (blocks) from the player Quick Evac pulls owned on-foot PMCs
 	#(default unit pick; ignored when the client ribbon-only toggle is on).
 	# Default: 48.0
@@ -1528,7 +1528,7 @@
 	#How often (game ticks) the server refreshes map markers.
 	# Default: 20
 	# Range: 5 ~ 200
-	mapSyncIntervalTicks = 20
+	mapSyncIntervalTicks = 40
 	#How far (blocks) your side can spot enemy markers (via you or your crews).
 	# Default: 128.0
 	# Range: 0.0 ~ 512.0
@@ -1785,7 +1785,7 @@
 	#Ticks between threat scans per FOB.
 	# Default: 20
 	# Range: 1 ~ 200
-	fobThreatEvalIntervalTicks = 20
+	fobThreatEvalIntervalTicks = 40
 	#Default Periodic Refill interval for a new FOB (ticks, 20 = 1 second; 0 = off).
 	#Every interval the FOB sends its assigned on-foot PMCs that are low on ammo to the
 	#stockpile, if it holds ammo they can use. Editable per FOB at the quarters bench.

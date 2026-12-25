@@ -115,6 +115,9 @@ public final class BallisticsConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_BIOMONITOR_ALERTS;
     public static final ModConfigSpec.BooleanValue ENABLE_CALAMITY_ALERTS;
 
+    // [combined_arms]
+    public static final ModConfigSpec.BooleanValue AUTO_ALLY_COMBINED_ARMS_FACTIONS;
+
     // [satellite]
     public static final ModConfigSpec.BooleanValue ENABLE_BIO_SATELLITE;
     public static final ModConfigSpec.IntValue SAT_HULL_TARGET;
@@ -760,6 +763,16 @@ public final class BallisticsConfig {
         SUPPLY_DROP_ENABLE_MODIFIERS = BUILDER
                 .comment("Roll random drop modifiers (Armory Surplus, Field Hospital, Ordnance Cache, Spec-Ops Jackpot, Rough Re-entry, Blood Signal). Default: true")
                 .define("enableDropModifiers", true);
+        BUILDER.pop();
+
+        BUILDER.comment(
+                "------------------------------------------------------------------------------",
+                " [combined_arms] Optional [TaCZ/SBW] Combined Arms peaceful faction alliance",
+                "------------------------------------------------------------------------------"
+        ).push("combined_arms");
+        AUTO_ALLY_COMBINED_ARMS_FACTIONS = BUILDER
+                .comment("When true and tacz_sewv is loaded, automatically allies RU and US factions on server start so soldiers never fight each other (still fight Spore, monsters & Pillagers). Default: true")
+                .define("autoAllyCombinedArmsFactions", true);
         BUILDER.pop();
 
         SPEC = BUILDER.build();

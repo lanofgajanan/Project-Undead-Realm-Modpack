@@ -262,7 +262,7 @@ You can only pick ONE class. Choose wisely.
 
 ---
 
-## Server Systems & Commands (v1.2.6 / Ballistics 1.2.3)
+## Server Systems & Commands (v1.2.8 / Ballistics 1.2.4)
 
 ### Supply Radio (Black Market Terminal)
 - **6 Channels** (`Sneak + Right-click` empty-handed to cycle channels 1–6):
@@ -340,7 +340,7 @@ You can only pick ONE class. Choose wisely.
 - **No buy-then-resell profit:** a gun can never be sold for more than 90% of the cheapest possible (fully discounted) Supply Radio price. Cheap pistol buy prices were raised to match.
 - **Supply Drop guns:** guns whose sell value is a big share of the drop price are rare (or never) in drops.
 
-### Radial Skill Trees, 7 Supply Drops & Ammo Boxes (v1.2.6 / Ballistics 1.2.3)
+### Radial Skill Trees, 7 Supply Drops & Ammo Boxes (v1.2.8 / Ballistics 1.2.4)
 - **Radial Skill Trees (100% server-side):** All 8 class trees are now 43-node 6-spoke radial constellations (`28` pts, cross-spoke synergies & capstones), Drifter (`remnant`) is a refreshed 31-node wheel (`16` pts), and `Choose Class` is a hardened 9-node circular ring enforcing a single permanent class choice (no XP bar). Dead TaCZ ammo recovery/bonus procs were fixed, blank icons replaced, and XP farming exploits (PvP, Target Dummy, Silk Touch ores) removed.
 - **7 Orbital Supply Drops (`/supplydrop gui` or `/hq` Slot 13):**
   - Safe (0 Spore): **Medic (7)**, **Ammo (8)**, **Construction (8)**, **Engineering (10)**, **Tactical (11)**, **Normal (15)**.
@@ -348,7 +348,7 @@ You can only pick ONE class. Choose wisely.
   - Left-Click in the 27-slot Launcher GUI calls a drop at your location; Right-Click pre-fills custom `X Z` coordinates in chat.
 - **Tiered TaCZ Ammo Boxes:** Normal & Ammo drops guarantee a pre-loaded **Iron Ammo Box** (upgrading to **Gold** on modifier/roll), and Super drops guarantee a pre-loaded **Gold Ammo Box** (upgrading to **Diamond** on modifier/Blood Signal/roll).
 
-### Supply Radio Ch.6 Bio-Salvage, Bio-Surge, Ammo Boxes & Copper (v1.2.6 / Ballistics 1.2.3)
+### Supply Radio Ch.6 Bio-Salvage, Bio-Surge, Ammo Boxes & Copper (v1.2.8 / Ballistics 1.2.4)
 - **Channel 6 (`111.4 MHz • Bio-Salvage (Spore)`):**
   - Sell **25 non-craftable Spore drops** from Chapter 1: bulk mob parts (`8–11` Cash), organs & lab drops (`7–18` Cash, `vigil_eye` = `2` Stacks), and Calamity boss trophies (`5–6` Cash Stacks).
   - **Chapter 3 Bio-Research Gear (expensive, discountable):** `Syringe` (`6` Stacks), `Ice Canister` (`10` Stacks), and `P.C.I.` (`36` Stacks).
@@ -362,10 +362,17 @@ You can only pick ONE class. Choose wisely.
 - **Serene Seasons:** Replaces Ecliptic Seasons with lightweight Glitchfiend seasons integrated with ToughAsNails temperature. Craft a **Calendar** or **Season Sensor** to track seasons.
 - **Distant Horizons:** Now client-side only — your client still builds LODs locally as you explore while the server runs faster with zero C2ME errors!
 
-### Supply Radio Ch.6 Bio-Salvage, Bio-Surge, Ammo Boxes & Copper (v1.2.6 / Ballistics 1.2.3)
+### Supply Radio Ch.6 Bio-Salvage, Bio-Surge, Ammo Boxes & Copper (v1.2.8 / Ballistics 1.2.4)
 - **Channel 6 (`111.4 MHz • Bio-Salvage (Spore)`):**
   - Sell **25 non-craftable Spore drops** from Chapter 1: bulk mob parts (`8–11` Cash), organs & lab drops (`7–18` Cash, `vigil_eye` = `2` Stacks), and Calamity boss trophies (`5–6` Cash Stacks).
   - **Chapter 3 Bio-Research Gear (expensive, discountable):** `Syringe` (`6` Stacks), `Ice Canister` (`10` Stacks), and `P.C.I.` (`36` Stacks).
 - **Daily Bio-Research Surge (`+50%` Cash):** One rotating Spore drop pays **`+50%` Cash** every day (rotates midnight IST). Pinned at the top of Ch.6 and broadcast on Atmospheric Radio!
 - **Tiered TaCZ Ammo Boxes (Ch.1 Arms & Ammo):** Empty **Iron** (`2` Stacks, Ch.1), **Gold** (`5` Stacks, Ch.2), and **Diamond** (`10` Stacks, Ch.3).
 - **Copper Ingot Trades:** Buy `12x` for `6` Cash on Ch.4 (`Industrial`); sell `16x` for `3` Cash on Ch.5 (`Salvage`).
+
+### Allied Factions, Derelicts-Only & Boosted Support Ranges (v1.2.8 / Ballistics 1.2.4)
+- **No Soldier-vs-Soldier Wars:** `undead_realm_ballistics 1.2.4` automatically allies **RU ↔ US** on server start (`autoAllyCombinedArmsFactions = true`), and both factions are friendly to players/PMCs — everyone fights **Spore**, zombies & **Pillagers**!
+- **Derelicts ON, Heavy Wars OFF:** Wrecked vehicles with up to 3 stranded survivors (`derelictEventsEnabled = true`) remain active; invasions, convoys, village garrison tanks, base shelling, naval battles, and ambient air/ground wars are disabled.
+- **Boosted FOB Support Ranges:** Heli Evac **`512m`**, Plane Air-Strike/Command **`1024m`**, Mortar/Artillery Radio **`1024m`**.
+- **2-OCPU Server Optimization:** Path/cover/scan budgets tuned (`pathSearchesPerTick = 1`, `wideScanEnabled = false`, `groundFarLodBlocks = 64`, `idleWander/Hybrid = false`, SEM Spark/tick profilers off).
+

@@ -520,3 +520,10 @@
 	# Default: 11
 	# Range: 1 ~ 64
 	tacticalDropCostStacks = 11
+
+#------------------------------------------------------------------------------
+# [combined_arms] Optional [TaCZ/SBW] Combined Arms peaceful faction alliance
+#------------------------------------------------------------------------------
+[combined_arms]
+	#When true and tacz_sewv is loaded, automatically allies RU and US factions on server start so soldiers never fight each other (still fight Spore, monsters & Pillagers). Default: true
+	autoAllyCombinedArmsFactions = true

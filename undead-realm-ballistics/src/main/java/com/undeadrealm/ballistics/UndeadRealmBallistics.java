@@ -2,10 +2,12 @@ package com.undeadrealm.ballistics;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,8 +52,28 @@ public final class UndeadRealmBallistics {
         NeoForge.EVENT_BUS.register(new SquadSystemsHandler());
         NeoForge.EVENT_BUS.register(new SupplyDropHandler());
         NeoForge.EVENT_BUS.register(new UndeadRealmCommands());
+        NeoForge.EVENT_BUS.addListener(this::onServerStarted);
 
         LOGGER.info("[Undead Realm Ballistics] Unified mod initialized. Configure via config/undead_realm_ballistics.toml");
+    }
+
+    private void onServerStarted(ServerStartedEvent event) {
+        if (!BallisticsConfig.AUTO_ALLY_COMBINED_ARMS_FACTIONS.get()) {
+            return;
+        }
+        if (!ModList.get().isLoaded("tacz_sewv")) {
+            return;
+        }
+        try {
+            var server = event.getServer();
+            server.getCommands().performPrefixedCommand(
+                    server.createCommandSourceStack().withSuppressedOutput(),
+                    "sewv diplomacy pair side ru side us ally"
+            );
+            LOGGER.info("[Undead Realm Ballistics] Combined Arms RU <-> US alliance applied automatically (soldiers will not fight each other).");
+        } catch (Exception e) {
+            LOGGER.warn("[Undead Realm Ballistics] Failed to apply automatic Combined Arms RU <-> US alliance: {}", e.getMessage());
+        }
     }
 
     private void onConfigLoading(ModConfigEvent.Loading event) {
