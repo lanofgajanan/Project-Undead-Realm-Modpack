@@ -117,6 +117,8 @@ public final class BallisticsConfig {
 
     // [combined_arms]
     public static final ModConfigSpec.BooleanValue AUTO_ALLY_COMBINED_ARMS_FACTIONS;
+    public static final ModConfigSpec.BooleanValue PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE;
+    public static final ModConfigSpec.DoubleValue ALLIED_SOLDIER_SPORE_CHIP_MULTIPLIER;
 
     // [satellite]
     public static final ModConfigSpec.BooleanValue ENABLE_BIO_SATELLITE;
@@ -773,6 +775,12 @@ public final class BallisticsConfig {
         AUTO_ALLY_COMBINED_ARMS_FACTIONS = BUILDER
                 .comment("When true and tacz_sewv is loaded, automatically allies RU and US factions on server start so soldiers never fight each other (still fight Spore, monsters & Pillagers). Default: true")
                 .define("autoAllyCombinedArmsFactions", true);
+        PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE = BUILDER
+                .comment("When true, prevents players from accidentally damaging allied simpleenemymod/tacz_sewv soldiers with bullets, melee, or explosions. Default: true")
+                .define("preventAlliedSoldierFriendlyFire", true);
+        ALLIED_SOLDIER_SPORE_CHIP_MULTIPLIER = BUILDER
+                .comment("Suppressive chip damage multiplier when an allied soldier's bullet fails full Tier 2+ Spore AP (T2=mult, T3=mult*0.8, T4=mult*0.6). Set 0.0 to restore full deflection. Default: 0.25")
+                .defineInRange("alliedSoldierSporeChipMultiplier", 0.25, 0.0, 1.0);
         BUILDER.pop();
 
         SPEC = BUILDER.build();

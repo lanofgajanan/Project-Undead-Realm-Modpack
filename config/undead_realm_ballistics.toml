@@ -527,3 +527,9 @@
 [combined_arms]
 	#When true and tacz_sewv is loaded, automatically allies RU and US factions on server start so soldiers never fight each other (still fight Spore, monsters & Pillagers). Default: true
 	autoAllyCombinedArmsFactions = true
+	#When true, prevents players from accidentally damaging allied simpleenemymod/tacz_sewv soldiers with bullets, melee, or explosions. Default: true
+	preventAlliedSoldierFriendlyFire = true
+	#Suppressive chip damage multiplier when an allied soldier's bullet fails full Tier 2+ Spore AP (T2=mult, T3=mult*0.8, T4=mult*0.6). Set 0.0 to restore full deflection. Default: 0.25
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	alliedSoldierSporeChipMultiplier = 0.25

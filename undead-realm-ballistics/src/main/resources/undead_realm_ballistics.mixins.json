@@ -3,7 +3,10 @@
   "package": "com.undeadrealm.ballistics.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CraftingMenuMixin"
+    "CraftingMenuMixin",
+    "MerchantMenuMixin",
+    "AbstractArrowMixin",
+    "MerchantOfferMixin"
   ],
   "injectors": {
     "defaultRequire": 1

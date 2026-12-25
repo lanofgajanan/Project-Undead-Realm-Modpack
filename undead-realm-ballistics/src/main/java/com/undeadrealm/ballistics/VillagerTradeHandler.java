@@ -54,8 +54,8 @@ public final class VillagerTradeHandler {
         // Level 2: .308, starter pistols + mid gun buyback + Diamond exchange
         List<VillagerTrades.ItemListing> l2 = trades.get(2);
         l2.add(buy(cash(10), ammo("tacz:308", 6), 6, 5));
-        l2.add(buy(cash(24), gun("tacz:glock_17", "SEMI"), 4, 8));
-        l2.add(buy(cash(28), gun("tacz:m1911", "SEMI"), 4, 8));
+        l2.add(buy(cash(36), gun("tacz:glock_17", "SEMI"), 4, 8));
+        l2.add(buy(cash(36), gun("tacz:m1911", "SEMI"), 4, 8));
         l2.add(sell(gun("tacz:uzi", "AUTO"), cash(18), 8, 4));
         l2.add(sell(gun("tacz:kar98", "SEMI"), cash(20), 8, 4));
         l2.add(sell(gun("tacz:m870", "SEMI"), cash(22), 8, 4));
@@ -65,7 +65,7 @@ public final class VillagerTradeHandler {
         List<VillagerTrades.ItemListing> l3 = trades.get(3);
         l3.add(buy(cash(12), ammo("tacz:556x45", 10), 6, 10));
         l3.add(buy(cash(12), ammo("tacz:762x39", 10), 6, 10));
-        l3.add(buy(cash(34), gun("tacz:db_short", "SEMI"), 4, 12));
+        l3.add(buy(cash(36), gun("tacz:db_short", "SEMI"), 4, 12));
         l3.add(buy(cash(40), gun("tacz:m870", "SEMI"), 4, 12));
         l3.add(sell(gun("tacz:ak47", "AUTO"), bundles(3), 6, 8));
         l3.add(sell(gun("tacz:ak74m", "AUTO"), bundles(3), 6, 8));
@@ -145,11 +145,11 @@ public final class VillagerTradeHandler {
     }
 
     private static BasicItemListing buy(ItemStack price, ItemStack result, int maxTrades, int xp) {
-        return new BasicItemListing(price, result, maxTrades, xp, 0.05f);
+        return new BasicItemListing(price, result, maxTrades, xp, 0.0f);
     }
 
     private static BasicItemListing sell(ItemStack itemToGive, ItemStack cashReward, int maxTrades, int xp) {
-        return new BasicItemListing(itemToGive, cashReward, maxTrades, xp, 0.05f);
+        return new BasicItemListing(itemToGive, cashReward, maxTrades, xp, 0.0f);
     }
 
     private static ItemStack cash(int count) {

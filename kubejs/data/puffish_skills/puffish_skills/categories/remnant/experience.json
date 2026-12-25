@@ -18,7 +18,7 @@
               }
             ]
           },
-          "is_player": {
+          "no_xp": {
             "operations": [
               {
                 "type": "get_killed_living_entity"
@@ -29,13 +29,13 @@
               {
                 "type": "puffish_skills:test",
                 "data": {
-                  "entity_type": "minecraft:player"
+                  "entity_type": "#undead_realm_ballistics:no_skill_xp"
                 }
               }
             ]
           }
         },
-        "experience": "(1 - is_player) * (dropped_xp * 2)",
+        "experience": "(1 - no_xp) * ((dropped_xp * 2))",
         "anti_farming": {
           "limit_per_chunk": 25,
           "reset_after_seconds": 300

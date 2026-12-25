@@ -1,0 +1,16 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    { "item": "minecraft:gunpowder" },
+    [
+      { "item": "immersiveengineering:dust_saltpeter" },
+      { "item": "tfmg:nitrate_dust" }
+    ]
+  ],
+  "results": [
+    {
+      "id": "createimmersivetacz:nitropowder_fluid",
+      "amount": 50
+    }
+  ]
+}

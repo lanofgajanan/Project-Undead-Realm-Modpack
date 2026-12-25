@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="undead_realm_ballistics"
-version="1.2.4"
+version="1.2.5"
 displayName="Undead Realm Ballistics"
 authors="Project Undead Realm"
 description='''
@@ -22,6 +22,8 @@ Unified core gameplay mod for Project Undead Realm:
 - Live-generated in-game Ballistics Manual handbook
 - Native SuperbWarfare firearm/part recipe removal
 - Optional [TaCZ/SBW] Combined Arms peaceful RU <-> US auto-alliance on server start
+- Server-safe Mixins: Shift-Click trade sound fix, empty arrow NBT crash guard, villager cash discount blocker
+- Allied soldier friendly-fire protection, anti-murder-farm guard & suppressive chip damage vs armored Spore
 '''
 
 [[mixins]]

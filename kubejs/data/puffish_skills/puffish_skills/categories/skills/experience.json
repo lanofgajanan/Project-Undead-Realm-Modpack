@@ -17,9 +17,25 @@
                 "type": "get_dropped_experience"
               }
             ]
+          },
+          "no_xp": {
+            "operations": [
+              {
+                "type": "get_killed_living_entity"
+              },
+              {
+                "type": "get_type"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "entity_type": "#undead_realm_ballistics:no_skill_xp"
+                }
+              }
+            ]
           }
         },
-        "experience": "dropped_xp * 3",
+        "experience": "(1 - no_xp) * (dropped_xp * 3)",
         "anti_farming": {
           "limit_per_chunk": 20,
           "reset_after_seconds": 600

@@ -32,6 +32,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -296,6 +298,12 @@ public final class BallisticsHandler {
         LivingEntity attacker = event.getAttacker();
         ServerPlayer player = attacker instanceof ServerPlayer sp ? sp : null;
 
+        // Prevent accidental TaCZ friendly fire on allied SEM / Combined Arms soldiers
+        if (player != null && BallisticsConfig.PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE.get() && isAlliedSoldier(hurtEntity)) {
+            event.setCanceled(true);
+            return;
+        }
+
         // Apply Slayer Momentum gun damage bonus on ALL targets if active!
         if (player != null && BallisticsConfig.ENABLE_SLAYER_MOMENTUM.get() && isSlayerMomentumActive(player.getUUID())) {
             float bonus = BallisticsConfig.SLAYER_GUN_DAMAGE_BONUS.get().floatValue();
@@ -329,6 +337,17 @@ public final class BallisticsHandler {
         }
 
         if (effAp < requiredAp) {
+            // Let allied SEM/Combined Arms soldiers apply suppressive chip damage vs armored Spore
+            // instead of bouncing 100% of bullets uselessly.
+            if (attacker != null && isAlliedSoldier(attacker)) {
+                double baseChip = BallisticsConfig.ALLIED_SOLDIER_SPORE_CHIP_MULTIPLIER.get();
+                if (baseChip > 0.0) {
+                    float chipMult = (float) (tier == 2 ? baseChip : (tier == 3 ? baseChip * 0.8 : baseChip * 0.6));
+                    event.setBaseAmount(Math.max(0.5f, event.getBaseAmount() * chipMult));
+                    return;
+                }
+            }
+
             event.setCanceled(true);
 
             if (hurtEntity.level() instanceof ServerLevel serverLevel) {
@@ -587,7 +606,36 @@ public final class BallisticsHandler {
         return false;
     }
 
+    // =========================================================================
+    // 4b. Allied Soldier Friendly-Fire Shield & Anti-Murder-Farm Drop Guard
+    // =========================================================================
+    @SubscribeEvent
+    public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE.get()) return;
+        LivingEntity victim = event.getEntity();
+        if (!isAlliedSoldier(victim)) return;
+        if (event.getSource().getEntity() instanceof Player) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onLivingDrops(LivingDropsEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (!isAlliedSoldier(victim)) return;
+        if (event.getSource().getEntity() instanceof Player || victim.getKillCredit() instanceof Player) {
+            event.getDrops().clear();
+        }
+    }
+
+    static boolean isAlliedSoldier(Entity entity) {
+        if (entity == null) return false;
+        String id = getEntityId(entity);
+        return id.startsWith("simpleenemymod:") || id.startsWith("tacz_sewv:");
+    }
+
     private static boolean isHostileOrSpore(Entity entity) {
+        if (isAlliedSoldier(entity)) return false;
         if (entity instanceof Enemy) return true;
         for (Class<?> cls : SPORE_ALL_HOSTILE_CLASSES) {
             if (cls.isInstance(entity)) return true;

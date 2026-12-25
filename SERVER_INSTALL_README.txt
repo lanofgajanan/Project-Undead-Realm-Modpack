@@ -1,8 +1,8 @@
-Project Undead Realm — Dedicated Server Pack v1.2.8
+Project Undead Realm — Dedicated Server Pack v1.2.9
 ===================================================
 Minecraft: 1.21.1
 Modloader: NeoForge 21.1.268
-Core Mod:  undead_realm_ballistics 1.2.4 (100% server-side compatible)
+Core Mod:  undead_realm_ballistics 1.2.5 (100% server-side compatible)
 
 Setup Instructions:
 1. Install the NeoForge 21.1.268 dedicated server into a fresh folder:

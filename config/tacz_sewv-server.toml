@@ -242,9 +242,9 @@
 	#PMC corpses transfer the unit's real inventory.
 	unitCorpseCompat = true
 	#Spawn CorpseMod corpses for RU unit deaths when unitCorpseCompat is on.
-	unitCorpseRu = true
+	unitCorpseRu = false
 	#Spawn CorpseMod corpses for US unit deaths when unitCorpseCompat is on.
-	unitCorpseUs = true
+	unitCorpseUs = false
 	#Spawn CorpseMod corpses for PMC unit deaths when unitCorpseCompat is on.
 	unitCorpsePmc = true
 	#Remove an SEM unit corpse this many minutes after it spawns, loot included (nothing drops).

@@ -18,7 +18,7 @@
               }
             ]
           },
-          "is_player": {
+          "no_xp": {
             "operations": [
               {
                 "type": "get_killed_living_entity"
@@ -29,13 +29,13 @@
               {
                 "type": "puffish_skills:test",
                 "data": {
-                  "entity_type": "minecraft:player"
+                  "entity_type": "#undead_realm_ballistics:no_skill_xp"
                 }
               }
             ]
           }
         },
-        "experience": "(1 - is_player) * (dropped_xp * 3)",
+        "experience": "(1 - no_xp) * ((dropped_xp * 3))",
         "anti_farming": {
           "limit_per_chunk": 25,
           "reset_after_seconds": 300
@@ -53,7 +53,7 @@
               }
             ]
           },
-          "is_dummy": {
+          "no_xp": {
             "operations": [
               {
                 "type": "get_damaged_living_entity"
@@ -64,29 +64,13 @@
               {
                 "type": "puffish_skills:test",
                 "data": {
-                  "entity_type": "dummmmmmy:target_dummy"
-                }
-              }
-            ]
-          },
-          "is_player": {
-            "operations": [
-              {
-                "type": "get_damaged_living_entity"
-              },
-              {
-                "type": "get_type"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "entity_type": "minecraft:player"
+                  "entity_type": "#undead_realm_ballistics:no_skill_xp"
                 }
               }
             ]
           }
         },
-        "experience": "(1 - is_dummy) * (1 - is_player) * (min(dmg, 35) * 0.20)",
+        "experience": "(1 - no_xp) * ((min(dmg, 35) * 0.20))",
         "anti_farming_per_entity": {
           "limit_per_entity": 120,
           "reset_after_seconds": 300

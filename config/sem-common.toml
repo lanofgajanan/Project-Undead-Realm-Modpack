@@ -343,8 +343,8 @@
 
 [misc_config]
 	#Item ID required to recruit a PMC
-	recruitItem = "minecraft:emerald"
+	recruitItem = "undead_realm_ballistics:cash_bundle"
 	#Amount of items required to recruit a PMC
 	# Default: 16
 	# Range: 1 ~ 64
-	recruitPrice = 16
+	recruitPrice = 6
