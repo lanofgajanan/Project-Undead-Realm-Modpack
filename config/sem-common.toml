@@ -4,7 +4,7 @@
 
 [Factions]
 	#If true, Ru Units will be friendly with Players and PMC Units
-	ruUnitsFriendly = true
+	ruUnitsFriendly = false
 	#If true, Us Units will be friendly with Players and PMC Units
 	usUnitsFriendly = true
 
@@ -263,20 +263,20 @@
 	#Global cooldown ticks between events. 20 ticks = 1 second. 4800 = 4 minutes
 	# Default: 4800
 	# Range: 100 ~ 72000
-	eventGlobalCooldownTicks = 12000
+	eventGlobalCooldownTicks = 36000
 	#Ticks between event evaluation attempts per player. 20 ticks = 1 second. Default: 1200 = 1 minute
 	# Default: 1200
 	# Range: 100 ~ 72000
-	eventTickWindow = 2400
+	eventTickWindow = 4800
 	#Base spawn chance for Patrol Event (per minute)
 	# Default: 0.1
 	# Range: 0.01 ~ 1.0
-	patrolBaseChance = 0.03
+	patrolBaseChance = 0.01
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Patrol Event
 	# Default: 0.15
 	# Range: 0.01 ~ 0.5
-	patrolFailureMultiplier = 0.03
+	patrolFailureMultiplier = 0.01
 	#--------------------------------------------------
 	#Minimum squad size for Patrol Event
 	# Default: 3
@@ -322,7 +322,7 @@
 	#Maximum squad size for Cave Extraction Event
 	# Default: 4
 	# Range: 1 ~ 20
-	caveMaxSize = 4
+	caveMaxSize = 2
 
 [Drops]
 	#When enabled, Units may drop cleaned TaCZ weapons/ammo using the chances below.

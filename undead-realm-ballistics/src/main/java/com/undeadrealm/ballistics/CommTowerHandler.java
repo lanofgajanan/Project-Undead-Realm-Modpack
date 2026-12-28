@@ -150,7 +150,7 @@ public final class CommTowerHandler {
             if (!online) continue;
 
             // Only scan loaded entities if at least one player is inside this tower's range
-            if (!anyPlayerInTower(server, tower, rSq)) continue;
+            if (server.getAverageTickTimeNanos()>45000000 || !anyPlayerInTower(server, tower, rSq)) continue;
 
             ServerLevel level = getLevelById(server, tower.dimension);
             if (level == null) continue;
@@ -249,7 +249,7 @@ public final class CommTowerHandler {
             if (!tower.isOnline(now) || !dim.equals(tower.dimension)) continue;
             BlockPos tPos = new BlockPos(tower.x, tower.y, tower.z);
             if (distSqXZ(e.blockPosition(), tPos) > rSq) continue;
-            if (!anyPlayerInTower(server, tower, rSq)) continue;
+            if (server.getAverageTickTimeNanos()>45000000 || !anyPlayerInTower(server, tower, rSq)) continue;
             String tKey = tower.name.toLowerCase(Locale.ROOT);
             if (!markBigMobAlerted(tKey, e.getUUID(), now)) continue;
 
@@ -324,7 +324,15 @@ public final class CommTowerHandler {
         }
 
         String dim = player.level().dimension().location().toString();
-        BlockPos pos = player.blockPosition();
+        BlockPos pos = player.blockPosition().relative(player.getDirection(),2);
+        var level=player.serverLevel();
+        if (!level.isLoaded(pos) || !level.isInWorldBounds(pos) || !level.getWorldBorder().isWithinBounds(pos)
+            || !level.mayInteract(player,pos) || !player.mayBuild() || !level.isEmptyBlock(pos)
+            || !level.isUnobstructed(ModBlocks.TOWER.get().defaultBlockState(),pos,net.minecraft.world.phys.shapes.CollisionContext.empty())
+            || !level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)) {
+            player.displayClientMessage(Component.literal("Clear a solid spot two blocks ahead for the tower."),false);
+            return 0;
+        }
         int minSpacing = BallisticsConfig.TOWER_MIN_SPACING.get();
         double minSq = (double) minSpacing * minSpacing;
         for (CommunitySavedData.TowerData existing : data.getTowers()) {
@@ -341,12 +349,18 @@ public final class CommTowerHandler {
         if (cost > 0 && !tryDeductCash(player, cost)) {
             int stacks = (cost + 8) / 9;
             player.displayClientMessage(
-                    Component.literal("\u00A7c[Tower] Need \u00A7f" + cost + " Survivor Cash \u00A7c(~" + stacks + " Cash Stacks) in your inventory to deploy a tower."),
+                    Component.literal("\u00A7c[Tower] Need \u00A7f" + cost + " Realm Credits \u00A7c(~" + stacks + " Credit Bundles) in your inventory to deploy a tower."),
                     false
             );
             return 0;
         }
 
+        if (!level.setBlockAndUpdate(pos,ModBlocks.TOWER.get().defaultBlockState())) {
+            if(cost>0) SupplyRadioMerchant.payoutCash(player,cost);
+            player.displayClientMessage(Component.literal("Tower placement failed. Credits returned."),false);
+            return 0;
+        }
+        Markers.ring(level,pos.above(),1.5);
         long starterMs = BallisticsConfig.TOWER_STARTER_FUEL_HOURS.get() * 3_600_000L;
         long fuelUntil = System.currentTimeMillis() + starterMs;
         CommunitySavedData.TowerData td = new CommunitySavedData.TowerData(
@@ -513,7 +527,7 @@ public final class CommTowerHandler {
                 "\u00A7f" + online + "/" + data.getTowers().size() + " ONLINE");
         if (data.getTowers().isEmpty()) {
             m.append(TacticalUi.line("\u00A77No towers deployed yet. Deploy one for \u00A7a"
-                    + BallisticsConfig.TOWER_SETUP_CASH_COST.get() + " Cash\u00A77 (includes 24h fuel)."));
+                    + BallisticsConfig.TOWER_SETUP_CASH_COST.get() + " RC\u00A77 (includes 24h fuel)."));
         } else {
             for (CommunitySavedData.TowerData t : data.getTowers()) {
                 long rem = t.remainingMs(now);
@@ -548,7 +562,7 @@ public final class CommTowerHandler {
         long now = System.currentTimeMillis();
         if (data.getTowers().isEmpty()) {
             return "\u00A77\uD83D\uDCE1 [Comm Towers] None deployed yet. Use \u00A7f/tower setup <Name>\u00A77 ("
-                    + BallisticsConfig.TOWER_SETUP_CASH_COST.get() + " Cash).";
+                    + BallisticsConfig.TOWER_SETUP_CASH_COST.get() + " RC).";
         }
         StringBuilder sb = new StringBuilder();
         sb.append("\u00A7a\u00A7l\uD83D\uDCE1 [COMM TOWERS] \u00A77(")
@@ -584,6 +598,7 @@ public final class CommTowerHandler {
             return 0;
         }
         data.removeTower(tower.name);
+        Markers.remove(player.server,tower);
         playerActiveTower.entrySet().removeIf(e -> e.getValue().equalsIgnoreCase(tower.name));
         int refund = isOwner ? BallisticsConfig.TOWER_SETUP_CASH_COST.get() / 2 : 0;
         if (refund > 0) {
@@ -591,7 +606,7 @@ public final class CommTowerHandler {
         }
         player.displayClientMessage(
                 Component.literal("\u00A7e\uD83D\uDCE1 [Tower] Decommissioned \u00A7f" + tower.name + "\u00A7e."
-                        + (refund > 0 ? " Refunded \u00A7a" + refund + " Cash\u00A7e." : "")),
+                        + (refund > 0 ? " Refunded \u00A7a" + refund + " RC\u00A7e." : "")),
                 false
         );
         return 1;
@@ -633,6 +648,7 @@ public final class CommTowerHandler {
         CommunitySavedData data = CommunitySavedData.get(server.overworld());
         CommunitySavedData.TowerData removed = data.removeTower(name);
         if (removed == null) return false;
+        Markers.remove(server,removed);
         playerActiveTower.entrySet().removeIf(e -> e.getValue().equalsIgnoreCase(removed.name));
         return true;
     }
@@ -682,7 +698,12 @@ public final class CommTowerHandler {
         BlockPos tPos = new BlockPos(tower.x, tower.y, tower.z);
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
             if (!tower.dimension.equals(sp.level().dimension().location().toString())) continue;
-            if (distSqXZ(sp.blockPosition(), tPos) > rSq) continue;
+            if (distSqXZ(sp.blockPosition(), tPos) > rSq) {
+                if (!BallisticsConfig.COMPANIES.get()) continue;
+                var company=CommandData.get(server).member(sp.getUUID());
+                if (!Fleet.ownsTower(company,tower) ||
+                    (respectMute && !Fleet.signal(sp.serverLevel(),sp.blockPosition(),company))) continue;
+            }
             if (respectMute) {
                 CommunitySavedData.PlayerRecord rec = data.getOrCreateRecord(sp.getUUID().toString(), sp.getGameProfile().getName());
                 if (rec.towerMuted) continue;
@@ -703,7 +724,7 @@ public final class CommTowerHandler {
         return null;
     }
 
-    static boolean tryDeductCash(ServerPlayer player, int needed) {
+    static int countCash(ServerPlayer player) {
         int available = 0;
         var inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
@@ -711,7 +732,12 @@ public final class CommTowerHandler {
             if (s.getItem() == ModItems.CASH.get()) available += s.getCount();
             else if (s.getItem() == ModItems.CASH_BUNDLE.get()) available += s.getCount() * 9;
         }
-        if (available < needed) return false;
+        return available;
+    }
+
+    static boolean tryDeductCash(ServerPlayer player, int needed) {
+        if (countCash(player) < needed) return false;
+        var inv = player.getInventory();
 
         int remaining = needed;
         // First consume singles

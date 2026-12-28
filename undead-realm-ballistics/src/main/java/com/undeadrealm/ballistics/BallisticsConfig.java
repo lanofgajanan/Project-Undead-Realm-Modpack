@@ -179,6 +179,13 @@ public final class BallisticsConfig {
 
     public static final ModConfigSpec SPEC;
 
+    public static final ModConfigSpec.BooleanValue PROTECT_CREW;
+    public static final ModConfigSpec.BooleanValue REMOVE_US;
+    public static final ModConfigSpec.BooleanValue RECOVERY;
+    public static final ModConfigSpec.BooleanValue COMPANIES;
+    public static final ModConfigSpec.BooleanValue FLIGHTS;
+    public static final ModConfigSpec.BooleanValue MEDICAL;
+    public static final ModConfigSpec.BooleanValue LOGISTICS;
     static {
         BUILDER.comment(
                 "==============================================================================",
@@ -194,7 +201,7 @@ public final class BallisticsConfig {
                 "    [melee]          - Melee bonus damage multipliers vs Tier 2+ armored mobs",
                 "    [class_crafting] - Class-exclusive cheaper recipes & Gunsmith ammo bonus",
                 "    [loot]           - 4-tier vanilla + modded structure loot & raider cash",
-                "    [trades]         - Survivor Cash / Stack villager trades & gun buyback",
+                "    [trades]         - Realm Credits / Stack villager trades & gun buyback",
                 "    [bloodmoon]      - Timezone-aware Saturday Blood Moon Siege",
                 "    [supply_drop]    - Coordinate-selectable Normal & Super supply drops",
                 "  Changes hot-reload automatically via ModConfigEvent.Reloading.",
@@ -448,23 +455,23 @@ public final class BallisticsConfig {
                 .comment("Also inject loot into CTOV, YUNG's Dungeons/Desert Temples, Spore Labs, IE, and SBW chests. Default: true")
                 .define("includeModdedChests", true);
         RAIDERS_DROP_STOLEN_CASH = BUILDER
-                .comment("Allow human raiders (Pillager/Vindicator/Evoker) to occasionally drop stolen Survivor Cash. Default: true")
+                .comment("Allow human raiders (Pillager/Vindicator/Evoker) to occasionally drop stolen Realm Credits. Default: true")
                 .define("raidersDropStolenCash", true);
         RAIDER_CASH_CHANCE = BUILDER
-                .comment("Chance (0.0 ~ 1.0) that a human raider drops stolen Survivor Cash. Default: 0.40")
+                .comment("Chance (0.0 ~ 1.0) that a human raider drops stolen Realm Credits. Default: 0.40")
                 .defineInRange("raiderCashChance", 0.40, 0.0, 1.0);
         RAIDER_CASH_MIN = BUILDER
-                .comment("Minimum Survivor Cash dropped by raiders. Default: 2")
+                .comment("Minimum Realm Credits dropped by raiders. Default: 2")
                 .defineInRange("raiderCashMin", 2, 1, 64);
         RAIDER_CASH_MAX = BUILDER
-                .comment("Maximum Survivor Cash dropped by raiders. Default: 5")
+                .comment("Maximum Realm Credits dropped by raiders. Default: 5")
                 .defineInRange("raiderCashMax", 5, 1, 64);
         BUILDER.pop();
 
         // ---------------------------------------------------------------------
-        BUILDER.comment("Survivor Cash / Cash Stack villager & wandering trader economy (with gun buyback).").push("trades");
+        BUILDER.comment("Realm Credits / Credit Bundle villager & wandering trader economy (with gun buyback).").push("trades");
         ENABLE_CUSTOM_TRADES = BUILDER
-                .comment("Add custom Weaponsmith, Armorer, and Wandering Trader trades using Survivor Cash. Default: true")
+                .comment("Add custom Weaponsmith, Armorer, and Wandering Trader trades using Realm Credits. Default: true")
                 .define("enableCustomTrades", true);
         BUILDER.pop();
 
@@ -508,7 +515,7 @@ public final class BallisticsConfig {
                 .comment("Spore mobs per player in Night 2 Wave 2 (+60s). Default: 10")
                 .defineInRange("night2Wave2", 10, 0, 50);
         BLOODMOON_ENABLE_REWARDS = BUILDER
-                .comment("Award anti-cheese Dawn Siege payouts (Cash Stacks + attachments + medkits) to players who survive AND reach minKillsForReward. Default: true")
+                .comment("Award anti-cheese Dawn Siege payouts (Credit Bundles + attachments + medkits) to players who survive AND reach minKillsForReward. Default: true")
                 .define("enableRewards", true);
         BLOODMOON_MIN_KILLS = BUILDER
                 .comment("Minimum hostile/Spore/Pillager kills required during a Blood Moon siege to qualify for the Dawn Payout. Default: 5")
@@ -522,7 +529,7 @@ public final class BallisticsConfig {
         BUILDER.comment(
                 "------------------------------------------------------------------------------",
                 " [supply_radio] Zero-Tick Black Market Supply Radio / Terminal",
-                " Lets players spend Survivor Cash, buy ammo/guns/attachments/medkits/vehicles,",
+                " Lets players spend Realm Credits, buy ammo/guns/attachments/medkits/vehicles,",
                 " and appraise/sell looted TaCZ guns directly from their base with zero villager",
                 " babysitting and zero server tick overhead.",
                 "------------------------------------------------------------------------------"
@@ -531,7 +538,7 @@ public final class BallisticsConfig {
                 .comment("Enable the Supply Radio block trading interface. Default: true")
                 .define("enableSupplyRadio", true);
         ENABLE_RADIO_GUN_BUYBACK = BUILDER
-                .comment("Allow holding a TaCZ gun and right-clicking (appraise) / sneak+right-clicking (sell) the Supply Radio for Survivor Cash. Default: true")
+                .comment("Allow holding a TaCZ gun and right-clicking (appraise) / sneak+right-clicking (sell) the Supply Radio for Realm Credits. Default: true")
                 .define("enableRadioGunBuyback", true);
         RADIO_MAX_USES_PER_SESSION = BUILDER
                 .comment("Max purchases per offer each time the Supply Radio UI is opened. Default: 64")
@@ -598,7 +605,7 @@ public final class BallisticsConfig {
                 .comment("Rare Spore bio-samples (cerebrum, mutated_heart, organoid_membrane, spine_fragment, tumor, etc.) required. Default: 64")
                 .defineInRange("bioSampleTarget", 64, 1, 10000);
         SAT_CASH_STACKS_TARGET = BUILDER
-                .comment("Survivor Cash Stacks (9 Cash = 1 Stack) required for launch funding. Default: 32")
+                .comment("Credit Bundles (9 RC = 1 Stack) required for launch funding. Default: 32")
                 .defineInRange("cashStacksTarget", 32, 1, 10000);
         SAT_SCAN_COOLDOWN_SECONDS = BUILDER
                 .comment("Cooldown in seconds between /bio-satellite scans (cut to 10s inside an online tower). Default: 30")
@@ -629,7 +636,7 @@ public final class BallisticsConfig {
                 .comment("Refined fuel buckets required. Empty buckets are returned. Default: 48")
                 .defineInRange("fuelTarget", 48, 1, 10000);
         RELAY_CASH_STACKS_TARGET = BUILDER
-                .comment("Survivor Cash Stacks required for uplink funding. Default: 40")
+                .comment("Credit Bundles required for uplink funding. Default: 40")
                 .defineInRange("cashStacksTarget", 40, 1, 10000);
         RELAY_RADIO_DISCOUNT_PCT = BUILDER
                 .comment("Permanent Supply Radio BUY discount % once Relay is online (stacks with 24h goal sale). Default: 10")
@@ -655,7 +662,7 @@ public final class BallisticsConfig {
                 .comment("Enable Communication Towers (/tower setup/fuel/scan/list/mute/remove). Default: true")
                 .define("enableCommTowers", true);
         TOWER_SETUP_CASH_COST = BUILDER
-                .comment("Survivor Cash required to deploy a tower (108 = 12 Cash Stacks). Default: 108")
+                .comment("Realm Credits required to deploy a tower (108 = 12 Credit Bundles). Default: 108")
                 .defineInRange("towerSetupCashCost", 108, 0, 10000);
         TOWER_RADIUS = BUILDER
                 .comment("Detection & early-warning radius (blocks) around each tower. Default: 300")
@@ -719,7 +726,7 @@ public final class BallisticsConfig {
                 " [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)",
                 " Specialized Safe Drops (0 Spore): Medic (7), Ammo (8), Construction (8),",
                 "   Engineering (10), Tactical (11), Normal (15).",
-                " Super Drop (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!",
+                " Super Drop (25 Credit Bundles): Elite gear + rare ammo mod, Spore ambush!",
                 " Core items are guaranteed; bonus loot rolls by chance + random Drop Modifier.",
                 "------------------------------------------------------------------------------"
         ).push("supply_drop");
@@ -727,25 +734,25 @@ public final class BallisticsConfig {
                 .comment("Enable coordinate-selectable /supplydrop and /drop commands. Default: true")
                 .define("enableSupplyDrops", true);
         SUPPLY_DROP_AMMO_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for an Ammo Supply Drop. Default: 8")
+                .comment("Cost in Credit Bundles (9 RC each) for an Ammo Supply Drop. Default: 8")
                 .defineInRange("ammoDropCostStacks", 8, 1, 64);
         SUPPLY_DROP_MEDIC_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Medic Supply Drop. Default: 7")
+                .comment("Cost in Credit Bundles (9 RC each) for a Medic Supply Drop. Default: 7")
                 .defineInRange("medicDropCostStacks", 7, 1, 64);
         SUPPLY_DROP_CONSTRUCTION_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Construction Supply Drop. Default: 8")
+                .comment("Cost in Credit Bundles (9 RC each) for a Construction Supply Drop. Default: 8")
                 .defineInRange("constructionDropCostStacks", 8, 1, 64);
         SUPPLY_DROP_ENGINEERING_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for an Engineering Supply Drop. Default: 10")
+                .comment("Cost in Credit Bundles (9 RC each) for an Engineering Supply Drop. Default: 10")
                 .defineInRange("engineeringDropCostStacks", 10, 1, 64);
         SUPPLY_DROP_TACTICAL_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Tactical Supply Drop. Default: 11")
+                .comment("Cost in Credit Bundles (9 RC each) for a Tactical Supply Drop. Default: 11")
                 .defineInRange("tacticalDropCostStacks", 11, 1, 64);
         SUPPLY_DROP_NORMAL_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 15")
+                .comment("Cost in Credit Bundles (9 RC each) for a Normal Supply Drop. Default: 15")
                 .defineInRange("normalDropCostStacks", 15, 1, 64);
         SUPPLY_DROP_SUPER_COST_STACKS = BUILDER
-                .comment("Cost in Survivor Cash Stacks (9 Cash each) for a Super Supply Drop. Default: 25")
+                .comment("Cost in Credit Bundles (9 RC each) for a Super Supply Drop. Default: 25")
                 .defineInRange("superDropCostStacks", 25, 1, 64);
         SUPPLY_DROP_COOLDOWN_SECONDS = BUILDER
                 .comment("Per-player cooldown in seconds between supply drop calls. Default: 300")
@@ -769,11 +776,11 @@ public final class BallisticsConfig {
 
         BUILDER.comment(
                 "------------------------------------------------------------------------------",
-                " [combined_arms] Optional [TaCZ/SBW] Combined Arms peaceful faction alliance",
+                " [combined_arms] Optional [TaCZ/SBW] Combined Arms player diplomacy and crew management",
                 "------------------------------------------------------------------------------"
         ).push("combined_arms");
         AUTO_ALLY_COMBINED_ARMS_FACTIONS = BUILDER
-                .comment("When true and tacz_sewv is loaded, automatically allies RU and US factions on server start so soldiers never fight each other (still fight Spore, monsters & Pillagers). Default: true")
+                .comment("When true and tacz_sewv is loaded, allies players and marks RU hostile. Default: true")
                 .define("autoAllyCombinedArmsFactions", true);
         PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE = BUILDER
                 .comment("When true, prevents players from accidentally damaging allied simpleenemymod/tacz_sewv soldiers with bullets, melee, or explosions. Default: true")
@@ -783,6 +790,13 @@ public final class BallisticsConfig {
                 .defineInRange("alliedSoldierSporeChipMultiplier", 0.25, 0.0, 1.0);
         BUILDER.pop();
 
+        PROTECT_CREW = BUILDER.define("protectCrew", true);
+        REMOVE_US = BUILDER.define("removeUS", true);
+        RECOVERY = BUILDER.define("recovery", true);
+        COMPANIES = BUILDER.define("companies", true);
+        FLIGHTS = BUILDER.define("flights", true);
+        MEDICAL = BUILDER.define("medical", true);
+        LOGISTICS = BUILDER.define("logistics", true);
         SPEC = BUILDER.build();
     }
 

@@ -298,6 +298,18 @@ public final class RadioTradesConfig {
                 }
             } else if (defCh.channel == 5) {
                 if (existing.offers == null) existing.offers = new ArrayList<>();
+                // Tumors can be multiplied by crafting with four biomass in Spore 2.2.0j.
+                changed |= existing.offers.removeIf(o -> o!=null && o.cost!=null && "spore:tumor".equals(o.cost.item));
+                for (OfferEntry o:existing.offers) {
+                    if(o==null || o.cost==null || o.result==null || o.cost.item==null || o.cost.count<=1 ||
+                        !o.cost.item.startsWith("spore:") || !(CASH.equals(o.result.item) || BUNDLE.equals(o.result.item))) continue;
+                    if(defCh.offers.stream().noneMatch(d->o.cost.item.equals(d.cost.item))) continue;
+                    double rc=o.result.count*(BUNDLE.equals(o.result.item)?9.0:1.0);
+                    o.result.count=(int)Math.clamp(Math.rint(rc/o.cost.count),1,64);
+                    o.result.item=CASH;
+                    o.cost.count=1;
+                    changed=true;
+                }
                 for (OfferEntry defOffer : defCh.offers) {
                     if (defOffer == null || defOffer.result == null || defOffer.result.item == null) continue;
                     String resId = defOffer.result.item;
@@ -643,25 +655,24 @@ public final class RadioTradesConfig {
         // Channel 5: Bio-Salvage (Spore mob & boss trophy buyback — all non-craftable, all Ch.1, non-discountable)
         List<OfferEntry> ch5 = new ArrayList<>();
         // Tier 1: Common & Evolved Mob Bulk Drops
-        ch5.add(sell(1, "spore:mutated_fiber", 32, CASH, 8));
-        ch5.add(sell(1, "spore:claw_fragment", 16, BUNDLE, 1));
-        ch5.add(sell(1, "spore:armor_fragment", 16, CASH, 10));
-        ch5.add(sell(1, "spore:tendons", 12, BUNDLE, 1));
-        ch5.add(sell(1, "spore:fang", 8, BUNDLE, 1));
-        ch5.add(sell(1, "spore:spike", 8, BUNDLE, 1));
-        ch5.add(sell(1, "spore:tumor", 8, CASH, 11));
-        ch5.add(sell(1, "spore:wing_membrane", 6, CASH, 11));
-        ch5.add(sell(1, "spore:innards", 4, BUNDLE, 1));
-        ch5.add(sell(1, "spore:spine_fragment", 6, CASH, 11));
+        ch5.add(sell(1, "spore:mutated_fiber", 1, CASH, 1));
+        ch5.add(sell(1, "spore:claw_fragment", 1, CASH, 1));
+        ch5.add(sell(1, "spore:armor_fragment", 1, CASH, 1));
+        ch5.add(sell(1, "spore:tendons", 1, CASH, 1));
+        ch5.add(sell(1, "spore:fang", 1, CASH, 1));
+        ch5.add(sell(1, "spore:spike", 1, CASH, 1));
+        ch5.add(sell(1, "spore:wing_membrane", 1, CASH, 2));
+        ch5.add(sell(1, "spore:innards", 1, CASH, 2));
+        ch5.add(sell(1, "spore:spine_fragment", 1, CASH, 2));
         // Tier 2: Uncommon Organs, Specialist & Lab Drops
         ch5.add(sell(1, "spore:mutated_heart", 1, CASH, 7));
         ch5.add(sell(1, "spore:cerebrum", 1, CASH, 8));
-        ch5.add(sell(1, "spore:alveolic_sack", 2, CASH, 10));
+        ch5.add(sell(1, "spore:alveolic_sack", 1, CASH, 5));
         ch5.add(sell(1, "spore:sickle_fragment", 1, CASH, 10));
-        ch5.add(sell(1, "spore:shield_fragment", 2, CASH, 11));
+        ch5.add(sell(1, "spore:shield_fragment", 1, CASH, 6));
         ch5.add(sell(1, "spore:altered_spleen", 1, CASH, 11));
-        ch5.add(sell(1, "spore:corrosive_sack", 2, CASH, 12));
-        ch5.add(sell(1, "spore:organoid_membrane", 4, CASH, 13));
+        ch5.add(sell(1, "spore:corrosive_sack", 1, CASH, 6));
+        ch5.add(sell(1, "spore:organoid_membrane", 1, CASH, 3));
         ch5.add(sell(1, "spore:documents", 1, CASH, 13));
         ch5.add(sell(1, "spore:vigil_eye", 1, BUNDLE, 2));
         // Tier 3: Calamity Boss Trophies

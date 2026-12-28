@@ -22,6 +22,14 @@ public abstract class MerchantMenuMixin {
     @Final
     private Merchant trader;
 
+    // Vanilla returns the prior payment slots before requesting the next denomination.
+    @Inject(method="moveFromInventoryToPaymentSlot",at=@At("HEAD"))
+    private void urb$change(int slot,net.minecraft.world.item.trading.ItemCost cost,CallbackInfo ci) {
+        if(slot==0 && trader instanceof com.undeadrealm.ballistics.SupplyRadioMerchant radio
+            && trader.getTradingPlayer() instanceof net.minecraft.server.level.ServerPlayer player)
+            radio.makeChange(player,cost);
+    }
+
     @Inject(method = "playTradeSound", at = @At("HEAD"), cancellable = true)
     private void undeadRealm$safePlayTradeSound(CallbackInfo ci) {
         if (!(this.trader instanceof Entity)) {

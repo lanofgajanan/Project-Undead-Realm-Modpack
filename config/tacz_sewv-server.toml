@@ -39,15 +39,15 @@
 	#and so more events for a player who travels.
 	# Default: 600
 	# Range: 60 ~ 3600
-	eventMarkExpirySeconds = 600
+	eventMarkExpirySeconds = 1200
 	#Chance a mark fires its event when a player walks into range of it.
 	# Default: 0.6
 	# Range: 0.0 ~ 1.0
-	eventMarkTriggerChance = 0.6
+	eventMarkTriggerChance = 0.25
 	#After an event fires for a player, marks cannot fire for that player for this long.
 	# Default: 180
 	# Range: 0 ~ 3600
-	eventMarkCooldownSeconds = 480
+	eventMarkCooldownSeconds = 1800
 	#A player who stays in one area but keeps playing has their marks drift in toward them, so
 	#staying put is not a way to avoid events. Idle (AFK) players are never crept on.
 	eventMarkCreep = false
@@ -180,11 +180,11 @@
 	#Starting chance each time Simple Enemy Mod checks for a derelict.
 	# Default: 0.05
 	# Range: 0.0 ~ 1.0
-	derelictBaseChance = 0.05
+	derelictBaseChance = 0.015
 	#How much the derelict chance grows after each miss.
 	# Default: 0.05
 	# Range: 0.0 ~ 1.0
-	derelictFailureMultiplier = 0.04
+	derelictFailureMultiplier = 0.01
 	#How healthy a derelict hull is (0.15 = 15%). Keep this below autoBoardMinHealthFraction
 	#so nearby enemy infantry do not climb in and drive it away.
 	# Default: 0.15
@@ -193,7 +193,7 @@
 	#Max survivors standing near a derelict hull.
 	# Default: 4
 	# Range: 0 ~ 12
-	derelictGuards = 3
+	derelictGuards = 2
 	#How much ammo is left inside a derelict hull.
 	# Default: 2
 	# Range: 0 ~ 64
@@ -242,7 +242,7 @@
 	#PMC corpses transfer the unit's real inventory.
 	unitCorpseCompat = true
 	#Spawn CorpseMod corpses for RU unit deaths when unitCorpseCompat is on.
-	unitCorpseRu = false
+	unitCorpseRu = true
 	#Spawn CorpseMod corpses for US unit deaths when unitCorpseCompat is on.
 	unitCorpseUs = false
 	#Spawn CorpseMod corpses for PMC unit deaths when unitCorpseCompat is on.
@@ -276,7 +276,7 @@
 	#Turn spawn probes in freshly generated structures (this mod's and any other's) into
 	#spawns and delete them. Off leaves the probes in place, inert. This does not stop
 	#structures generating; see structuresGenerate for this mod's own.
-	nativeStructuresEnabled = true
+	nativeStructuresEnabled = false
 
 [identity]
 	#Roll a Name+Surname for every spawned PMC unit, cached on the unit once assigned.
@@ -322,7 +322,7 @@
 
 [structure_vehicles]
 	#Spawn vehicles at matching Berezka army/PMC bases.
-	structureVehiclesEnabled = true
+	structureVehiclesEnabled = false
 	#Max vehicles one of those bases can have.
 	# Default: 5
 	# Range: 1 ~ 16
@@ -504,7 +504,7 @@
 	#Ticks a downed PMC has before it dies for real if not revived.
 	# Default: 1200
 	# Range: 100 ~ 6000
-	pmcDownedBleedTicks = 1200
+	pmcDownedBleedTicks = 1800
 	#Health a PMC is restored to when successfully revived.
 	# Default: 6.0
 	# Range: 1.0 ~ 40.0

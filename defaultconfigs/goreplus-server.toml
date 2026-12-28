@@ -1,0 +1,52 @@
+#How long severed pieces last before they fade away, in seconds.
+# Default: 30
+# Range: 3 ~ 600
+pieceSeconds = 12
+#Most severed pieces per world at once. The oldest fade early when there are more.
+# Default: 80
+# Range: 0 ~ 1000
+maxPieces = 24
+#How long dead bodies stay before they fade away, in seconds.
+# Default: 180
+# Range: 5 ~ 3600
+bodySeconds = 30
+#Most bodies per world at once. The oldest fade early when there are more. 0 turns ragdolls off.
+# Default: 30
+# Range: 0 ~ 500
+maxBodies = 8
+#Losing the head kills, lost legs slow a mob down and lost arms weaken its attacks.
+injuries = false
+#Dead mobs always drop everything they held or wore. Turn off for vanilla's drop chances.
+dropAllGear = false
+#Living mobs flinch, limp, stumble and fall when hurt.
+reactions = false
+#How many times a zombie gets back up from a killing blow that left its head whole. 0 is vanilla.
+# Default: 3
+# Range: 0 ~ 20
+undeadLives = 0
+#Living mobs lose blood from open wounds and can die of it. Players and the undead do not.
+bleedOut = false
+#Worn armour stops weak hits from wounding, softens strong ones, and can be knocked off mobs.
+armor = false
+#Whether players show wounds and leave a body. They never lose limbs while alive, and wounds close once they are back at full health.
+players = false
+#Villagers run from violence, hide in their homes, are shocked by bodies and fear bloody players and killers. Turn off for vanilla villagers.
+villagerFear = false
+#Frightened villagers do not trade with whoever scares them.
+villagersRefuseTrade = false
+#Size multiplier for every wound. 1 is normal, higher tears bigger holes.
+# Default: 1.0
+# Range: 0.1 ~ 5.0
+woundScale = 1.0
+#Dying bodies brace, stiffen and jerk before they lie still.
+deathThroes = true
+#How often a severed limb keeps hanging on by its tendons.
+# Default: 0.45
+# Range: 0.0 ~ 1.0
+tendonChance = 0.45
+#Whether organs, jaws, ribs and lengths of spine come out of bodies that are opened up, and intestines and stomachs spill.
+organs = true
+#Fire, lava, lightning and explosions leave burns, from red skin to charred flesh. Bodies keep burning, and lava leaves only bone.
+burns = true
+#Mobs that are left as vanilla, for example ["minecraft:cat", "minecraft:wolf"].
+disabledMobs = []

@@ -76,7 +76,7 @@ public final class SupplyDropHandler {
         MEDIC("medic", "MEDIC DROP", "\u00A7d", BossEvent.BossBarColor.PINK, false, MEDIC_FLARE,
                 "Medkits, golden apples, healing potions, water, rations & armor plates."),
         AMMO("ammo", "AMMO DROP", "\u00A7e", BossEvent.BossBarColor.YELLOW, false, YELLOW_FLARE,
-                "Iron/Gold Ammo Box, 3 matching stacks + secondary caliber, gunpowder, grenades & ammo mod roll."),
+                "Iron/Gold Ammo Box, 3 matching bundles + secondary caliber, gunpowder, grenades & ammo mod roll."),
         CONSTRUCTION("construction", "CONSTRUCTION DROP", "\u00A7f", BossEvent.BossBarColor.WHITE, false, CONSTRUCTION_FLARE,
                 "Concrete, deepslate, treated wood, sandbags, barbed wire & SecurityCraft gear."),
         ENGINEERING("engineering", "ENGINEERING DROP", "\u00A76", BossEvent.BossBarColor.YELLOW, false, ENGINEERING_FLARE,
@@ -373,7 +373,7 @@ public final class SupplyDropHandler {
         int costCash = costStacks * 9;
         if (!CommTowerHandler.tryDeductCash(player, costCash)) {
             player.displayClientMessage(Component.literal(
-                    "\u00A7c[Supply Drop] Need \u00A7f" + costStacks + " Cash Stacks\u00A7c (" + costCash + " Cash) for a "
+                    "\u00A7c[Supply Drop] Need \u00A7f" + costStacks + " Credit Bundles\u00A7c (" + costCash + " RC) for a "
                             + type.color + type.displayName + "\u00A7c."
             ), false);
             return 0;
@@ -465,7 +465,7 @@ public final class SupplyDropHandler {
         sb.append("\u00A76\u00A7l\u2708 [ORBITAL SUPPLY DROPS]\n");
         for (DropType t : DropType.values()) {
             sb.append(t.color).append("  ").append(t.displayName)
-                    .append(" \u00A77(\u00A7f").append(t.getCostStacks()).append(" Cash Stacks\u00A77): ")
+                    .append(" \u00A77(\u00A7f").append(t.getCostStacks()).append(" Credit Bundles\u00A77): ")
                     .append(t.getSummary())
                     .append(t.isSporeAmbush() ? " \u00A7c(" + mobCount + "+ Spore!)" : " \u00A7a(Safe)")
                     .append("\n");
@@ -491,18 +491,16 @@ public final class SupplyDropHandler {
         MutableComponent m = TacticalUi.header("\u00A76", "\u2708", "ORBITAL SUPPLY DROPS",
                 cd > 0 ? "\u00A7eCD " + formatSeconds(cd) : "\u00A7aREADY");
         for (DropType t : DropType.values()) {
-            String risk = t.isSporeAmbush() ? " \u00A7c" + mobCount + "+ Spore!" : " \u00A7a(Safe)";
-            m.append(TacticalUi.line(t.color + "\u25CF " + t.id + " \u00A77(\u00A7f" + t.getCostStacks() + " Stacks\u00A77): " + t.getSummary() + risk));
+            String risk = t.isSporeAmbush() ? "\u00A7c" + mobCount + "+ Spore" : "\u00A7aSafe";
+            Component choice = TacticalUi.suggestBtn(t.id, ChatFormatting.GOLD,
+                    "/supplydrop " + t.id + " " + px + " " + pz, t.getSummary());
+            m.append(TacticalUi.rawLine(Component.empty().append(choice)
+                    .append(" \u00A7f" + t.getCostStacks() + " stacks  " + risk)));
         }
-        m.append(TacticalUi.line("\u00A78Overworld only \u2022 Max " + maxDist + "m \u2022 6 Random Drop Modifiers \u2022 Auto-refund if blocked"));
+        m.append(TacticalUi.line("\u00A77Overworld  /  " + maxDist + "m  /  Blocked drops refunded"));
         m.append(TacticalUi.actionBar(
-                TacticalUi.runBtn("\uD83D\uDDA5 Open Launcher GUI", ChatFormatting.GOLD, "/supplydrop gui", "Open the 27-slot Orbital Drop Launcher GUI"),
-                TacticalUi.suggestBtn("\uD83D\uDCE6 Ammo @ Here", ChatFormatting.YELLOW, "/supplydrop ammo " + px + " " + pz, "Call Ammo Drop at your position (" + DropType.AMMO.getCostStacks() + " Stacks)"),
-                TacticalUi.suggestBtn("\u2695 Medic @ Here", ChatFormatting.LIGHT_PURPLE, "/supplydrop medic " + px + " " + pz, "Call Medic Drop at your position (" + DropType.MEDIC.getCostStacks() + " Stacks)")
-        ));
-        m.append(Component.literal("\n"));
-        m.append(TacticalUi.actionBar(
-                TacticalUi.suggestBtn("\uD83D\uDCCD Custom Coords", ChatFormatting.GREEN, "/supplydrop ", "Choose type and custom X Z coordinates"),
+                TacticalUi.runBtn("Launcher", ChatFormatting.GOLD, "/supplydrop gui", "Review a drop before spending RC"),
+                TacticalUi.suggestBtn("X Z", ChatFormatting.GREEN, "/supplydrop ", "Choose type and custom X Z coordinates"),
                 TacticalUi.runBtn("\u23F1 Status", ChatFormatting.AQUA, "/supplydrop status", "Check inbound drops & cooldown"),
                 TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.YELLOW, "/hq", "Open Tactical HQ GUI")
         ));
@@ -701,7 +699,7 @@ public final class SupplyDropHandler {
         }
         barrel.setChanged();
 
-        // Touchdown effects (zero block damage)
+        Markers.ring(overworld,dropPos,2.5);
         double cx = dropPos.getX() + 0.5;
         double cy = dropPos.getY() + 0.5;
         double cz = dropPos.getZ() + 0.5;
@@ -772,7 +770,7 @@ public final class SupplyDropHandler {
                 SupplyRadioMerchant.payoutCash(caller, drop.paidCash);
                 caller.inventoryMenu.broadcastChanges();
                 caller.displayClientMessage(Component.literal(
-                        "\u00A7c[Supply Drop] Drop cancelled: " + reason + " \u00A7aRefunded " + (drop.paidCash / 9) + " Cash Stacks."
+                        "\u00A7c[Supply Drop] Drop cancelled: " + reason + " \u00A7aRefunded " + (drop.paidCash / 9) + " Credit Bundles."
                 ), false);
                 return;
             }

@@ -45,7 +45,10 @@ public final class UndeadRealmCommands {
         d.register(
                 Commands.literal("goal")
                         .executes(ctx -> {
-                            Component panel = CommunityGoalHandler.buildGoalPanel(ctx.getSource().getServer());
+                            if(ctx.getSource().getPlayer()!=null && BallisticsConfig.COMPANIES.get()) {
+                        ctx.getSource().getServer().getCommands().performPrefixedCommand(ctx.getSource(),"squad view 8"); return 1;
+                    }
+                    Component panel = CommunityGoalHandler.buildGoalPanel(ctx.getSource().getServer());
                             ctx.getSource().sendSuccess(() -> panel, false);
                             return 1;
                         })
@@ -79,7 +82,10 @@ public final class UndeadRealmCommands {
                 Commands.literal("relay")
                         .executes(ctx -> {
                             CommunitySavedData data = CommunitySavedData.get(ctx.getSource().getServer().overworld());
-                            Component panel = BioSatelliteHandler.buildRelayPanel(data, ctx.getSource().getPlayer());
+                            if(ctx.getSource().getPlayer()!=null && BallisticsConfig.COMPANIES.get()) {
+                        ctx.getSource().getServer().getCommands().performPrefixedCommand(ctx.getSource(),"squad view 6"); return 1;
+                    }
+                    Component panel = BioSatelliteHandler.buildRelayPanel(data, ctx.getSource().getPlayer());
                             ctx.getSource().sendSuccess(() -> panel, false);
                             return 1;
                         })
@@ -188,8 +194,11 @@ public final class UndeadRealmCommands {
         d.register(Commands.literal("contract").executes(ctx -> {
             ServerPlayer sp = ctx.getSource().getPlayer();
             if (sp == null) return 0;
-            return SquadSystemsHandler.showOrAssignContract(sp);
-        }));
+            if(!BallisticsConfig.COMPANIES.get()) return SquadSystemsHandler.showOrAssignContract(sp);
+            sp.server.getCommands().performPrefixedCommand(ctx.getSource(),"squad view 9");return 1;
+        }).then(Commands.literal("accept").then(Commands.argument("choice",IntegerArgumentType.integer(1,3))
+            .executes(ctx->SquadSystemsHandler.contract(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"choice")))))
+            .then(Commands.literal("submit").executes(ctx->SquadSystemsHandler.contract(ctx.getSource().getPlayerOrException(),4))));
         d.register(Commands.literal("stats").executes(ctx -> {
             ServerPlayer sp = ctx.getSource().getPlayer();
             if (sp == null) return 0;
@@ -599,6 +608,9 @@ public final class UndeadRealmCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> buildSatelliteCommand(String literal) {
         return Commands.literal(literal)
                 .executes(ctx -> {
+                    if(ctx.getSource().getPlayer()!=null && BallisticsConfig.COMPANIES.get()) {
+                        ctx.getSource().getServer().getCommands().performPrefixedCommand(ctx.getSource(),"squad view 7"); return 1;
+                    }
                     Component panel = BioSatelliteHandler.buildSatellitePanel(ctx.getSource().getServer(), ctx.getSource().getPlayer());
                     ctx.getSource().sendSuccess(() -> panel, false);
                     return 1;

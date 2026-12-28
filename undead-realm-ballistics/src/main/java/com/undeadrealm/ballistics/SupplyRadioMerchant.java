@@ -42,7 +42,7 @@ public final class SupplyRadioMerchant implements Merchant {
             "94.2 MHz \u2022 Attachments & FMJ",
             "101.8 MHz \u2022 Medic, Food & Defense",
             "105.5 MHz \u2022 Industrial, Oil & Vehicles",
-            "107.6 MHz \u2022 Salvage & Cash Exchange",
+            "107.6 MHz \u2022 Salvage & RC Exchange",
             "111.4 MHz \u2022 Bio-Salvage (Spore)"
     };
 
@@ -176,6 +176,48 @@ public final class SupplyRadioMerchant implements Merchant {
             }
         }
         return best;
+    }
+
+    /** Exchange only an exact shortfall on trade selection. No drops or partial conversions. */
+    public void makeChange(ServerPlayer player,ItemCost cost) {
+        if(player!=tradingPlayer)return;
+        Item want=cost.item().value(),cash=ModItems.CASH.get(),bundle=ModItems.CASH_BUNDLE.get();
+        if(want!=cash && want!=bundle)return;
+        var inv=player.getInventory();
+        Item other=want==cash?bundle:cash;
+        int have=0,available=0;
+        var source=new ItemStack(other);
+        var result=new ItemStack(want);
+        for(var stack:inv.items) {
+            if(ItemStack.isSameItemSameComponents(stack,result))have+=stack.getCount();
+            if(ItemStack.isSameItemSameComponents(stack,source))available+=stack.getCount();
+        }
+        int missing=cost.count()-have;
+        if(missing<=0)return;
+        int consume=want==bundle?missing*9:(missing+8)/9;
+        if(available<consume) {
+            player.displayClientMessage(Component.literal("Insufficient credits • need "+(cost.count()*(want==bundle?9:1))+" RC"),true);
+            return;
+        }
+        var copy=inv.items.stream().map(ItemStack::copy).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new));
+        int left=consume;
+        for(var stack:copy)if(ItemStack.isSameItemSameComponents(stack,source)) {
+            int take=Math.min(stack.getCount(),left);
+            stack.shrink(take); left-=take;
+        }
+        int give=want==bundle?missing:consume*9;
+        for(int pass=0;pass<2;pass++)for(int i=0;i<copy.size() && give>0;i++) {
+            ItemStack stack=copy.get(i);
+            if(pass==0 && !ItemStack.isSameItemSameComponents(stack,result) || pass==1 && !stack.isEmpty())continue;
+            int count=stack.getCount(),n=Math.min(give,result.getMaxStackSize()-count);
+            copy.set(i,result.copyWithCount(count+n));give-=n;
+        }
+        if(give!=0) {
+            player.displayClientMessage(Component.literal("Free a slot to exchange credits."),true);
+            return;
+        }
+        for(int i=0;i<copy.size();i++)if(!ItemStack.matches(copy.get(i),inv.items.get(i)))inv.setItem(i,copy.get(i));
+        inv.setChanged();
     }
 
     public static void payoutCash(ServerPlayer player, int totalCash) {
@@ -323,7 +365,7 @@ public final class SupplyRadioMerchant implements Merchant {
         }
     }
 
-    private static int applyDiscount(int count, boolean goalDiscount, boolean relayUnlocked) {
+    static int applyDiscount(int count, boolean goalDiscount, boolean relayUnlocked) {
         if (count <= 1) return count;
         double mult = 1.0;
         if (goalDiscount) mult *= 0.8;

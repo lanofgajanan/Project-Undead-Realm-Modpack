@@ -22,6 +22,10 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
     );
 
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> TOWER = BLOCKS.registerBlock(
+            "comm_tower", net.minecraft.world.level.block.Block::new,
+            BlockBehaviour.Properties.of().strength(3f).sound(SoundType.METAL).lightLevel(state -> 9).noLootTable());
+
     private ModBlocks() {
     }
 }

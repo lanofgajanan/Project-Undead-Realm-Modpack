@@ -33,7 +33,7 @@ public final class CommandTerminalGui {
         if (sp == null) return;
         sp.openMenu(new SimpleMenuProvider(
                 (id, inv, p) -> new TerminalMenu(id, inv, sp),
-                Component.literal("\u00A78\u00A7l[\u00A7b\u00A7lUNDEAD REALM HQ\u00A78\u00A7l]")
+                Component.literal("\u00A73\u00A7lHQ  \u00A78/  Field operations")
         ));
         sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.35f);
     }
@@ -42,7 +42,7 @@ public final class CommandTerminalGui {
         if (sp == null) return;
         sp.openMenu(new SimpleMenuProvider(
                 (id, inv, p) -> new DropLauncherMenu(id, inv, sp),
-                Component.literal("\u00A78\u00A7l[\u00A76\u00A7lORBITAL DROP LAUNCHER\u00A78\u00A7l]")
+                Component.literal("\u00A74\u00A7lORBITAL  \u00A78/  Supply drops")
         ));
         sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.6f, 1.25f);
     }
@@ -97,6 +97,8 @@ public final class CommandTerminalGui {
             boolean closeAfter = false;
 
             switch (slotId) {
+                case 2, 6 -> clickSound(sp, 1.15f);
+                case 8 -> { sp.closeContainer(); server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),"squad"); return; }
                 case 4 -> { // Live Server Sitrep
                     closeAfter = true;
                     sp.closeContainer();
@@ -109,7 +111,7 @@ public final class CommandTerminalGui {
                     } else {
                         closeAfter = true;
                         sp.closeContainer();
-                        sp.displayClientMessage(BioSatelliteHandler.buildSatellitePanel(server, sp), false);
+                        server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),"squad view 7");
                     }
                 }
                 case 11 -> { // Black Market Orbital Relay
@@ -122,7 +124,7 @@ public final class CommandTerminalGui {
                     } else {
                         closeAfter = true;
                         sp.closeContainer();
-                        sp.displayClientMessage(BioSatelliteHandler.buildRelayPanel(data, sp), false);
+                        server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),"squad view 6");
                     }
                 }
                 case 12 -> { // Communication Towers
@@ -155,7 +157,7 @@ public final class CommandTerminalGui {
                     } else {
                         closeAfter = true;
                         sp.closeContainer();
-                        sp.displayClientMessage(CommunityGoalHandler.buildGoalPanel(server), false);
+                        server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),"squad view 8");
                     }
                 }
                 case 15 -> { // Daily Contract & Record
@@ -164,7 +166,9 @@ public final class CommandTerminalGui {
                         sp.closeContainer();
                         sp.displayClientMessage(SquadSystemsHandler.buildStatsPanel(sp), false);
                     } else {
-                        SquadSystemsHandler.showOrAssignContract(sp);
+                        closeAfter = true;
+                        sp.closeContainer();
+                        server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),"squad view 9");
                         clickSound(sp, 1.1f);
                     }
                 }
@@ -191,10 +195,10 @@ public final class CommandTerminalGui {
                         var msg = TacticalUi.header("\u00A7c", "\uD83D\uDCE1", "SQUAD COMMS", "\u00A77Emergency & Rally")
                                 .append(TacticalUi.line("\u00A77Broadcast your location, HP & direction to online teammates."))
                                 .append(TacticalUi.actionBar(
-                                        TacticalUi.runBtn("\uD83D\uDEA8 Fire SOS", ChatFormatting.RED, "/sos", "Send emergency distress flare & coordinates"),
-                                        TacticalUi.runBtn("\uD83D\uDCCD Rally Ping", ChatFormatting.GREEN, "/ping Rally Point", "Mark a rally point at your location"),
+                                        TacticalUi.runBtn("Fire SOS", ChatFormatting.RED, "/sos", "Send emergency distress flare & coordinates"),
+                                        TacticalUi.runBtn("Rally Ping", ChatFormatting.GREEN, "/ping Rally Point", "Mark a rally point at your location"),
                                         TacticalUi.runBtn("\u2620 Last Death", ChatFormatting.YELLOW, "/lastdeath", "Show distance & bearing to your last death"),
-                                        TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Re-open Tactical HQ")
+                                        TacticalUi.runBtn("HQ GUI", ChatFormatting.AQUA, "/hq", "Re-open Tactical HQ")
                                 ))
                                 .append(TacticalUi.footer());
                         sp.displayClientMessage(msg, false);
@@ -211,8 +215,8 @@ public final class CommandTerminalGui {
                             .append(TacticalUi.line("\u00A77Gunsmith Bonus Ammo: \u00A7fGunner +50% \u00A78| \u00A7fGhost +25% \u00A78| \u00A7fRecon/Breacher +20% \u00A78| \u00A7fTech +15%"))
                             .append(TacticalUi.line("\u00A77Manual Recipe: \u00A7eRotten Flesh / Fiber / Biomass + Bullet + Book"))
                             .append(TacticalUi.actionBar(
-                                    TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Re-open Tactical HQ"),
-                                    TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View server sitrep")
+                                    TacticalUi.runBtn("HQ GUI", ChatFormatting.AQUA, "/hq", "Re-open Tactical HQ"),
+                                    TacticalUi.runBtn("Sitrep", ChatFormatting.GRAY, "/sitrep", "View server sitrep")
                             ))
                             .append(TacticalUi.footer());
                     sp.displayClientMessage(msg, false);
@@ -235,13 +239,36 @@ public final class CommandTerminalGui {
         sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.5f, pitch);
     }
 
-    private static void populateSlots(ServerPlayer sp, SimpleContainer inv) {
-        ItemStack black = named(Items.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
-        ItemStack gray = named(Items.GRAY_STAINED_GLASS_PANE, " ", List.of(), false);
+    private static void drawFrame(ServerPlayer sp, SimpleContainer inv, Item accent) {
+        ItemStack background = new ItemStack(Items.BLACK_STAINED_GLASS_PANE);
+        ItemStack stripe = new ItemStack(accent);
+        background.set(DataComponents.HIDE_TOOLTIP, net.minecraft.util.Unit.INSTANCE);
+        stripe.set(DataComponents.HIDE_TOOLTIP, net.minecraft.util.Unit.INSTANCE);
         for (int i = 0; i < SIZE; i++) {
-            boolean corner = (i == 0 || i == 8 || i == 18 || i == 26);
-            inv.setItem(i, corner ? black.copy() : gray.copy());
+            boolean edge = i % 9 == 0 || i % 9 == 8;
+            inv.setItem(i, (edge ? stripe : background).copy());
         }
+
+        int cash = CommTowerHandler.countCash(sp);
+        List<String> wallet = new ArrayList<>();
+        wallet.add("\u00A7f" + cash + " RC \u00A77in inventory");
+        wallet.add("\u00A77Equivalent to \u00A7f" + cash / 9 + " bundles + " + cash % 9 + " RC");
+        var surge = SupplyRadioMerchant.getDailyBioSurge();
+        if (surge != null) {
+            wallet.add("");
+            wallet.add("\u00A7aBio-Salvage  +" + surge.bonusPct() + "% today");
+            wallet.add("\u00A77Radio Ch. 6  \u00A7f" + surge.displayName());
+        }
+        inv.setItem(2, named(ModItems.CASH_BUNDLE.get(), "\u00A76\u00A7lFIELD WALLET", wallet, false));
+        inv.setItem(6, named(Items.RECOVERY_COMPASS, "\u00A7b\u00A7lREFRESH", List.of(
+                "\u00A77Update balances and status",
+                "\u00A77without closing this menu."
+        ), false));
+    }
+
+    private static void populateSlots(ServerPlayer sp, SimpleContainer inv) {
+        drawFrame(sp, inv, Items.CYAN_STAINED_GLASS_PANE);
+        inv.setItem(8, named(Items.MAP, "§aFIELD TABLET", List.of("§7Company, crew, flight operations • /squad"),false));
 
         MinecraftServer server = sp.serverLevel().getServer();
         CommunitySavedData data = CommunitySavedData.get(server.overworld());
@@ -270,7 +297,7 @@ public final class CommandTerminalGui {
             satLore.add("\u00A77Mounds: \u00A7f" + r.moundCount() + " \u00A78| \u00A77Loaded Bio: \u00A7f" + r.totalLoadedSpore());
             satLore.add("\u00A77Hotspot: \u00A7e" + r.hotspotSector());
             satLore.add("");
-            satLore.add("\u00A7e\u25B6 Left-Click: \u00A7fRun Telemetry Scan");
+            satLore.add("\u00A7e\u25B6 Left: \u00A7fRun Telemetry Scan");
         } else {
             int pct = BioSatelliteHandler.getSatellitePercent(data);
             satLore.add("\u00A7eBuilding \u2014 \u00A7f" + pct + "% Complete");
@@ -278,12 +305,12 @@ public final class CommandTerminalGui {
             satLore.add("\u00A77Avionics: " + TacticalUi.progressBar(data.getSatAvionics(), BallisticsConfig.SAT_AVIONICS_TARGET.get(), 8));
             satLore.add("\u00A77Fuel: " + TacticalUi.progressBar(data.getSatFuel(), BallisticsConfig.SAT_FUEL_TARGET.get(), 8));
             satLore.add("\u00A77Bio-Samples: " + TacticalUi.progressBar(data.getSatBioSamples(), BallisticsConfig.SAT_BIO_SAMPLE_TARGET.get(), 8));
-            satLore.add("\u00A77Cash Stacks: " + TacticalUi.progressBar(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get(), 8));
+            satLore.add("\u00A77Credit Bundles: " + TacticalUi.progressBar(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get(), 8));
             satLore.add("");
-            satLore.add("\u00A7e\u25B6 Left-Click: \u00A7fView Full Panel");
-            satLore.add("\u00A7a\u25B6 Right-Click: \u00A7fDonate Held Item");
+            satLore.add("\u00A7e\u25B6 Left: \u00A7fView Full Panel");
+            satLore.add("\u00A7b\u25B6 Right: \u00A7fDonate Held Item");
         }
-        inv.setItem(10, named(Items.SPYGLASS, "\u00A7b\u00A7l\uD83D\uDEF0 ORBITAL BIO-SATELLITE", satLore, satOn));
+        inv.setItem(10, named(Items.SPYGLASS, "\u00A7b\u00A7lORBITAL BIO-SATELLITE", satLore, satOn));
 
         // Slot 11: Black Market Orbital Relay
         boolean relOn = data.isRelayUnlocked();
@@ -297,18 +324,18 @@ public final class CommandTerminalGui {
                     ? "\u00A7a\u2605 Daily /resupply READY!"
                     : "\u00A77Next /resupply: \u00A7e" + CommTowerHandler.formatDurationShort(cdMs - (now - lastResupply)));
             relLore.add("");
-            relLore.add("\u00A7e\u25B6 Left-Click: \u00A7fClaim Daily /resupply");
+            relLore.add("\u00A7e\u25B6 Left: \u00A7fClaim Daily /resupply");
         } else {
             relLore.add("\u00A7eBuilding \u2014 \u00A7f" + BioSatelliteHandler.getRelayPercent(data) + "% Complete");
             relLore.add("\u00A77Frame: " + TacticalUi.progressBar(data.getRelayHull(), BallisticsConfig.RELAY_HULL_TARGET.get(), 8));
             relLore.add("\u00A77Electronics: " + TacticalUi.progressBar(data.getRelayElectronics(), BallisticsConfig.RELAY_ELECTRONICS_TARGET.get(), 8));
             relLore.add("\u00A77Fuel: " + TacticalUi.progressBar(data.getRelayFuel(), BallisticsConfig.RELAY_FUEL_TARGET.get(), 8));
-            relLore.add("\u00A77Cash Stacks: " + TacticalUi.progressBar(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get(), 8));
+            relLore.add("\u00A77Credit Bundles: " + TacticalUi.progressBar(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get(), 8));
             relLore.add("");
-            relLore.add("\u00A7e\u25B6 Left-Click: \u00A7fView Full Panel");
-            relLore.add("\u00A7a\u25B6 Right-Click: \u00A7fDonate Held Item");
+            relLore.add("\u00A7e\u25B6 Left: \u00A7fView Full Panel");
+            relLore.add("\u00A7b\u25B6 Right: \u00A7fDonate Held Item");
         }
-        inv.setItem(11, named(Items.BEACON, "\u00A76\u00A7l\uD83D\uDEF0 ORBITAL RELAY", relLore, resupplyReady));
+        inv.setItem(11, named(Items.BEACON, "\u00A76\u00A7lORBITAL RELAY", relLore, resupplyReady));
 
         // Slot 12: Communication Towers
         int onlineTowers = data.countOnlineTowers(now);
@@ -323,21 +350,21 @@ public final class CommandTerminalGui {
             shown++;
         }
         towLore.add("");
-        towLore.add("\u00A7e\u25B6 Left-Click: \u00A7fScan Local / List All");
-        towLore.add("\u00A7a\u25B6 Right-Click: \u00A7fRefuel Held Bucket");
-        inv.setItem(12, named(Items.LIGHTNING_ROD, "\u00A7a\u00A7l\uD83D\uDCE1 COMM TOWERS", towLore, onlineTowers > 0));
+        towLore.add("\u00A7e\u25B6 Left: \u00A7fScan Local / List All");
+        towLore.add("\u00A7b\u25B6 Right: \u00A7fRefuel Held Bucket");
+        inv.setItem(12, named(Items.LIGHTNING_ROD, "\u00A7a\u00A7lCOMM TOWERS", towLore, onlineTowers > 0));
 
         // Slot 13: Orbital Supply Drops
         long dropCd = SupplyDropHandler.getCooldownRemainingSeconds(sp.getUUID());
-        inv.setItem(13, named(Items.BARREL, "\u00A76\u00A7l\u2708 ORBITAL SUPPLY DROPS", List.of(
+        inv.setItem(13, named(ModItems.CRATE.get(), "\u00A76\u00A7l\u2708 ORBITAL SUPPLY DROPS", List.of(
                 "\u00A77Safe Drops (0 Spore):",
                 "\u00A7d  Medic \u00A7f" + SupplyDropHandler.DropType.MEDIC.getCostStacks() + " \u00A78| \u00A7eAmmo \u00A7f" + SupplyDropHandler.DropType.AMMO.getCostStacks() + " \u00A78| \u00A7fBuild \u00A7f" + SupplyDropHandler.DropType.CONSTRUCTION.getCostStacks(),
                 "\u00A76  Eng \u00A7f" + SupplyDropHandler.DropType.ENGINEERING.getCostStacks() + " \u00A78| \u00A7bTactical \u00A7f" + SupplyDropHandler.DropType.TACTICAL.getCostStacks() + " \u00A78| \u00A7aNormal \u00A7f" + SupplyDropHandler.DropType.NORMAL.getCostStacks(),
                 "\u00A76Super Drop: \u00A7f" + SupplyDropHandler.DropType.SUPER.getCostStacks() + " Stacks \u00A7c(Spore Ambush!)",
                 "\u00A77Cooldown: " + (dropCd > 0 ? "\u00A7e" + dropCd + "s left" : "\u00A7aReady"),
                 "",
-                "\u00A7e\u25B6 Left-Click: \u00A7fOpen Drop Launcher GUI",
-                "\u00A7b\u25B6 Right-Click: \u00A7fCheck Inbound Drops"
+                "\u00A7e\u25B6 Left: \u00A7fBrowse drops",
+                "\u00A7b\u25B6 Right: \u00A7fTrack inbound crates"
         ), dropCd <= 0 && SupplyDropHandler.getPendingCount() > 0));
 
         // Slot 14: Weekly Community Goal
@@ -352,9 +379,9 @@ public final class CommandTerminalGui {
             gLore.add("\u00A7a\u2605 -20% Radio Sale (" + hrsLeft + "h left)");
         }
         gLore.add("");
-        gLore.add("\u00A7e\u25B6 Left-Click: \u00A7fView Goal Panel");
+        gLore.add("\u00A7e\u25B6 Left: \u00A7fView Goal Panel");
         if (goal.isSupplyDrive()) {
-            gLore.add("\u00A7a\u25B6 Right-Click: \u00A7fDonate Held Item");
+            gLore.add("\u00A7b\u25B6 Right: \u00A7fDonate Held Item");
         }
         inv.setItem(14, named(Items.TARGET, "\u00A76\u00A7l\u2605 COMMUNITY GOAL", gLore, data.isRadioDiscountActive()));
 
@@ -362,48 +389,48 @@ public final class CommandTerminalGui {
         String cStr = (!rec.activeContractType.isEmpty() && !rec.activeContractAwarded)
                 ? rec.activeContractProgress + "/" + rec.activeContractTarget
                 : "None (click to assign!)";
-        inv.setItem(15, named(Items.WRITABLE_BOOK, "\u00A7e\u00A7l\uD83D\uDCDC CONTRACT & RECORD", List.of(
+        inv.setItem(15, named(Items.WRITABLE_BOOK, "\u00A7e\u00A7lCONTRACT & RECORD", List.of(
                 "\u00A77Rank: \u00A7a" + SquadSystemsHandler.resolveRank(rec),
                 "\u00A77Active Contract: \u00A7f" + cStr,
                 "\u00A77Done Today: \u00A7f" + rec.contractsDoneToday + "/" + BallisticsConfig.MAX_CONTRACTS_PER_DAY.get(),
                 "\u00A77Spore Kills: \u00A7f" + rec.sporeKills + " \u00A78| \u00A77Calamities: \u00A7c" + rec.calamityAssists,
                 "",
-                "\u00A7e\u25B6 Left-Click: \u00A7fCheck / Assign Contract",
-                "\u00A7b\u25B6 Right-Click: \u00A7fView Service Record"
+                "\u00A7e\u25B6 Left: \u00A7fCheck / Assign Contract",
+                "\u00A7b\u25B6 Right: \u00A7fView Service Record"
         ), false));
 
         // Slot 16: Hall of Fame & Last Death
-        inv.setItem(16, named(Items.NETHER_STAR, "\u00A7d\u00A7l\uD83C\uDFC6 HALL OF FAME", List.of(
+        inv.setItem(16, named(Items.NETHER_STAR, "\u00A7d\u00A7lHALL OF FAME", List.of(
                 "\u00A77Calamity First Kills: \u00A7e" + data.getFirstCalamityKills().size(),
                 "\u00A77Blood Moon Survivors: \u00A7c" + data.getBloodMoonsSurvived().size(),
                 "\u00A77Top Contributors: \u00A7a" + data.getTotalGoalContributions().size(),
                 "\u00A77Last Death: " + (rec.hasLastDeath ? "\u00A7f" + rec.lastDeathX + ", " + rec.lastDeathY + ", " + rec.lastDeathZ : "\u00A78None"),
                 "",
-                "\u00A7e\u25B6 Left-Click: \u00A7fOpen Hall of Fame",
-                "\u00A7c\u25B6 Right-Click: \u00A7fShow Last Death"
+                "\u00A7e\u25B6 Left: \u00A7fOpen Hall of Fame",
+                "\u00A7b\u25B6 Right: \u00A7fShow Last Death"
         ), !data.getFirstCalamityKills().isEmpty()));
 
         // Slot 20: Sell / Appraise Held Gun
-        inv.setItem(20, named(Items.EMERALD, "\u00A7a\u00A7l\uD83D\uDCB5 SELL / APPRAISE GUN", List.of(
+        inv.setItem(20, named(ModItems.CASH.get(), "\u00A7a\u00A7lSELL / APPRAISE GUN", List.of(
                 "\u00A77Stand within \u00A7f8 blocks\u00A77 of a Supply Radio",
                 "\u00A77while holding an un-modded TaCZ gun.",
                 "\u00A78(Or open Radio Ch.5 empty-handed!)",
                 "",
-                "\u00A7e\u25B6 Left-Click: \u00A7fAppraise Held Gun",
-                "\u00A7a\u25B6 Right-Click: \u00A7fSell Held Gun (confirm)"
+                "\u00A7e\u25B6 Left: \u00A7fAppraise Held Gun",
+                "\u00A7b\u25B6 Right: \u00A7fSell Held Gun (confirm)"
         ), false));
 
         // Slot 22: Squad Comms
-        inv.setItem(22, named(Items.REDSTONE_TORCH, "\u00A7c\u00A7l\uD83D\uDCE1 SQUAD COMMS", List.of(
+        inv.setItem(22, named(Items.REDSTONE_TORCH, "\u00A7c\u00A7lSQUAD COMMS", List.of(
                 "\u00A77Coordinate with teammates via",
                 "\u00A77distress flares, rally pings & death coords.",
                 "",
-                "\u00A7e\u25B6 Left-Click: \u00A7fOpen SOS / Ping Buttons",
-                "\u00A7a\u25B6 Right-Click: \u00A7fQuick Rally Ping Here"
+                "\u00A7e\u25B6 Left: \u00A7fOpen SOS / Ping Buttons",
+                "\u00A7b\u25B6 Right: \u00A7fQuick Rally Ping Here"
         ), false));
 
         // Slot 24: Ballistics Cheat Sheet
-        inv.setItem(24, named(Items.BOOK, "\u00A7e\u00A7l\uD83D\uDCD6 BALLISTICS CHEAT SHEET", List.of(
+        inv.setItem(24, named(Items.BOOK, "\u00A7e\u00A7lBALLISTICS CHEAT SHEET", List.of(
                 "\u00A77AP Tiers: \u00A7eT2=0.15 \u00A76T3=0.25 \u00A7cT4=0.40",
                 "\u00A77Headshots: \u00A7a+0.10 AP",
                 "\u00A77Armor-Crack: \u00A7fHeavy melee \u00A7a-0.15 AP (6s)",
@@ -415,6 +442,7 @@ public final class CommandTerminalGui {
 
     private static final class DropLauncherMenu extends ChestMenu {
         private final SimpleContainer inv;
+        private DropOrder review;
 
         DropLauncherMenu(int containerId, Inventory playerInv, ServerPlayer owner) {
             this(containerId, playerInv, new SimpleContainer(SIZE), owner);
@@ -450,6 +478,28 @@ public final class CommandTerminalGui {
                 return;
             }
 
+            if (review != null) {
+                if (slotId == 21) {
+                    review = null;
+                    populateDropLauncherSlots(sp, inv);
+                } else if (slotId == 23 && button == 0 && clickType == ClickType.PICKUP) {
+                    DropOrder order = review;
+                    if (CommTowerHandler.countCash(sp) < order.price() * 9) {
+                        showReview(sp, inv, order);
+                    } else if (order.price() != order.type().getCostStacks()) {
+                        review = null;
+                        populateDropLauncherSlots(sp, inv);
+                        sp.displayClientMessage(Component.literal("\u00A7ePrice changed. Select a drop again."), true);
+                    } else {
+                        sp.closeContainer();
+                        SupplyDropHandler.requestDrop(sp, order.type(), order.x(), order.z());
+                        return;
+                    }
+                }
+                sendAllDataToRemote();
+                return;
+            }
+
             boolean rightClick = (button == 1);
             boolean closeAfter = false;
             SupplyDropHandler.DropType selected = switch (slotId) {
@@ -464,27 +514,30 @@ public final class CommandTerminalGui {
             };
 
             if (selected != null) {
-                closeAfter = true;
-                sp.closeContainer();
                 if (rightClick) {
-                    var prompt = TacticalUi.header(selected.color, "\u2708", selected.displayName, "\u00A7f" + selected.getCostStacks() + " Cash Stacks")
+                    closeAfter = true;
+                    sp.closeContainer();
+                    var prompt = TacticalUi.header(selected.color, "\u2708", selected.displayName, "\u00A7f" + selected.getCostStacks() + " Credit Bundles")
                             .append(TacticalUi.line("\u00A77" + selected.getSummary()))
                             .append(TacticalUi.actionBar(
-                                    TacticalUi.suggestBtn("\uD83D\uDCCD Enter Custom X Z", ChatFormatting.GOLD,
+                                    TacticalUi.suggestBtn("Enter Custom X Z", ChatFormatting.GOLD,
                                             "/supplydrop " + selected.id + " ",
                                             "Pre-fills /supplydrop " + selected.id + " so you can enter X Z coordinates"),
-                                    TacticalUi.runBtn("\u2708 Call Here", ChatFormatting.GREEN,
-                                            "/supplydrop " + selected.id + " " + sp.getBlockX() + " " + sp.getBlockZ(),
-                                            "Call " + selected.displayName + " at your current coordinates")
+                                    TacticalUi.runBtn("Back", ChatFormatting.AQUA,
+                                            "/supplydrop gui", "Return to drop selection")
                             ))
                             .append(TacticalUi.footer());
                     sp.displayClientMessage(prompt, false);
                 } else {
-                    SupplyDropHandler.requestDrop(sp, selected, sp.getBlockX(), sp.getBlockZ());
+                    review = new DropOrder(selected, selected.getCostStacks(), sp.getBlockX(), sp.getBlockZ());
+                    showReview(sp, inv, review);
+                    clickSound(sp, 1.15f);
+                    sendAllDataToRemote();
+                    return;
                 }
             } else {
                 switch (slotId) {
-                    case 4 -> clickSound(sp, 1.15f);
+                    case 2, 4, 6 -> clickSound(sp, 1.15f);
                     case 20 -> {
                         closeAfter = true;
                         sp.closeContainer();
@@ -515,12 +568,7 @@ public final class CommandTerminalGui {
     }
 
     private static void populateDropLauncherSlots(ServerPlayer sp, SimpleContainer inv) {
-        ItemStack black = named(Items.BLACK_STAINED_GLASS_PANE, " ", List.of(), false);
-        ItemStack gray = named(Items.GRAY_STAINED_GLASS_PANE, " ", List.of(), false);
-        for (int i = 0; i < SIZE; i++) {
-            boolean corner = (i == 0 || i == 8 || i == 18 || i == 26);
-            inv.setItem(i, corner ? black.copy() : gray.copy());
-        }
+        drawFrame(sp, inv, Items.ORANGE_STAINED_GLASS_PANE);
 
         long dropCd = SupplyDropHandler.getCooldownRemainingSeconds(sp.getUUID());
         int maxPending = BallisticsConfig.SUPPLY_DROP_MAX_PENDING.get();
@@ -534,13 +582,14 @@ public final class CommandTerminalGui {
                 "\u00A7e\u25B6 Click: \u00A7fRefresh cooldown & status"
         ), dropCd <= 0));
 
-        inv.setItem(10, dropIcon(Items.GOLDEN_APPLE, SupplyDropHandler.DropType.MEDIC, false));
-        inv.setItem(11, dropIcon(Items.GUNPOWDER, SupplyDropHandler.DropType.AMMO, false));
-        inv.setItem(12, dropIcon(Items.BRICKS, SupplyDropHandler.DropType.CONSTRUCTION, false));
-        inv.setItem(13, dropIcon(Items.PISTON, SupplyDropHandler.DropType.ENGINEERING, false));
-        inv.setItem(14, dropIcon(Items.SPYGLASS, SupplyDropHandler.DropType.TACTICAL, false));
-        inv.setItem(15, dropIcon(Items.BARREL, SupplyDropHandler.DropType.NORMAL, false));
-        inv.setItem(16, dropIcon(Items.NETHER_STAR, SupplyDropHandler.DropType.SUPER, true));
+        int cash = CommTowerHandler.countCash(sp);
+        inv.setItem(10, dropIcon(Items.GOLDEN_APPLE, SupplyDropHandler.DropType.MEDIC, cash));
+        inv.setItem(11, dropIcon(Items.GUNPOWDER, SupplyDropHandler.DropType.AMMO, cash));
+        inv.setItem(12, dropIcon(Items.BRICKS, SupplyDropHandler.DropType.CONSTRUCTION, cash));
+        inv.setItem(13, dropIcon(Items.PISTON, SupplyDropHandler.DropType.ENGINEERING, cash));
+        inv.setItem(14, dropIcon(Items.SPYGLASS, SupplyDropHandler.DropType.TACTICAL, cash));
+        inv.setItem(15, dropIcon(ModItems.CRATE.get(), SupplyDropHandler.DropType.NORMAL, cash));
+        inv.setItem(16, dropIcon(Items.NETHER_STAR, SupplyDropHandler.DropType.SUPER, cash));
 
         inv.setItem(20, named(Items.ARROW, "\u00A7e\u00A7l\u25C0 Back to HQ", List.of(
                 "\u00A77Return to the main Tactical HQ terminal."
@@ -548,34 +597,70 @@ public final class CommandTerminalGui {
         inv.setItem(22, named(Items.CLOCK, "\u00A7b\u00A7l\u23F1 Inbound Status", List.of(
                 "\u00A77Display all active inbound drops in chat."
         ), SupplyDropHandler.getPendingCount() > 0));
-        inv.setItem(24, named(Items.BOOK, "\u00A76\u00A7l\uD83D\uDCD6 Chat Command List", List.of(
+        inv.setItem(24, named(Items.BOOK, "\u00A76\u00A7lChat Command List", List.of(
                 "\u00A77Print clickable /supplydrop commands in chat."
         ), false));
     }
 
-    private static ItemStack dropIcon(Item item, SupplyDropHandler.DropType type, boolean glint) {
+    private record DropOrder(SupplyDropHandler.DropType type, int price, int x, int z) {}
+
+    private static String riskLabel(SupplyDropHandler.DropType type) {
+        return type.isSporeAmbush()
+                ? "\u00A7cAmbush  " + BallisticsConfig.SUPPLY_DROP_SUPER_MOB_COUNT.get() + "+ Spore"
+                : "\u00A7aSafe landing  \u00A77No Spore ambush";
+    }
+
+    private static void showReview(ServerPlayer sp, SimpleContainer inv, DropOrder order) {
+        int cost = order.price() * 9;
+        int balance = CommTowerHandler.countCash(sp);
+        ItemStack pane = new ItemStack(Items.BLACK_STAINED_GLASS_PANE);
+        pane.set(DataComponents.HIDE_TOOLTIP, net.minecraft.util.Unit.INSTANCE);
+        for (int i = 0; i < SIZE; i++) inv.setItem(i, pane.copy());
+        inv.setItem(13, named(order.type().isSporeAmbush() ? Items.TNT : ModItems.CRATE.get(),
+                order.type().color + "\u00A7l" + order.type().displayName, List.of(
+                        riskLabel(order.type()),
+                        "\u00A77Landing  \u00A7fX " + order.x() + "   Z " + order.z(),
+                        "\u00A77Cost  \u00A7f" + order.price() + " stacks \u00A77(" + cost + " RC)",
+                        "\u00A77Wallet  \u00A7f" + balance + " RC"
+                ), false));
+        inv.setItem(21, named(Items.RED_CONCRETE, "\u00A7c\u00A7lBACK", List.of("\u00A77Return without spending RC"), false));
+        inv.setItem(23, named(balance >= cost ? Items.LIME_CONCRETE : Items.BARRIER,
+                balance >= cost ? "\u00A7a\u00A7lCONFIRM  \u00A7f" + cost + " RC" : "\u00A7cShort by " + (cost - balance) + " RC",
+                List.of("\u00A7f" + order.type().displayName, riskLabel(order.type()),
+                        "\u00A77X " + order.x() + "   Z " + order.z(),
+                        balance >= cost ? "\u00A7eLeft: \u00A7fPay and launch" : "\u00A77Go back to choose another drop"), false));
+    }
+
+    private static ItemStack dropIcon(Item item, SupplyDropHandler.DropType type, int cash) {
         int stacks = type.getCostStacks();
-        int cash = stacks * 9;
-        String risk = type.isSporeAmbush()
-                ? "\u00A7c\u26A0 " + BallisticsConfig.SUPPLY_DROP_SUPER_MOB_COUNT.get() + "+ Spore Ambush!"
-                : "\u00A7a\u2714 Safe (0 Spore mobs)";
-        return named(item, type.color + "\u00A7l\u2708 " + type.displayName, List.of(
-                "\u00A77Cost: \u00A7f" + stacks + " Cash Stacks \u00A78(" + cash + " Cash)",
-                "\u00A77Risk: " + risk,
-                "\u00A77" + type.getSummary(),
-                "",
-                "\u00A7a\u25B6 Left-Click: \u00A7fCall Drop @ Your Position",
-                "\u00A7e\u25B6 Right-Click: \u00A7fPre-fill Custom X Z in Chat"
-        ), glint);
+        int remaining = cash - stacks * 9;
+        List<String> lore = new ArrayList<>();
+        lore.add("\u00A77Cost  \u00A7f" + stacks + " stacks \u00A77(" + stacks * 9 + " RC)");
+        lore.add(remaining >= 0 ? "\u00A7a" + remaining + " RC left after purchase" : "\u00A7cNeed " + -remaining + " more RC");
+        lore.add(riskLabel(type));
+        lore.add("");
+        String line = "";
+        for (String word : type.getSummary().split(" ")) {
+            if (line.length() + word.length() > 32) {
+                lore.add("\u00A77" + line);
+                line = "";
+            }
+            line = line.isEmpty() ? word : line + " " + word;
+        }
+        lore.add("\u00A77" + line);
+        lore.add("");
+        lore.add("\u00A7eLeft: \u00A7fReview drop here");
+        lore.add("\u00A7bRight: \u00A7fChoose X Z in chat");
+        return named(item, type.color + "\u00A7l" + type.displayName, lore, type.isSporeAmbush());
     }
 
     private static ItemStack named(Item item, String name, List<String> loreLines, boolean glint) {
         ItemStack stack = new ItemStack(item);
-        stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(style -> style.withItalic(false)));
         if (loreLines != null && !loreLines.isEmpty()) {
             List<Component> comps = new ArrayList<>(loreLines.size());
             for (String s : loreLines) {
-                comps.add(Component.literal(s));
+                comps.add(Component.literal(s).withStyle(style -> style.withItalic(false)));
             }
             stack.set(DataComponents.LORE, new ItemLore(comps));
         }

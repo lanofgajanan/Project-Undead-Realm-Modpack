@@ -153,6 +153,14 @@ public final class HandbookBuilder {
             }
         }
 
+        pages.add(page(Component.literal("Field tablet\nF9 or /squad\n\nCreate a company. Deposit RC in Bank. Register your vehicle in Fleet. Assign its pilot in Crew. Set a clear home pad.\n\nOne bundle = 9 RC.")));
+        pages.add(page(Component.literal("Flights\n\nUse Ops near a tower. Hire pickup for 36 RC or deploy for 45 RC. Emergency pickup costs 72 RC or one beacon.\n\nBoard empty-handed. The pilot keeps seat zero.")));
+        pages.add(page(Component.literal("Distress beacon\n\nHold Use for 5s in a clear area. Release early to abort. Stay near pickup.\n\nOne beacon is spent at lift. Fly to home, bed or spawn. Use Ops for custom X Z.")));
+        pages.add(page(Component.literal("Rescue\n\nWear an A.R.K. in the Curios charm slot, or equip a PMC in Crew. A spare cannot revive you.\n\nRevival after 10s uses one kit. A manual save first keeps it.")));
+
+        pages.add(page(Component.literal("Air insertion\n\nName a squad in Crew. Assign a separate pilot and park at home. Stage soldiers within 12m.\n\nIn Fleet choose the aircraft, enter X Z and confirm Insert. Cargo seats rappel. The pilot lands for gunners and returns.")));
+        pages.add(page(Component.literal("Bank and supply\n\nOne bundle equals 9 RC. Bank accepts both. Deposit all empties your wallet.\n\nRadio trades make change. Sell individual Spore samples on channel 6.")));
+
         // Final Page — Color Legend & Reminder
         pages.add(page(buildLegendPage()));
 

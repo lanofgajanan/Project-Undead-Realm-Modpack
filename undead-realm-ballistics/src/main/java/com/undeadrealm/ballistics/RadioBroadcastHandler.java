@@ -52,11 +52,11 @@ public final class RadioBroadcastHandler {
             // Supply Radio & Economy
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Supply Radio intel: Sneak + Right-click to cycle all 6 black-market frequencies (Weapons, Attachments, Meds, Oil/Vehicles, Salvage, Bio-Salvage).\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Sell spare guns without aiming: open a Supply Radio on \u00A7fCh.5 (Salvage)\u00A77 with an empty hand for 1-click buyback, or run \u00A7e/sellgun\u00A77 nearby.\"",
-            "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Reminder: infected never carry cash. Loot pre-war chests, complete daily /contract jobs, raid Pillagers, or liquidate surplus rifles.\"",
+            "\u00A78[\u00A7a\uD83D\uDCFB RADIO 101.8\u00A78] \u00A77\"Reminder: infected never carry RC. Loot pre-war chests, complete daily /contract jobs, raid Pillagers, or liquidate surplus rifles.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 105.5\u00A78] \u00A77\"Black Market tankers buy crude oil, diesel, and gasoline buckets once Chapter 2 opens. Keep your TFMG & IE refineries pumping.\"",
             // Supply Drops
-            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"Need gear fast? Call a safe Normal Supply Drop (15 Cash Stacks, ZERO Spore mobs, random drop modifier): \u00A7e/supplydrop normal <x> <z>\u00A77.\"",
-            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"High-risk payout: Super Supply Drops (25 Cash Stacks) roll bonus T3/T4 gear & rare mods \u2014 but attract Spore mobs! Pick open ground: \u00A7e/supplydrop super <x> <z>\u00A77.\"",
+            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"Need gear fast? Call a safe Normal Supply Drop (15 Credit Bundles, ZERO Spore mobs, random drop modifier): \u00A7e/supplydrop normal <x> <z>\u00A77.\"",
+            "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"High-risk payout: Super Supply Drops (25 Credit Bundles) roll bonus T3/T4 gear & rare mods \u2014 but attract Spore mobs! Pick open ground: \u00A7e/supplydrop super <x> <z>\u00A77.\"",
             "\u00A78[\u00A76\uD83D\uDCFB AIRDROP CTRL\u00A78] \u00A77\"Short alias: \u00A7e/drop normal\u00A77 or \u00A7e/drop super\u00A77 lands on your current position. Check active inbound flares with \u00A7e/drop status\u00A77.\"",
             // Class Crafting & Gunsmith
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 105.5\u00A78] \u00A77\"Gunsmith bonus ammo stacks automatically on tacz:ammo crafts: Gunner +50%, Ghost +25%, Recon/Breacher +20%, Technician +15%.\"",
@@ -68,7 +68,7 @@ public final class RadioBroadcastHandler {
             "\u00A78[\u00A7b\uD83D\uDCFB ORBITAL NET\u00A78] \u00A77\"Online towers scan local infected with \u00A7e/tower scan\u00A77, cut Bio-Satellite cooldown to 10s, and relay instant Raid & Calamity warnings.\"",
             // Squad, Contracts & Blood Moon
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 107.6\u00A78] \u00A77\"Check your full tactical overview anytime with \u00A7e/sitrep\u00A77, personal combat record with \u00A7e/stats\u00A77, and server records with \u00A7e/realmhall\u00A77.\"",
-            "\u00A78[\u00A7a\uD83D\uDCFB RADIO 107.6\u00A78] \u00A77\"Complete up to 3 daily personal contracts via \u00A7e/contract\u00A77 for steady Survivor Cash \u2014 they reset every midnight IST.\"",
+            "\u00A78[\u00A7a\uD83D\uDCFB RADIO 107.6\u00A78] \u00A77\"Complete up to 3 daily personal contracts via \u00A7e/contract\u00A77 for steady Realm Credits \u2014 they reset every midnight IST.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 107.6\u00A78] \u00A77\"Squad comms: \u00A7e/sos\u00A77 fires a distress beacon (faster cooldown inside a tower), \u00A7e/ping [label]\u00A77 marks rally points, \u00A7e/lastdeath\u00A77 finds your body.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 107.6\u00A78] \u00A77\"Blood Moon Sieges strike Saturdays 6\u20139 PM IST. Stay alive AND score at least 5 kills to claim the Dawn Siege payout.\"",
             "\u00A78[\u00A7a\uD83D\uDCFB RADIO 94.2\u00A78] \u00A77\"Static breaks through: '...don't trust the night sky on Saturdays. Board the doors, load FMJ, and stick with your squad before dusk.'\""
@@ -169,7 +169,7 @@ public final class RadioBroadcastHandler {
                 int superCost = BallisticsConfig.SUPPLY_DROP_SUPER_COST_STACKS.get();
                 yield "\u00A78[\u00A76\uD83D\uDCFB DISPATCH \u2022 MARKET\u00A78] \u00A77Ch." + ch + " (" + chName + ") \u00A78| \u00A77Radio: "
                         + discStr + " \u00A78| \u00A77Drops: \u00A7f" + normCost + "\u00A77/\u00A76" + superCost
-                        + "\u00A77 Stacks (\u00A7e/supplydrop\u00A77)";
+                        + "\u00A77 bundles (\u00A7e/supplydrop\u00A77)";
             }
             case 2 -> {
                 String satStr;
@@ -214,7 +214,7 @@ public final class RadioBroadcastHandler {
                     yield TRANSMISSIONS[transmissionCursor % TRANSMISSIONS.length];
                 }
                 yield "\u00A78[\u00A7d\uD83D\uDCFB DISPATCH \u2022 BIO-SURGE\u00A78] \u00A77Today's \u00A7a+"
-                        + surge.bonusPct() + "% Cash\u00A77 Spore bonus: \u00A7e" + surge.displayName()
+                        + surge.bonusPct() + "% RC\u00A77 Spore bonus: \u00A7e" + surge.displayName()
                         + " \u00A78| \u00A77Sell on Supply Radio \u00A7fCh.6 (111.4 MHz)";
             }
         };
@@ -391,7 +391,7 @@ public final class RadioBroadcastHandler {
                         CommunityGoalHandler.giveOrDrop(sp, new ItemStack(ModItems.CASH_BUNDLE.get(), share));
                         sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 1.35f);
                         sp.displayClientMessage(
-                                Component.literal("\u00A76\u2605 [First-Kill Bounty] Awarded \u00A7f" + share + " Cash Stacks\u00A76!"),
+                                Component.literal("\u00A76\u2605 [First-Kill Bounty] Awarded \u00A7f" + share + " Credit Bundles\u00A76!"),
                                 false
                         );
                     }

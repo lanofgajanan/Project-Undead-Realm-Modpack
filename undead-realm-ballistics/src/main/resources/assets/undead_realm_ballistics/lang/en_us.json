@@ -1,5 +1,23 @@
 {
-  "item.undead_realm_ballistics.cash": "Survivor Cash",
-  "item.undead_realm_ballistics.cash_bundle": "Cash Stack",
-  "block.undead_realm_ballistics.supply_radio": "Supply Radio"
+  "block.undead_realm_ballistics.comm_tower": "Comm Tower Transmitter",
+  "item.undead_realm_ballistics.drop_case": "Orbital Supply Case",
+  "key.urb.tablet": "Field tablet",
+  "key.categories.urb": "Undead Realm",
+  "item.undead_realm_ballistics.cash": "Realm Credit",
+  "item.undead_realm_ballistics.cash_bundle": "Realm Credit Bundle (9 RC)",
+  "item.undead_realm_ballistics.ark": "Automatic Resuscitation Kit (A.R.K.)",
+  "item.undead_realm_ballistics.distress_beacon": "Emergency Distress Beacon",
+  "block.undead_realm_ballistics.supply_radio": "Supply Radio",
+  "urb.ark.equip": "Equip in your Curios charm slot.",
+  "urb.ark.revive": "Revives you after 10s downed. Single use.",
+  "urb.ark.pmc": "For a PMC, hold the kit and use Crew.",
+  "urb.beacon.hold": "Hold Use for 5s to request solo pickup.",
+  "urb.beacon.route": "Returns to home pad, bed or world spawn.",
+  "urb.beacon.payment": "Spent at takeoff. No credits or tower needed.",
+  "urb.beacon.unavailable": "Emergency flights unavailable.",
+  "urb.beacon.peaceful": "Contractor pilots cannot fly on Peaceful.",
+  "urb.beacon.sending": "SOS  %s  %ss • Release to abort",
+  "urb.beacon.cancelled": "Signal cancelled. No beacon spent.",
+  "urb.beacon.queued": "Pickup queued → %s %s • Keep the beacon until liftoff",
+  "urb.beacon.inbound": "Helicopter inbound • Wait near %s %s"
 }

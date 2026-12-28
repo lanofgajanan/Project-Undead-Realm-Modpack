@@ -301,7 +301,7 @@ public final class CommunityGoalHandler {
             if (online != null) {
                 giveMilestoneCrate(online);
                 online.displayClientMessage(
-                        Component.literal("\u00A7a\u2605 [Milestone Crate] Awarded \u00A7f3 Cash Stacks + 1 Attachment\u00A7a for contributing " + entry.getValue() + "!"),
+                        Component.literal("\u00A7a\u2605 [Milestone Crate] Awarded \u00A7f3 Credit Bundles + 1 Attachment\u00A7a for contributing " + entry.getValue() + "!"),
                         false
                 );
             } else if (uuidStr != null && !uuidStr.isBlank()) {

@@ -151,6 +151,10 @@ public final class CommunitySavedData extends SavedData {
         public boolean towerMuted = false;
 
         public String contractDay = "";
+        public String contractCompany = "";
+        public int contractX = 0;
+        public int contractY = 0;
+        public int contractZ = 0;
         public int contractsDoneToday = 0;
         public String activeContractType = "";
         public int activeContractProgress = 0;
@@ -174,6 +178,10 @@ public final class CommunitySavedData extends SavedData {
             t.putInt("lastDeathZ", lastDeathZ);
             t.putBoolean("towerMuted", towerMuted);
             t.putString("contractDay", contractDay != null ? contractDay : "");
+            t.putString("contractCompany", contractCompany != null ? contractCompany : "");
+            t.putInt("contractX", contractX);
+            t.putInt("contractY", contractY);
+            t.putInt("contractZ", contractZ);
             t.putInt("contractsDoneToday", contractsDoneToday);
             t.putString("activeContractType", activeContractType != null ? activeContractType : "");
             t.putInt("activeContractProgress", activeContractProgress);
@@ -199,6 +207,10 @@ public final class CommunitySavedData extends SavedData {
             r.lastDeathZ = t.getInt("lastDeathZ");
             r.towerMuted = t.getBoolean("towerMuted");
             r.contractDay = t.getString("contractDay");
+            r.contractCompany = t.getString("contractCompany");
+            r.contractX = t.getInt("contractX");
+            r.contractY = t.getInt("contractY");
+            r.contractZ = t.getInt("contractZ");
             r.contractsDoneToday = t.getInt("contractsDoneToday");
             r.activeContractType = t.getString("activeContractType");
             r.activeContractProgress = t.getInt("activeContractProgress");
@@ -219,6 +231,10 @@ public final class CommunitySavedData extends SavedData {
 
     public static CommunitySavedData get(ServerLevel overworld) {
         return overworld.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+    }
+
+    public static CommunitySavedData getIfPresent(ServerLevel overworld) {
+        return overworld.getDataStorage().get(FACTORY, DATA_NAME);
     }
 
     private static CommunitySavedData load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -631,6 +647,10 @@ public final class CommunitySavedData extends SavedData {
     }
 
     // --- Player Records ---
+    public PlayerRecord getRecord(String uuid) {
+        return playerRecords.get(uuid);
+    }
+
     public PlayerRecord getOrCreateRecord(String uuid, String name) {
         PlayerRecord rec = playerRecords.get(uuid);
         if (rec == null) {

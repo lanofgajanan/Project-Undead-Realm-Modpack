@@ -199,6 +199,7 @@ public final class BioSatelliteHandler {
     @SubscribeEvent
     public void onServerStopped(ServerStoppedEvent event) {
         lastScanMs.clear();
+        sectors.clear();
         cachedReport = null;
         cachedReportMs = 0L;
     }
@@ -251,7 +252,7 @@ public final class BioSatelliteHandler {
         sb.append("\u00A77  2. Avionics (Electronics/Circuit/Mech/Tube): ").append(progressBar(data.getSatAvionics(), aT)).append("\n");
         sb.append("\u00A77  3. Propellant (Diesel/Gas/Biodiesel Bucket): ").append(progressBar(data.getSatFuel(), fT)).append("\n");
         sb.append("\u00A77  4. Bio-Sensors (Rare Spore Organs): ").append(progressBar(data.getSatBioSamples(), bT)).append("\n");
-        sb.append("\u00A77  5. Launch Fund (Cash Stacks): ").append(progressBar(data.getSatCashStacks(), cT));
+        sb.append("\u00A77  5. Launch Fund (Credit Bundles): ").append(progressBar(data.getSatCashStacks(), cT));
         if (!data.isSatelliteUnlocked()) {
             sb.append("\n\u00A7e  Hold any material above & run \u00A7f/bio-satellite donate\u00A7e!");
         }
@@ -273,7 +274,7 @@ public final class BioSatelliteHandler {
 
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty()) {
-            player.displayClientMessage(Component.literal("\u00A7e[Bio-Satellite] Hold Hull, Avionics, Fuel Bucket, Spore Organ, or Cash Stack to donate."), false);
+            player.displayClientMessage(Component.literal("\u00A7e[Bio-Satellite] Hold Hull, Avionics, Fuel Bucket, Spore Organ, or Credit Bundle to donate."), false);
             return 0;
         }
 
@@ -303,7 +304,7 @@ public final class BioSatelliteHandler {
             remaining = BallisticsConfig.SAT_CASH_STACKS_TARGET.get() - data.getSatCashStacks();
         } else if (held.getItem() == ModItems.CASH.get()) {
             if (held.getCount() < 9) {
-                player.displayClientMessage(Component.literal("\u00A7e[Bio-Satellite] Hold at least 9 Survivor Cash (1 Cash Stack) to donate!"), false);
+                player.displayClientMessage(Component.literal("\u00A7e[Bio-Satellite] Hold at least 9 Realm Credits (1 Credit Bundle) to donate!"), false);
                 return 0;
             }
             pool = "cash";
@@ -327,7 +328,7 @@ public final class BioSatelliteHandler {
             int maxStacks = held.getCount() / 9;
             donated = Math.min(maxStacks, remaining);
             held.shrink(donated * 9);
-            itemLabel = "Cash Stack(s)";
+            itemLabel = "Credit Bundle(s)";
         } else {
             donated = Math.min(held.getCount(), remaining);
             held.shrink(donated);
@@ -384,7 +385,7 @@ public final class BioSatelliteHandler {
         sb.append("\u00A77  1. Frame (Steel/Brass/Heavy Plate/Sturdy Sheet): ").append(progressBar(data.getRelayHull(), hT)).append("\n");
         sb.append("\u00A77  2. Transceivers (Electronics/Circuit/Mech/Tube): ").append(progressBar(data.getRelayElectronics(), eT)).append("\n");
         sb.append("\u00A77  3. Fuel (Diesel/Gas/Biodiesel Bucket): ").append(progressBar(data.getRelayFuel(), fT)).append("\n");
-        sb.append("\u00A77  4. Uplink Fund (Cash Stacks): ").append(progressBar(data.getRelayCashStacks(), cT));
+        sb.append("\u00A77  4. Uplink Fund (Credit Bundles): ").append(progressBar(data.getRelayCashStacks(), cT));
         if (data.isRelayUnlocked()) {
             sb.append("\n\u00A7a  Active Perks: \u00A7f-")
                     .append(BallisticsConfig.RELAY_RADIO_DISCOUNT_PCT.get()).append("% Radio Buy, +")
@@ -412,7 +413,7 @@ public final class BioSatelliteHandler {
 
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty()) {
-            player.displayClientMessage(Component.literal("\u00A7e[Orbital Relay] Hold Steel/Brass, Electronics, Fuel Bucket, or Cash Stack to donate."), false);
+            player.displayClientMessage(Component.literal("\u00A7e[Orbital Relay] Hold Steel/Brass, Electronics, Fuel Bucket, or Credit Bundle to donate."), false);
             return 0;
         }
 
@@ -439,7 +440,7 @@ public final class BioSatelliteHandler {
             remaining = BallisticsConfig.RELAY_CASH_STACKS_TARGET.get() - data.getRelayCashStacks();
         } else if (held.getItem() == ModItems.CASH.get()) {
             if (held.getCount() < 9) {
-                player.displayClientMessage(Component.literal("\u00A7e[Orbital Relay] Hold at least 9 Survivor Cash (1 Cash Stack) to donate!"), false);
+                player.displayClientMessage(Component.literal("\u00A7e[Orbital Relay] Hold at least 9 Realm Credits (1 Credit Bundle) to donate!"), false);
                 return 0;
             }
             pool = "cash";
@@ -462,7 +463,7 @@ public final class BioSatelliteHandler {
         if (singleCashToStack) {
             donated = Math.min(held.getCount() / 9, remaining);
             held.shrink(donated * 9);
-            itemLabel = "Cash Stack(s)";
+            itemLabel = "Credit Bundle(s)";
         } else {
             donated = Math.min(held.getCount(), remaining);
             held.shrink(donated);
@@ -563,7 +564,9 @@ public final class BioSatelliteHandler {
                 }
             }
         }
-        ItemStack ammo = TieredLootModifier.createAmmo(ammoId, amount);
+        ItemStack ammo = com.tacz.guns.api.item.builder.AmmoItemBuilder.create()
+                .setId(ResourceLocation.parse(ammoId)).setCount(amount).build();
+        ammo.getItem().verifyComponentsAfterLoad(ammo);
         CommunityGoalHandler.giveOrDrop(player, ammo);
         String shortName = ammoId.contains(":") ? ammoId.substring(ammoId.indexOf(':') + 1) : ammoId;
         return amount + "x " + shortName;
@@ -711,9 +714,32 @@ public final class BioSatelliteHandler {
                 regular, evolved, hyper, experiment, organoid,
                 totalLoaded, hotspot, defcon, dInf, dMnd, dHiv, hasDelta
         );
+        long nowMs=System.currentTimeMillis();
+        sectors.entrySet().removeIf(entry->nowMs-entry.getValue().time>300_000L);
+        sectorCounts.forEach((k,count)->sectors.put(k,new Observation(count,nowMs)));
         cachedReport = report;
         cachedReportMs = System.currentTimeMillis();
         return report;
+    }
+
+    private record Observation(int contacts,long time) {}
+    // Only the nine existing compass sectors, populated by the shared loaded-entity sweep.
+    private static final Map<String,Observation> sectors=new HashMap<>();
+    static String recon(ServerPlayer player,String[] args) {
+        var level=player.server.overworld();
+        CommandCenter.check(player.level()==level,"Overworld only.");
+        CommandCenter.check(BallisticsConfig.ENABLE_BIO_SATELLITE.get() &&
+            CommunitySavedData.get(level).isSatelliteUnlocked(),"Build the bio-satellite in Support first.");
+        if (player.server.getAverageTickTimeNanos()>45000000) return "Scan deferred • server busy";
+        int x=args.length==1?player.getBlockX():CommandCenter.number(args[1]);
+        int z=args.length==1?player.getBlockZ():CommandCenter.number(args[2]);
+        CommandCenter.check(Math.abs((long)x)<29999900 && Math.abs((long)z)<29999900,"Outside world border.");
+        var report=getCachedOrRunSweep(player.server);
+        String key=sectorOnly(level.getSharedSpawnPos(),new BlockPos(x,0,z));
+        var obs=sectors.get(key);
+        String count=obs==null?"no recent sightings":obs.contacts+" observed "+Math.max(0,(System.currentTimeMillis()-obs.time)/1000)+"s ago";
+        String pad=!level.hasChunk(x>>4,z>>4)?"terrain unknown":Operations.pad(level,x,z)==null?"pad unverified":"clear pad nearby";
+        return key+" • "+count+" • "+pad+" • DEFCON "+report.defcon();
     }
 
     static SweepReport getCachedOrRunSweep(MinecraftServer server) {
@@ -853,7 +879,7 @@ public final class BioSatelliteHandler {
             m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatBioSamples(), BallisticsConfig.SAT_BIO_SAMPLE_TARGET.get())
                     + "\u00A77Bio-Sensors (Spore Organs): " + TacticalUi.progressBar(data.getSatBioSamples(), BallisticsConfig.SAT_BIO_SAMPLE_TARGET.get(), 10)));
             m.append(TacticalUi.line(TacticalUi.checkMark(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get())
-                    + "\u00A77Launch Fund (Cash Stacks): " + TacticalUi.progressBar(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get(), 10)));
+                    + "\u00A77Launch Fund (Credit Bundles): " + TacticalUi.progressBar(data.getSatCashStacks(), BallisticsConfig.SAT_CASH_STACKS_TARGET.get(), 10)));
             appendTopContributorsComp(m, data.getSatContributors());
             m.append(TacticalUi.line("\u00A77Hold any material above and click \u00A7a[+ Donate Held]\u00A77!"));
             m.append(TacticalUi.actionBar(
@@ -886,7 +912,7 @@ public final class BioSatelliteHandler {
             lastScanMs.put(playerOrNull.getUUID(), now);
         }
 
-        SweepReport r = runSweep(server, false);
+        SweepReport r = getCachedOrRunSweep(server);
         MutableComponent m = TacticalUi.header("\u00A7b", "\uD83D\uDEF0", "BIO-SATELLITE TELEMETRY", defconLabel(r.defcon()));
         m.append(TacticalUi.line("\u00A77Proto Hiveminds: \u00A7f" + r.totalHiveminds() + "/" + r.protoWorldThreshold()
                 + deltaStr(r.deltaHiveminds(), r.hasDelta())
@@ -930,7 +956,7 @@ public final class BioSatelliteHandler {
         m.append(TacticalUi.line(TacticalUi.checkMark(data.getRelayFuel(), BallisticsConfig.RELAY_FUEL_TARGET.get())
                 + "\u00A77Fuel (Refined Buckets): " + TacticalUi.progressBar(data.getRelayFuel(), BallisticsConfig.RELAY_FUEL_TARGET.get(), 10)));
         m.append(TacticalUi.line(TacticalUi.checkMark(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get())
-                + "\u00A77Uplink Fund (Cash Stacks): " + TacticalUi.progressBar(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get(), 10)));
+                + "\u00A77Uplink Fund (Credit Bundles): " + TacticalUi.progressBar(data.getRelayCashStacks(), BallisticsConfig.RELAY_CASH_STACKS_TARGET.get(), 10)));
         appendTopContributorsComp(m, data.getRelayContributors());
 
         if (unlocked) {

@@ -1,3 +1,11 @@
+protectCrew = true
+removeUS = true
+recovery = true
+companies = true
+flights = true
+medical = true
+logistics = true
+
 #==============================================================================
 #  Undead Realm Ballistics Configuration (config/undead_realm_ballistics.toml)
 #==============================================================================
@@ -11,7 +19,7 @@
 #    [melee]          - Melee bonus damage multipliers vs Tier 2+ armored mobs
 #    [class_crafting] - Class-exclusive cheaper recipes & Gunsmith ammo bonus
 #    [loot]           - 4-tier vanilla + modded structure loot & raider cash
-#    [trades]         - Survivor Cash / Stack villager trades & gun buyback
+#    [trades]         - Realm Credits / Stack villager trades & gun buyback
 #    [bloodmoon]      - Timezone-aware Saturday Blood Moon Siege
 #    [supply_drop]    - Coordinate-selectable Normal & Super supply drops
 #  Changes hot-reload automatically via ModConfigEvent.Reloading.
@@ -193,24 +201,24 @@
 	enableTieredLoot = true
 	#Also inject loot into CTOV, YUNG's Dungeons/Desert Temples, Spore Labs, IE, and SBW chests. Default: true
 	includeModdedChests = true
-	#Allow human raiders (Pillager/Vindicator/Evoker) to occasionally drop stolen Survivor Cash. Default: true
+	#Allow human raiders (Pillager/Vindicator/Evoker) to occasionally drop stolen Realm Credits. Default: true
 	raidersDropStolenCash = true
-	#Chance (0.0 ~ 1.0) that a human raider drops stolen Survivor Cash. Default: 0.40
+	#Chance (0.0 ~ 1.0) that a human raider drops stolen Realm Credits. Default: 0.40
 	# Default: 0.4
 	# Range: 0.0 ~ 1.0
 	raiderCashChance = 0.4
-	#Minimum Survivor Cash dropped by raiders. Default: 2
+	#Minimum Realm Credits dropped by raiders. Default: 2
 	# Default: 2
 	# Range: 1 ~ 64
 	raiderCashMin = 2
-	#Maximum Survivor Cash dropped by raiders. Default: 5
+	#Maximum Realm Credits dropped by raiders. Default: 5
 	# Default: 5
 	# Range: 1 ~ 64
 	raiderCashMax = 5
 
-#Survivor Cash / Cash Stack villager & wandering trader economy (with gun buyback).
+#Realm Credits / Credit Bundle villager & wandering trader economy (with gun buyback).
 [trades]
-	#Add custom Weaponsmith, Armorer, and Wandering Trader trades using Survivor Cash. Default: true
+	#Add custom Weaponsmith, Armorer, and Wandering Trader trades using Realm Credits. Default: true
 	enableCustomTrades = true
 
 #Saturday Blood Moon Siege event (timezone-aware, ground-surface wave spawning).
@@ -256,7 +264,7 @@
 	# Default: 10
 	# Range: 0 ~ 50
 	night2Wave2 = 10
-	#Award anti-cheese Dawn Siege payouts (Cash Stacks + attachments + medkits) to players who survive AND reach minKillsForReward. Default: true
+	#Award anti-cheese Dawn Siege payouts (Credit Bundles + attachments + medkits) to players who survive AND reach minKillsForReward. Default: true
 	enableRewards = true
 	#Minimum hostile/Spore/Pillager kills required during a Blood Moon siege to qualify for the Dawn Payout. Default: 5
 	# Default: 5
@@ -269,14 +277,14 @@
 
 #------------------------------------------------------------------------------
 # [supply_radio] Zero-Tick Black Market Supply Radio / Terminal
-# Lets players spend Survivor Cash, buy ammo/guns/attachments/medkits/vehicles,
+# Lets players spend Realm Credits, buy ammo/guns/attachments/medkits/vehicles,
 # and appraise/sell looted TaCZ guns directly from their base with zero villager
 # babysitting and zero server tick overhead.
 #------------------------------------------------------------------------------
 [supply_radio]
 	#Enable the Supply Radio block trading interface. Default: true
 	enableSupplyRadio = true
-	#Allow holding a TaCZ gun and right-clicking (appraise) / sneak+right-clicking (sell) the Supply Radio for Survivor Cash. Default: true
+	#Allow holding a TaCZ gun and right-clicking (appraise) / sneak+right-clicking (sell) the Supply Radio for Realm Credits. Default: true
 	enableRadioGunBuyback = true
 	#Max purchases per offer each time the Supply Radio UI is opened. Default: 64
 	# Default: 64
@@ -336,7 +344,7 @@
 	# Default: 64
 	# Range: 1 ~ 10000
 	bioSampleTarget = 64
-	#Survivor Cash Stacks (9 Cash = 1 Stack) required for launch funding. Default: 32
+	#Credit Bundles (9 RC = 1 Stack) required for launch funding. Default: 32
 	# Default: 32
 	# Range: 1 ~ 10000
 	cashStacksTarget = 32
@@ -369,7 +377,7 @@
 	# Default: 48
 	# Range: 1 ~ 10000
 	fuelTarget = 48
-	#Survivor Cash Stacks required for uplink funding. Default: 40
+	#Credit Bundles required for uplink funding. Default: 40
 	# Default: 40
 	# Range: 1 ~ 10000
 	cashStacksTarget = 40
@@ -395,7 +403,7 @@
 [towers]
 	#Enable Communication Towers (/tower setup/fuel/scan/list/mute/remove). Default: true
 	enableCommTowers = true
-	#Survivor Cash required to deploy a tower (108 = 12 Cash Stacks). Default: 108
+	#Realm Credits required to deploy a tower (108 = 12 Credit Bundles). Default: 108
 	# Default: 108
 	# Range: 0 ~ 10000
 	towerSetupCashCost = 108
@@ -464,17 +472,17 @@
 # [supply_drop] Coordinate-Selectable Orbital Supply Drops (/supplydrop, /drop)
 # Specialized Safe Drops (0 Spore): Medic (7), Ammo (8), Construction (8),
 #   Engineering (10), Tactical (11), Normal (15).
-# Super Drop (25 Cash Stacks): Elite gear + rare ammo mod, Spore ambush!
+# Super Drop (25 Credit Bundles): Elite gear + rare ammo mod, Spore ambush!
 # Core items are guaranteed; bonus loot rolls by chance + random Drop Modifier.
 #------------------------------------------------------------------------------
 [supply_drop]
 	#Enable coordinate-selectable /supplydrop and /drop commands. Default: true
 	enableSupplyDrops = true
-	#Cost in Survivor Cash Stacks (9 Cash each) for a Normal Supply Drop. Default: 15
+	#Cost in Credit Bundles (9 RC each) for a Normal Supply Drop. Default: 15
 	# Default: 15
 	# Range: 1 ~ 64
 	normalDropCostStacks = 15
-	#Cost in Survivor Cash Stacks (9 Cash each) for a Super Supply Drop. Default: 25
+	#Cost in Credit Bundles (9 RC each) for a Super Supply Drop. Default: 25
 	# Default: 25
 	# Range: 1 ~ 64
 	superDropCostStacks = 25
@@ -500,32 +508,32 @@
 	maxPendingDrops = 3
 	#Roll random drop modifiers (Armory Surplus, Field Hospital, Ordnance Cache, Spec-Ops Jackpot, Rough Re-entry, Blood Signal). Default: true
 	enableDropModifiers = true
-	#Cost in Survivor Cash Stacks (9 Cash each) for an Ammo Supply Drop. Default: 8
+	#Cost in Credit Bundles (9 RC each) for an Ammo Supply Drop. Default: 8
 	# Default: 8
 	# Range: 1 ~ 64
 	ammoDropCostStacks = 8
-	#Cost in Survivor Cash Stacks (9 Cash each) for a Medic Supply Drop. Default: 7
+	#Cost in Credit Bundles (9 RC each) for a Medic Supply Drop. Default: 7
 	# Default: 7
 	# Range: 1 ~ 64
 	medicDropCostStacks = 7
-	#Cost in Survivor Cash Stacks (9 Cash each) for a Construction Supply Drop. Default: 8
+	#Cost in Credit Bundles (9 RC each) for a Construction Supply Drop. Default: 8
 	# Default: 8
 	# Range: 1 ~ 64
 	constructionDropCostStacks = 8
-	#Cost in Survivor Cash Stacks (9 Cash each) for an Engineering Supply Drop. Default: 10
+	#Cost in Credit Bundles (9 RC each) for an Engineering Supply Drop. Default: 10
 	# Default: 10
 	# Range: 1 ~ 64
 	engineeringDropCostStacks = 10
-	#Cost in Survivor Cash Stacks (9 Cash each) for a Tactical Supply Drop. Default: 11
+	#Cost in Credit Bundles (9 RC each) for a Tactical Supply Drop. Default: 11
 	# Default: 11
 	# Range: 1 ~ 64
 	tacticalDropCostStacks = 11
 
 #------------------------------------------------------------------------------
-# [combined_arms] Optional [TaCZ/SBW] Combined Arms peaceful faction alliance
+# [combined_arms] Optional [TaCZ/SBW] Combined Arms player diplomacy and crew management
 #------------------------------------------------------------------------------
 [combined_arms]
-	#When true and tacz_sewv is loaded, automatically allies RU and US factions on server start so soldiers never fight each other (still fight Spore, monsters & Pillagers). Default: true
+	#When true and tacz_sewv is loaded, allies players and marks RU hostile. Default: true
 	autoAllyCombinedArmsFactions = true
 	#When true, prevents players from accidentally damaging allied simpleenemymod/tacz_sewv soldiers with bullets, melee, or explosions. Default: true
 	preventAlliedSoldierFriendlyFire = true

@@ -272,19 +272,19 @@ public final class BloodMoonHandler {
                 CommunityGoalHandler.giveOrDrop(player, TieredLootModifier.createAttachment(attId));
                 ItemStack meds = CommunityGoalHandler.getOptionalItem("superbwarfare:medical_kit", 2);
                 CommunityGoalHandler.giveOrDrop(player, meds);
-                lootSummary = "3 Cash Stacks + Attachment + 2 Medkits";
+                lootSummary = "3 Credit Bundles + Attachment + 2 Medkits";
             } else if (siege.raidNight == 2) {
                 stacks = 5;
                 CommunityGoalHandler.giveOrDrop(player, new ItemStack(ModItems.CASH_BUNDLE.get(), stacks));
                 String attId = CommunityGoalHandler.HIGH_ATTACHMENTS.get(RNG.nextInt(CommunityGoalHandler.HIGH_ATTACHMENTS.size()));
                 CommunityGoalHandler.giveOrDrop(player, TieredLootModifier.createAttachment(attId));
-                lootSummary = "5 Cash Stacks + Rare Attachment";
+                lootSummary = "5 Credit Bundles + Rare Attachment";
             } else {
                 stacks = 4;
                 CommunityGoalHandler.giveOrDrop(player, new ItemStack(ModItems.CASH_BUNDLE.get(), stacks));
                 String attId = CommunityGoalHandler.HIGH_ATTACHMENTS.get(RNG.nextInt(CommunityGoalHandler.HIGH_ATTACHMENTS.size()));
                 CommunityGoalHandler.giveOrDrop(player, TieredLootModifier.createAttachment(attId));
-                lootSummary = "4 Cash Stacks + Rare Attachment";
+                lootSummary = "4 Credit Bundles + Rare Attachment";
             }
 
             community.recordBloodMoonSurvived(entry.playerName);

@@ -18,6 +18,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -28,7 +29,7 @@ import java.time.Duration;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
+
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -37,7 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * and unified sitrep / login briefing. Zero new blocks/items, zero tick loops.
  */
 public final class SquadSystemsHandler {
-    private static final Random RNG = new Random();
+
     private static final DustParticleOptions RED_FLARE = new DustParticleOptions(new Vector3f(1.0f, 0.1f, 0.1f), 2.5f);
 
     private static final Map<UUID, Long> lastSosMs = new ConcurrentHashMap<>();
@@ -50,7 +51,11 @@ public final class SquadSystemsHandler {
             new ContractDef("MELEE_SPORE", "Eliminate 10 Spore Infected with melee", 10, 14),
             new ContractDef("ELITE_SPORE", "Eliminate 3 Hyper/Experiment/Organoid Spore", 3, 18),
             new ContractDef("PILLAGER_KILLS", "Eliminate 4 Pillagers", 4, 15),
-            new ContractDef("ORGANOID_HUNTER", "Destroy 2 Spore Organoids/Mounds", 2, 16)
+            new ContractDef("ORGANOID_HUNTER", "Destroy 2 Spore Organoids/Mounds", 2, 16),
+            new ContractDef("RU_PATROL","Defeat one hostile RU soldier",1,22),
+            new ContractDef("SURVEY","Survey an infected site",1,10),
+            new ContractDef("DELIVER","Deliver 16 raw copper",1,6),
+            new ContractDef("COMPANY","Company • clear 24 infected together",24,18)
     );
 
     // =========================================================================
@@ -142,6 +147,7 @@ public final class SquadSystemsHandler {
         if (rec.activeContractType.isEmpty() || rec.activeContractAwarded) return;
 
         boolean match = switch (rec.activeContractType) {
+            case "RU_PATROL" -> BallisticsHandler.isHostileRuSoldier(victim);
             case "SPORE_KILLS" -> isSpore;
             case "MELEE_SPORE" -> isSpore && isMelee;
             case "ELITE_SPORE" -> isSpore && tier >= 2;
@@ -149,7 +155,28 @@ public final class SquadSystemsHandler {
             case "ORGANOID_HUNTER" -> isOrg;
             default -> false;
         };
+        if (victim.getPersistentData().getBoolean("urbContractCredit")) return;
+        if (rec.activeContractType.equals("COMPANY") && isSpore) {
+            var company=CommandData.get(server).member(killer.getUUID());
+            if (company==null || !company.id.toString().equals(rec.contractCompany)) return;
+            victim.getPersistentData().putBoolean("urbContractCredit",true);
+            for (ServerPlayer supporter:server.getPlayerList().getPlayers()) {
+                if (!company.members.containsKey(supporter.getUUID()) || supporter.level()!=level ||
+                    supporter.distanceToSqr(killer)>96*96 || !supporter.isAlive() || supporter.isSpectator()) continue;
+                var ally=data.getOrCreateRecord(supporter.getUUID().toString(),supporter.getScoreboardName());
+                if (ensureContractFresh(ally)) data.markRecordsDirty();
+                if (ally.activeContractType.equals("COMPANY") && ally.contractCompany.equals(rec.contractCompany))
+                    progress(supporter,data,ally);
+            }
+            return;
+        }
         if (!match) return;
+        victim.getPersistentData().putBoolean("urbContractCredit",true);
+        progress(killer,data,rec);
+    }
+
+    private static void progress(ServerPlayer killer, CommunitySavedData data, CommunitySavedData.PlayerRecord rec) {
+        if (rec.activeContractAwarded || rec.contractsDoneToday>=BallisticsConfig.MAX_CONTRACTS_PER_DAY.get()) return;
 
         rec.activeContractProgress++;
         if (rec.activeContractProgress >= rec.activeContractTarget) {
@@ -163,7 +190,7 @@ public final class SquadSystemsHandler {
             String ammoDesc = BioSatelliteHandler.giveMatchingAmmoMag(killer, killer.getMainHandItem());
             killer.serverLevel().playSound(null, killer.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7f, 1.3f);
             killer.displayClientMessage(
-                    Component.literal("\u00A7a\u2605 [CONTRACT COMPLETE] Awarded \u00A7f" + totalCash + " Cash"
+                    Component.literal("\u00A7a\u2605 [CONTRACT COMPLETE] Awarded \u00A7f" + totalCash + " RC"
                             + (towerBonus > 0 ? " (+" + towerBonus + " Tower bonus)" : "")
                             + " + " + ammoDesc + "\u00A7a! (" + rec.contractsDoneToday + "/" + BallisticsConfig.MAX_CONTRACTS_PER_DAY.get() + " today)"),
                     false
@@ -298,11 +325,139 @@ public final class SquadSystemsHandler {
     }
 
     public static int showOrAssignContract(ServerPlayer player) {
+        return contract(player,0);
+    }
+
+    public static void contractRows(List<String[]> rows, ServerPlayer player) {
+        if (rows == null || player == null) return;
+        if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.ENABLE_DAILY_CONTRACTS.get()) {
+            rows.add(new String[]{"Daily contracts are disabled", ""});
+            return;
+        }
+        MinecraftServer server = player.serverLevel().getServer();
+        ServerLevel overworld = server.overworld();
+        CommunitySavedData data = CommunitySavedData.getIfPresent(overworld);
+        CommunitySavedData.PlayerRecord rec = data != null ? data.getRecord(player.getUUID().toString()) : null;
+
+        String today = BloodMoonHandler.getLocalNow().toLocalDate().toString();
+        boolean fresh = rec != null && today.equals(rec.contractDay);
+        int doneToday = fresh ? rec.contractsDoneToday : 0;
+        String activeType = (fresh && rec.activeContractType != null) ? rec.activeContractType : "";
+        int activeProgress = fresh ? rec.activeContractProgress : 0;
+        int activeTarget = fresh ? rec.activeContractTarget : 0;
+        boolean activeAwarded = fresh && rec.activeContractAwarded;
+
+        int maxPerDay = BallisticsConfig.MAX_CONTRACTS_PER_DAY.get();
+        if (doneToday >= maxPerDay) {
+            rows.add(new String[]{"Daily contracts complete (" + doneToday + "/" + maxPerDay + " today)", ""});
+            rows.add(new String[]{"Resets tomorrow (IST)", ""});
+            return;
+        }
+
+        int towerBonus = data != null ? Math.min(4, data.countOnlineTowers(System.currentTimeMillis())) : 0;
+
+        if (activeType.isEmpty() || activeAwarded) {
+            boolean inCompany = CommandData.get(server).member(player.getUUID()) != null;
+            BlockPos surveySite = findSurveySite(player);
+            ContractDef[] choices = offerChoices(inCompany, doneToday, surveySite);
+            rows.add(new String[]{
+                    "Daily contracts (" + doneToday + "/" + maxPerDay + " done) \u2022 Choose one"
+                            + (towerBonus > 0 ? " (+" + towerBonus + " RC tower)" : ""),
+                    ""
+            });
+            for (int i = 0; i < choices.length; i++) {
+                ContractDef job = choices[i];
+                String difficulty = contractDifficulty(job);
+                rows.add(new String[]{
+                        difficulty + " \u2022 " + job.label() + " \u2022 " + job.cashReward() + " RC",
+                        "squad job " + (i + 1)
+                });
+            }
+            return;
+        }
+
+        ContractDef def = findContract(activeType);
+        int totalCash = def.cashReward() + towerBonus;
+        rows.add(new String[]{"Active: " + def.label() + " (" + activeProgress + "/" + activeTarget + ")", ""});
+        rows.add(new String[]{
+                "Reward: " + totalCash + " RC"
+                        + (towerBonus > 0 ? " (+" + towerBonus + " tower)" : "")
+                        + " + ammo \u2022 " + doneToday + "/" + maxPerDay + " today",
+                ""
+        });
+
+        switch (activeType) {
+            case "SURVEY" -> {
+                BlockPos target = new BlockPos(rec.contractX, rec.contractY, rec.contractZ);
+                boolean inOverworld = player.serverLevel() == overworld;
+                boolean inRange = inOverworld && isWithinSurveyRange(player, target);
+                boolean inBounds = overworld.isInWorldBounds(target);
+                boolean siteValid = false;
+                boolean knownInvalid;
+                if (!inBounds) {
+                    knownInvalid = true;
+                } else if (overworld.isLoaded(target) || inRange) {
+                    siteValid = InfectionSites.valid(overworld, target);
+                    knownInvalid = !siteValid;
+                } else {
+                    knownInvalid = false;
+                }
+
+                if (knownInvalid) {
+                    rows.add(new String[]{
+                            "Site X " + target.getX() + " Y " + target.getY() + " Z " + target.getZ() + " is no longer infected",
+                            ""
+                    });
+                    rows.add(new String[]{"Clear invalid survey", "squad job 4"});
+                } else if (inRange && siteValid) {
+                    rows.add(new String[]{
+                            "At site X " + target.getX() + " Y " + target.getY() + " Z " + target.getZ() + " (verified)",
+                            ""
+                    });
+                    rows.add(new String[]{"Submit survey", "squad job 4"});
+                } else if (inOverworld) {
+                    rows.add(new String[]{
+                            "Target: X " + target.getX() + " Y " + target.getY() + " Z " + target.getZ()
+                                    + " (" + RadioBroadcastHandler.formatBearing(player.blockPosition(), target) + ")",
+                            ""
+                    });
+                    rows.add(new String[]{"Move within 24m of target to submit", ""});
+                } else {
+                    rows.add(new String[]{
+                            "Target: X " + target.getX() + " Y " + target.getY() + " Z " + target.getZ() + " (Overworld)",
+                            ""
+                    });
+                    rows.add(new String[]{"Travel to Overworld site within 24m to submit", ""});
+                }
+            }
+            case "DELIVER" -> {
+                int copper = player.getInventory().countItem(Items.RAW_COPPER);
+                if (copper >= 16) {
+                    rows.add(new String[]{"Submit 16 raw copper (" + copper + "/16)", "squad job 4"});
+                } else {
+                    rows.add(new String[]{"Raw copper: " + copper + "/16 (collect 16 to submit)", ""});
+                }
+            }
+            case "COMPANY" -> {
+                var company = CommandData.get(server).member(player.getUUID());
+                if (company != null && company.id.toString().equals(rec.contractCompany)) {
+                    rows.add(new String[]{"Stay within 96m of company members for shared credit", ""});
+                } else {
+                    rows.add(new String[]{"Rejoin your company to earn shared credit", ""});
+                }
+            }
+            default -> rows.add(new String[]{"Progress updates automatically on kills", ""});
+        }
+    }
+
+    static int contract(ServerPlayer player,int choice) {
         if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.ENABLE_DAILY_CONTRACTS.get()) {
             player.displayClientMessage(Component.literal("\u00A7c[Contract] Daily contracts are disabled."), false);
             return 0;
         }
-        CommunitySavedData data = CommunitySavedData.get(player.serverLevel().getServer().overworld());
+        MinecraftServer server = player.serverLevel().getServer();
+        ServerLevel overworld = server.overworld();
+        CommunitySavedData data = CommunitySavedData.get(overworld);
         CommunitySavedData.PlayerRecord rec = data.getOrCreateRecord(player.getUUID().toString(), player.getGameProfile().getName());
         if (ensureContractFresh(rec)) data.markRecordsDirty();
 
@@ -312,17 +467,65 @@ public final class SquadSystemsHandler {
             return 0;
         }
 
+        if (!rec.activeContractType.isEmpty() && !rec.activeContractAwarded && rec.activeContractType.equals("SURVEY")) {
+            BlockPos target = new BlockPos(rec.contractX, rec.contractY, rec.contractZ);
+            if (isSurveyKnownInvalid(overworld, target)) {
+                clearActiveContract(rec);
+                data.markRecordsDirty();
+                player.sendSystemMessage(Component.literal("\u00A7e[Contract] Survey site at "
+                        + target.getX() + ", " + target.getY() + ", " + target.getZ()
+                        + " is no longer infected. Contract cleared \u2014 choose a new job."));
+                if (choice != 0) return 1;
+            }
+        }
+
         if (rec.activeContractType.isEmpty() || rec.activeContractAwarded) {
-            ContractDef chosen = CONTRACTS.get(RNG.nextInt(CONTRACTS.size()));
+            var company = CommandData.get(server).member(player.getUUID());
+            BlockPos surveySite = findSurveySite(player);
+            ContractDef[] choices = offerChoices(company != null, rec.contractsDoneToday, surveySite);
+            if (choice<1 || choice>3) {
+                player.sendSystemMessage(Component.literal("§6DAILY CONTRACTS  §7•  Choose one  /  IST"));
+                for(int i=0;i<3;i++) {
+                    var job=choices[i];
+                    String difficulty = contractDifficulty(job);
+                    player.sendSystemMessage(TacticalUi.runBtn(difficulty+" • "+job.label()+" • "+job.cashReward()+" RC",
+                        ChatFormatting.GREEN,"/contract accept "+(i+1),"Accept this job"));
+                }
+                return 1;
+            }
+            ContractDef chosen=choices[choice-1];
+            if (chosen.type().equals("COMPANY") && company == null) {
+                player.sendSystemMessage(Component.literal("\u00A7c[Contract] Join a company to accept a company contract."));
+                return 0;
+            }
+            if (chosen.type().equals("SURVEY")) {
+                if (player.serverLevel() != overworld) {
+                    player.sendSystemMessage(Component.literal("Start a survey in the Overworld."));
+                    return 0;
+                }
+                if (surveySite == null) {
+                    player.sendSystemMessage(Component.literal("\u00A7e[Contract] No verified Spore-infected site nearby. Choose another job."));
+                    return 0;
+                }
+                rec.contractX = surveySite.getX();
+                rec.contractY = surveySite.getY();
+                rec.contractZ = surveySite.getZ();
+            } else {
+                rec.contractX = 0;
+                rec.contractY = 0;
+                rec.contractZ = 0;
+            }
+            rec.contractCompany = chosen.type().equals("COMPANY") ? company.id.toString() : "";
             rec.activeContractType = chosen.type();
             rec.activeContractProgress = 0;
             rec.activeContractTarget = chosen.target();
             rec.activeContractAwarded = false;
             data.markRecordsDirty();
+            instructions(player,rec);
             player.displayClientMessage(
                     TacticalUi.header("\u00A76", "\uD83D\uDCDC", "NEW DAILY CONTRACT", "\u00A7f" + (rec.contractsDoneToday + 1) + "/" + maxPerDay)
                             .append(TacticalUi.line("\u00A7f" + chosen.label()))
-                            .append(TacticalUi.line("\u00A77Reward: \u00A7a" + chosen.cashReward() + " Cash + 1 Mag \u00A78(+" + Math.min(4, data.countOnlineTowers(System.currentTimeMillis())) + " Tower bonus)"))
+                            .append(TacticalUi.line("\u00A77Reward: \u00A7a" + chosen.cashReward() + " RC + 1 Mag \u00A78(+" + Math.min(4, data.countOnlineTowers(System.currentTimeMillis())) + " Tower bonus)"))
                             .append(TacticalUi.actionBar(
                                     TacticalUi.runBtn("\uD83D\uDCCA Stats", ChatFormatting.YELLOW, "/stats", "View Service Record"),
                                     TacticalUi.runBtn("\uD83D\uDCCB Sitrep", ChatFormatting.GRAY, "/sitrep", "View server sitrep"),
@@ -334,6 +537,29 @@ public final class SquadSystemsHandler {
             return 1;
         }
 
+        if (choice == 4 && rec.activeContractType.equals("SURVEY")) {
+            BlockPos target = new BlockPos(rec.contractX, rec.contractY, rec.contractZ);
+            if (player.serverLevel() == overworld && isWithinSurveyRange(player, target)) {
+                if (overworld.isInWorldBounds(target) && InfectionSites.valid(overworld, target)) {
+                    progress(player, data, rec);
+                    return 1;
+                }
+                clearActiveContract(rec);
+                data.markRecordsDirty();
+                player.sendSystemMessage(Component.literal("\u00A7e[Contract] Survey site at "
+                        + target.getX() + ", " + target.getY() + ", " + target.getZ()
+                        + " is no longer infected. Contract cleared \u2014 choose a new job."));
+                return 1;
+            }
+        }
+        if (choice==4 && rec.activeContractType.equals("DELIVER")) {
+            var copper=Items.RAW_COPPER;
+            if (player.getInventory().countItem(copper)>=16) {
+                player.getInventory().clearOrCountMatchingItems(stack->stack.is(copper),16,player.inventoryMenu.getCraftSlots());
+                progress(player,data,rec); return 1;
+            }
+        }
+        instructions(player,rec);
         ContractDef def = findContract(rec.activeContractType);
         player.displayClientMessage(
                 TacticalUi.header("\u00A76", "\uD83D\uDCDC", "ACTIVE CONTRACT", "\u00A77Today: \u00A7f" + rec.contractsDoneToday + "/" + maxPerDay)
@@ -495,13 +721,87 @@ public final class SquadSystemsHandler {
         if (!today.equals(rec.contractDay)) {
             rec.contractDay = today;
             rec.contractsDoneToday = 0;
-            rec.activeContractType = "";
-            rec.activeContractProgress = 0;
-            rec.activeContractTarget = 0;
-            rec.activeContractAwarded = false;
+            clearActiveContract(rec);
             return true;
         }
         return false;
+    }
+
+    private static void clearActiveContract(CommunitySavedData.PlayerRecord rec) {
+        rec.activeContractType = "";
+        rec.activeContractProgress = 0;
+        rec.activeContractTarget = 0;
+        rec.activeContractAwarded = false;
+        rec.contractCompany = "";
+        rec.contractX = 0;
+        rec.contractY = 0;
+        rec.contractZ = 0;
+    }
+
+    private static BlockPos findSurveySite(ServerPlayer player) {
+        ServerLevel overworld = player.serverLevel().getServer().overworld();
+        if (player.serverLevel() != overworld) return null;
+        return InfectionSites.nearest(overworld, player.blockPosition());
+    }
+
+    private static ContractDef[] offerChoices(boolean inCompany, int doneToday, BlockPos surveySite) {
+        int day = (int) BloodMoonHandler.getLocalNow().toLocalDate().toEpochDay();
+        int rotation = Math.floorMod(day + doneToday, 3);
+        ContractDef[] choices = {
+                CONTRACTS.get(rotation),
+                CONTRACTS.get(5 + rotation),
+                CONTRACTS.get(inCompany ? 8 : 5 + (rotation + 1) % 3)
+        };
+        if (surveySite == null) {
+            for (int i = 0; i < choices.length; i++) {
+                if (choices[i].type().equals("SURVEY")) {
+                    choices[i] = fallbackForSurvey(choices);
+                }
+            }
+        }
+        return choices;
+    }
+
+    private static ContractDef fallbackForSurvey(ContractDef[] current) {
+        int[] candidates = {7, 3, 5, 4};
+        for (int idx : candidates) {
+            ContractDef cand = CONTRACTS.get(idx);
+            boolean used = false;
+            for (ContractDef existing : current) {
+                if (existing != null && existing.type().equals(cand.type())) {
+                    used = true;
+                    break;
+                }
+            }
+            if (!used) return cand;
+        }
+        return CONTRACTS.get(3);
+    }
+
+    private static String contractDifficulty(ContractDef job) {
+        return job.cashReward() >= 18 ? "Hard" : job.cashReward() >= 12 ? "Standard" : "Easy";
+    }
+
+    private static boolean isWithinSurveyRange(ServerPlayer player, BlockPos target) {
+        double dx = player.getX() - (target.getX() + 0.5);
+        double dy = player.getY() - (target.getY() + 0.5);
+        double dz = player.getZ() - (target.getZ() + 0.5);
+        return (dx * dx + dy * dy + dz * dz) <= 24.0 * 24.0;
+    }
+
+    private static boolean isSurveyKnownInvalid(ServerLevel overworld, BlockPos target) {
+        if (!overworld.isInWorldBounds(target)) return true;
+        return overworld.isLoaded(target) && !InfectionSites.valid(overworld, target);
+    }
+
+    private static void instructions(ServerPlayer p, CommunitySavedData.PlayerRecord rec) {
+        String text=switch(rec.activeContractType) {
+            case "SURVEY" -> "Report within 24m of X " + rec.contractX + " Y " + rec.contractY + " Z " + rec.contractZ;
+            case "DELIVER" -> "Hand in 16 raw copper";
+            case "COMPANY" -> "Stay within 96m of another participant for shared credit.";
+            default -> "";
+        };
+        if (!text.isBlank()) p.sendSystemMessage(TacticalUi.runBtn(text,ChatFormatting.YELLOW,"/contract submit","Submit objective"));
     }
 
     private static ContractDef findContract(String type) {

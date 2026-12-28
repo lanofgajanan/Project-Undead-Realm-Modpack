@@ -116,7 +116,7 @@ public final class SupplyRadioBlock extends Block {
                 serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 0.9f);
                 sp.displayClientMessage(
                         Component.literal("\u00A7e[Supply Radio] Sneak + Right-click again within 5s to SELL \u00A7f"
-                                + gunName + " \u00A7efor \u00A7a" + value + " Cash\u00A7e!"),
+                                + gunName + " \u00A7efor \u00A7a" + value + " RC\u00A7e!"),
                         false
                 );
                 return ItemInteractionResult.SUCCESS;
@@ -131,14 +131,14 @@ public final class SupplyRadioBlock extends Block {
                     pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5,
                     8, 0.35, 0.25, 0.35, 0.02);
             sp.displayClientMessage(
-                    Component.literal("\u00A7a[Supply Radio] Sold \u00A7f" + gunName + " \u00A7afor \u00A7f" + value + " Survivor Cash\u00A7a"
+                    Component.literal("\u00A7a[Supply Radio] Sold \u00A7f" + gunName + " \u00A7afor \u00A7f" + value + " Realm Credits\u00A7a"
                             + (relayBonus ? " \u00A7b(Orbital Relay bonus!)" : "") + "."),
                     false
             );
         } else {
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 1.15f);
             sp.displayClientMessage(
-                    Component.literal("\u00A7e[Supply Radio] Appraised \u00A7f" + gunName + " \u00A7efor \u00A7a" + value + " Survivor Cash\u00A7e"
+                    Component.literal("\u00A7e[Supply Radio] Appraised \u00A7f" + gunName + " \u00A7efor \u00A7a" + value + " Realm Credits\u00A7e"
                             + (relayBonus ? " \u00A7b(Relay +" + BallisticsConfig.RELAY_GUN_BUYBACK_BONUS_PCT.get() + "%)" : "")
                             + "\u00A7e. Sneak + Right-click to sell."),
                     true
@@ -186,7 +186,7 @@ public final class SupplyRadioBlock extends Block {
                 if (surge != null) {
                     sp.displayClientMessage(
                             Component.literal("\u00A7d[\u26A1 Bio-Research Surge] \u00A77Today's \u00A7a+" + surge.bonusPct()
-                                    + "% Cash\u00A77 Spore buyback: \u00A7e" + surge.displayName()
+                                    + "% RC\u00A77 Spore buyback: \u00A7e" + surge.displayName()
                                     + " \u00A78(top of Ch.6, rotates midnight IST)"),
                             false
                     );
@@ -256,7 +256,7 @@ public final class SupplyRadioBlock extends Block {
         if (appraiseOnly) {
             serverLevel.playSound(null, radioPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 1.15f);
             sp.displayClientMessage(
-                    Component.literal("\u00A7e[Supply Radio] Appraised \u00A7f" + gunName + " \u00A7efor \u00A7a" + value + " Survivor Cash\u00A7e"
+                    Component.literal("\u00A7e[Supply Radio] Appraised \u00A7f" + gunName + " \u00A7efor \u00A7a" + value + " Realm Credits\u00A7e"
                             + (relayBonus ? " \u00A7b(Relay +" + BallisticsConfig.RELAY_GUN_BUYBACK_BONUS_PCT.get() + "%)" : "")
                             + (attached ? " \u00A7c[Remove attachments before selling!]" : "\u00A7e. Run \u00A7f/sellgun\u00A7e to sell.")),
                     false
@@ -284,11 +284,11 @@ public final class SupplyRadioBlock extends Block {
             pendingSales.put(sp.getUUID(), new PendingSale(gunKey, now + 10_000L));
             serverLevel.playSound(null, radioPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 0.9f);
             sp.displayClientMessage(
-                    TacticalUi.header("\u00A7a", "\uD83D\uDCB5", "GUN APPRAISAL", "\u00A7a" + value + " Cash")
+                    TacticalUi.header("\u00A7a", "\uD83D\uDCB5", "GUN APPRAISAL", "\u00A7a" + value + " RC")
                             .append(TacticalUi.line("\u00A7f" + gunName + (relayBonus ? " \u00A7b(Relay bonus included)" : "")))
                             .append(TacticalUi.line("\u00A77Click below within \u00A7e10s\u00A77 to confirm sale:"))
                             .append(TacticalUi.actionBar(
-                                    TacticalUi.runBtn("\u2714 CONFIRM SELL", ChatFormatting.GREEN, "/sellgun confirm", "Sell " + gunName + " for " + value + " Survivor Cash"),
+                                    TacticalUi.runBtn("\u2714 CONFIRM SELL", ChatFormatting.GREEN, "/sellgun confirm", "Sell " + gunName + " for " + value + " Realm Credits"),
                                     TacticalUi.runBtn("\uD83D\uDDA5 HQ GUI", ChatFormatting.AQUA, "/hq", "Open Tactical HQ GUI")
                             ))
                             .append(TacticalUi.footer()),
@@ -306,7 +306,7 @@ public final class SupplyRadioBlock extends Block {
                 radioPos.getX() + 0.5, radioPos.getY() + 1.1, radioPos.getZ() + 0.5,
                 8, 0.35, 0.25, 0.35, 0.02);
         sp.displayClientMessage(
-                Component.literal("\u00A7a[Supply Radio] Sold \u00A7f" + gunName + " \u00A7afor \u00A7f" + value + " Survivor Cash\u00A7a"
+                Component.literal("\u00A7a[Supply Radio] Sold \u00A7f" + gunName + " \u00A7afor \u00A7f" + value + " Realm Credits\u00A7a"
                         + (relayBonus ? " \u00A7b(Orbital Relay bonus!)" : "") + "."),
                 false
         );

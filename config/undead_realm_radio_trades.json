@@ -1367,11 +1367,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:mutated_fiber",
-            "count": 32
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 8
+            "count": 1
           }
         },
         {
@@ -1379,10 +1379,10 @@
           "discountable": false,
           "cost": {
             "item": "spore:claw_fragment",
-            "count": 16
+            "count": 1
           },
           "result": {
-            "item": "undead_realm_ballistics:cash_bundle",
+            "item": "undead_realm_ballistics:cash",
             "count": 1
           }
         },
@@ -1391,11 +1391,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:armor_fragment",
-            "count": 16
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 10
+            "count": 1
           }
         },
         {
@@ -1403,10 +1403,10 @@
           "discountable": false,
           "cost": {
             "item": "spore:tendons",
-            "count": 12
+            "count": 1
           },
           "result": {
-            "item": "undead_realm_ballistics:cash_bundle",
+            "item": "undead_realm_ballistics:cash",
             "count": 1
           }
         },
@@ -1415,10 +1415,10 @@
           "discountable": false,
           "cost": {
             "item": "spore:fang",
-            "count": 8
+            "count": 1
           },
           "result": {
-            "item": "undead_realm_ballistics:cash_bundle",
+            "item": "undead_realm_ballistics:cash",
             "count": 1
           }
         },
@@ -1427,23 +1427,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:spike",
-            "count": 8
-          },
-          "result": {
-            "item": "undead_realm_ballistics:cash_bundle",
             "count": 1
-          }
-        },
-        {
-          "chapter": 1,
-          "discountable": false,
-          "cost": {
-            "item": "spore:tumor",
-            "count": 8
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 11
+            "count": 1
           }
         },
         {
@@ -1451,11 +1439,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:wing_membrane",
-            "count": 6
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 11
+            "count": 2
           }
         },
         {
@@ -1463,11 +1451,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:innards",
-            "count": 4
+            "count": 1
           },
           "result": {
-            "item": "undead_realm_ballistics:cash_bundle",
-            "count": 1
+            "item": "undead_realm_ballistics:cash",
+            "count": 2
           }
         },
         {
@@ -1475,11 +1463,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:spine_fragment",
-            "count": 6
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 11
+            "count": 2
           }
         },
         {
@@ -1511,11 +1499,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:alveolic_sack",
-            "count": 2
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 10
+            "count": 5
           }
         },
         {
@@ -1535,11 +1523,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:shield_fragment",
-            "count": 2
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 11
+            "count": 6
           }
         },
         {
@@ -1559,11 +1547,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:corrosive_sack",
-            "count": 2
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 12
+            "count": 6
           }
         },
         {
@@ -1571,11 +1559,11 @@
           "discountable": false,
           "cost": {
             "item": "spore:organoid_membrane",
-            "count": 4
+            "count": 1
           },
           "result": {
             "item": "undead_realm_ballistics:cash",
-            "count": 13
+            "count": 3
           }
         },
         {

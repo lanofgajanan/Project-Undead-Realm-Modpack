@@ -34,6 +34,9 @@ public final class ModItems {
             new Item.Properties().stacksTo(64)
     );
 
+    public static final DeferredItem<Item> CRATE = ITEMS.registerSimpleItem("drop_case",new Item.Properties());
+    public static final DeferredItem<Item> ARK = ITEMS.registerItem("ark", RescueItems.Kit::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> BEACON = ITEMS.registerItem("distress_beacon", RescueItems.Beacon::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> SUPPLY_RADIO = ITEMS.registerSimpleBlockItem(ModBlocks.SUPPLY_RADIO);
 
     public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -43,6 +46,8 @@ public final class ModItems {
         }
         if (FUNCTIONAL_BLOCKS_TAB.equals(event.getTabKey())) {
             event.accept(SUPPLY_RADIO);
+            event.accept(ARK);
+            event.accept(BEACON);
         }
     }
 

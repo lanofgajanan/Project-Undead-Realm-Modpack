@@ -298,10 +298,16 @@ public final class BallisticsHandler {
         LivingEntity attacker = event.getAttacker();
         ServerPlayer player = attacker instanceof ServerPlayer sp ? sp : null;
 
-        // Prevent accidental TaCZ friendly fire on allied SEM / Combined Arms soldiers
-        if (player != null && BallisticsConfig.PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE.get() && isAlliedSoldier(hurtEntity)) {
-            event.setCanceled(true);
-            return;
+        // Two-way TaCZ friendly-fire shield between players and allied US / PMC soldiers
+        if (BallisticsConfig.PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE.get()) {
+            if (player != null && isAlliedSoldier(hurtEntity)) {
+                event.setCanceled(true);
+                return;
+            }
+            if (hurtEntity instanceof Player && attacker != null && isAlliedSoldier(attacker)) {
+                event.setCanceled(true);
+                return;
+            }
         }
 
         // Apply Slayer Momentum gun damage bonus on ALL targets if active!
@@ -613,8 +619,12 @@ public final class BallisticsHandler {
     public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (!BallisticsConfig.ENABLED.get() || !BallisticsConfig.PREVENT_ALLIED_SOLDIER_FRIENDLY_FIRE.get()) return;
         LivingEntity victim = event.getEntity();
-        if (!isAlliedSoldier(victim)) return;
-        if (event.getSource().getEntity() instanceof Player) {
+        DamageSource source = event.getSource();
+        if (isAlliedSoldier(victim) && source.getEntity() instanceof Player) {
+            event.setCanceled(true);
+            return;
+        }
+        if (victim instanceof Player && isAlliedDamageSource(source)) {
             event.setCanceled(true);
         }
     }
@@ -628,10 +638,40 @@ public final class BallisticsHandler {
         }
     }
 
+    private static boolean isAlliedDamageSource(DamageSource source) {
+        if (source == null) return false;
+        return isAlliedEntityOrCrewedVehicle(source.getEntity())
+                || isAlliedEntityOrCrewedVehicle(source.getDirectEntity());
+    }
+
+    private static boolean isAlliedEntityOrCrewedVehicle(Entity entity) {
+        if (entity == null) return false;
+        if (isAlliedSoldier(entity)) return true;
+        List<Entity> passengers = entity.getPassengers();
+        if (!passengers.isEmpty()) {
+            boolean hasAlly = false;
+            for (Entity p : passengers) {
+                if (isHostileRuSoldier(p)) return false;
+                if (isAlliedSoldier(p)) hasAlly = true;
+            }
+            if (hasAlly) return true;
+        }
+        return false;
+    }
+
+    static boolean isHostileRuSoldier(Entity entity) {
+        if (entity == null) return false;
+        String id = getEntityId(entity);
+        if (!(id.startsWith("simpleenemymod:") || id.startsWith("tacz_sewv:"))) return false;
+        String path = id.substring(id.indexOf(':') + 1);
+        return path.equals("ruunit") || path.startsWith("ru_") || path.contains("ru_unit");
+    }
+
     static boolean isAlliedSoldier(Entity entity) {
         if (entity == null) return false;
         String id = getEntityId(entity);
-        return id.startsWith("simpleenemymod:") || id.startsWith("tacz_sewv:");
+        if (!(id.startsWith("simpleenemymod:") || id.startsWith("tacz_sewv:"))) return false;
+        return CrewSafety.pmc(entity) || CrewSafety.us(entity);
     }
 
     private static boolean isHostileOrSpore(Entity entity) {

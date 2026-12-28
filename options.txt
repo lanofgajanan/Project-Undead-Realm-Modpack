@@ -87,7 +87,7 @@ key_key.immersiveengineering.railgunZoom:key.mouse.middle
 key_key.immersivepetroleum.projector.flip:key.keyboard.p:ALT
 key_key.inventory:key.keyboard.e
 key_key.jade.config:key.keyboard.keypad.0
-key_key.jade.narrate:key.keyboard.keypad.5
+key_key.jade.narrate:key.keyboard.unknown
 key_key.jade.show_details:key.keyboard.left.shift
 key_key.jade.show_overlay:key.keyboard.keypad.1
 key_key.jade.show_recipes:key.keyboard.keypad.3
@@ -243,6 +243,7 @@ key_key.trashslot.delete:key.keyboard.delete
 key_key.trashslot.delete_all:key.keyboard.delete:SHIFT
 key_key.trashslot.toggle:key.keyboard.t:SHIFT
 key_key.trashslot.toggle_lock:key.keyboard.unknown
+key_key.urb.tablet:key.keyboard.f9
 key_key.use:key.mouse.right
 key_key.voice_chat:key.keyboard.v:ALT
 key_key.voice_chat_adjust_volumes:key.keyboard.unknown

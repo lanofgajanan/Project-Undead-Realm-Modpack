@@ -1,45 +1,56 @@
 # Project-Undead-Realm-Modpack
 
 This modpack is one of the biggest and most time-consuming modpacks I've ever made.
-I've been working on it for a long time — it's got everything you'd want in an infection apocalypse: **Spore**, **TaCZ**, **SuperbWarfare**, **[TaCZ/SBW] Combined Arms**, **Simple Enemy Mod**, **Create**, **TFMG**, **Immersive Engineering**, **Serene Seasons**, radial class skill trees, and a unified custom gameplay mod (**Undead Realm Ballistics**).
+I've been working on it for a long time — it's got everything you'd want in an infection apocalypse: **Spore**, **TaCZ**, **SuperbWarfare**, **[TaCZ/SBW] Combined Arms**, **AshVehicle**, **Gore Plus**, **Simple Enemy Mod**, **Create**, **TFMG**, **Immersive Engineering**, **Serene Seasons**, radial class skill trees, and a unified custom gameplay mod (**Undead Realm Ballistics**).
 
 ---
 
-## Download (v1.2.9)
+## Download (v1.3.0)
 
 Grab the latest release from the [Releases page](https://github.com/lanofgajanan/Project-Undead-Realm-Modpack/releases/latest):
 
 | File | Size | Best For |
 |---|---:|---|
-| **`UNDEAD_REALM_MODPACK_V1.2.9.mrpack`** *(recommended)* | ~192.22 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 99 Modrinth mods from CDN + bundles 47 others incl. Combined Arms & SEM) |
-| **`UNDEAD_REALM_MODPACK_V1.2.9.zip`** | ~486.72 MB | **TLauncher / manual / offline installs** — self-contained with all 146 client mods |
-| **`UNDEAD_REALM_SERVER_V1.2.9.zip`** | ~441.57 MB | **Dedicated server hosting** — clean 114-mod server pack (configs, KubeJS, tuned `user_jvm_args.txt` & `server.properties`; no world/logs/secrets) |
-| **`undead_realm_ballistics-1.2.5.jar`** | ~321 KB | Standalone custom gameplay mod (already bundled inside all packs above) |
+| **`UNDEAD_REALM_MODPACK_V1.3.0.mrpack`** *(recommended)* | ~219.94 MB | **Prism Launcher / Modrinth App / ATLauncher** — drag & drop 1-click install (downloads 99 Modrinth mods from CDN + bundles 49 others incl. Combined Arms, AshVehicle, Gore Plus & SEM) |
+| **`UNDEAD_REALM_MODPACK_V1.3.0.zip`** | ~514.46 MB | **TLauncher / manual / offline installs** — self-contained with all 148 client mods |
+| **`UNDEAD_REALM_SERVER_V1.3.0.zip`** | ~459.92 MB | **Dedicated server hosting** — clean 116-mod server pack (configs, defaultconfigs, KubeJS, tuned `user_jvm_args.txt` & `server.properties`; no world/logs/secrets) |
+| **`undead_realm_ballistics-1.3.0.jar`** | ~483 KB | Standalone custom gameplay mod (already bundled inside all packs above) |
 
-> See [`INSTALL_README.txt`](INSTALL_README.txt) for client setup, [`SERVER_INSTALL_README.txt`](SERVER_INSTALL_README.txt) for dedicated server setup (including Java 25 vs Java 21 notes), and [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) for gameplay mechanics, commands, and sorted keybinds.
+> See [`INSTALL_README.txt`](INSTALL_README.txt) for client setup, [`SERVER_INSTALL_README.txt`](SERVER_INSTALL_README.txt) for dedicated server setup (including Java 25 vs Java 21 notes), [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) for gameplay mechanics and sorted keybinds, and [`SQUAD_ORDERS.md`](SQUAD_ORDERS.md) for all 48 Field Tablet / `/squad` orders.
 
 ---
 
-## What's New in v1.2.9 (`undead_realm_ballistics` v1.2.5 — Bugfixes, 3 New Mixins & Anti-Cheese)
+## What's New in v1.3.0 (`undead_realm_ballistics` v1.3.0 — Field Tablet, Black Hawk Extraction, AshVehicle & Gore Plus)
 
-- **3 New Server-Safe Mixins (`CLIENT_REF_COUNT=0`):**
-  - **`MerchantMenuMixin`** — fixes the live `ClassCastException: SupplyRadioMerchant cannot be cast to Entity` crash on Shift-Click trading.
-  - **`AbstractArrowMixin`** — fixes the live `ReportedException: Saving entity NBT -> Cannot encode empty ItemStack` crash on chunk save.
-  - **`MerchantOfferMixin`** — blocks both **Zombie-Villager curing** and **Hero of the Village** discounts on all Cash/Gun villager trades (including pre-existing villagers), closing the Weaponsmith → Supply Radio Ch.5 infinite-cash loop.
-- **Cross-Mod Ally Synergy & Anti-Cheese:**
-  - Allied RU/US/PMC soldiers are shielded from player friendly fire (`preventAlliedSoldierFriendlyFire = true`), excluded from Gunshot Noise Aggro & Slayer Momentum, drop zero loot if killed by a player, and apply **suppressive chip damage** (`0.25x` T2, `0.20x` T3, `0.15x` T4) against armored Spore instead of bouncing 100% of bullets.
-  - **Villager Gun Pricing Aligned:** `glock_17`, `m1911`, and `db_short` raised to `36` Cash (`priceMultiplier = 0.0f`) to match Supply Radio Ch.1.
-  - **PMC Recruiting Tied to Cash Economy:** `recruitItem = "undead_realm_ballistics:cash_bundle"`, `recruitPrice = 6` (`54` Cash). `unitCorpseRu` / `unitCorpseUs` disabled (`unitCorpsePmc = true` stays ON).
-  - **Puffish Skills XP Anti-Cheese:** All 10 categories exclude `#undead_realm_ballistics:no_skill_xp` (players, dummies, villagers, wandering traders, iron golems & allied soldiers).
-- **Clean Boot Datapacks:** Fixed `tacz:use_magic_damage_on` (corrected `spore:gazenbreacher` / `spore:stahl`, marked `required: false`) and fixed broken `createimmersivetacz:nitropowder_fluid` recipe (now uses IE `dust_saltpeter` or TFMG `nitrate_dust`).
-- **Includes everything from v1.2.8–v1.2.7** — Auto-allied RU ↔ US, Derelicts-only events, boosted `512m`/`1024m` FOB support ranges, 2-OCPU `#PERF.` optimization, Combined Arms `0.1.8a`, Simple Enemy Mod, Serene Seasons `10.1.0.9`, client-only Distant Horizons `3.5.0`, and `258` zero-conflict keybinds.
+- **Native Field Tablet (`F9`, `/squad`, HQ Slot 8):**
+  - 7 native sections + Support detail pages (`/squad view 6..9`) wired to `/relay`, `/bio-satellite`, `/goal`, and `/contract`.
+  - Searchable `/squad orders` command reference (48 orders; see [`SQUAD_ORDERS.md`](SQUAD_ORDERS.md)).
+- **Company Command System:**
+  - Create/manage companies, ranks, leadership handover, home pads, treasury (`deposit`/`withdraw`/`reserve`/daily spending cap), fleet registration, crew assignments, and opt-in automatic ammo refill from FOB stock.
+  - Commanders can board and inspect registered company vehicle inventories; members can board empty-handed when a driver is seated.
+- **Black Hawk Extraction, Rescue Gear & Squad Insertions:**
+  - **Emergency Extraction (`72 RC`)** and **Prepaid Distress Beacon** (hold Use 100 consecutive ticks / 5s) deploy `ashvehicle:uh_60` Black Hawks.
+  - **A.R.K.** (Curios charm or explicit PMC gear) auto-revives downed units after 200 ticks.
+  - Routine contractor trips (`/squad hire` `36 RC`, `/squad hiredeploy <x> <z>` `45 RC`) remain on `superbwarfare:ah_6`.
+  - Raven-style MH-60M/UH-60 squad insertions with native ropes and landing fallback.
+- **AshVehicle `4.6.1-0.8.9.2` (GPL-3.0, Authors: Arusan, SamLam140330):**
+  - Adds MH-60M, UH-60 Black Hawk, and modern military aircraft/vehicles.
+  - Locally adapted for SuperbWarfare `0.8.9.2-hotfix` compatibility — source patch included at [`patches/AshCompat.java`](patches/AshCompat.java) (renames `getOBB` → `getObb`, aligns `uh-60.json` → `uh_60.json`, and replaces an invalid tank item icon with vanilla minecart).
+- **Gore Plus `1.1.0` (CurseForge: `gore-plus`):**
+  - Realistic voxel wounds, blood spray/pools, TaCZ gunshot gore, and short-lived ragdolls.
+  - Pre-tuned via `defaultconfigs/goreplus-server.toml` & `config/goreplus-server.toml` for **visual-only gore** (`dropAllGear=false`, `injuries=false`, `undeadLives=0`, `players=false`, `villagerFear=false`, `maxBodies=8`, `bodySeconds=30`, `maxPieces=24`, `pieceSeconds=12`).
+- **Bio-Salvage Ch.6 Update & 8 Server-Safe Mixins (`CLIENT_REF_COUNT=0`):**
+  - Single-item Spore costs & RC payouts (`24` non-craftable sales; craftable tumor removed; `133` total offers across 6 channels).
+  - Mixins: `CrewSeatMixin`, `PassengerGuardMixin`, `FleetAccessMixin`, `BoatCollisionMixin`, `CraftingMenuMixin`, `MerchantMenuMixin`, `AbstractArrowMixin`, `MerchantOfferMixin` + Hologram API client concurrency fix.
+- **Includes everything from v1.2.9–v1.2.7** — Combined Arms `0.1.8a`, Simple Enemy Mod, Serene Seasons `10.1.0.9`, client-only Distant Horizons `3.5.0`, 43-node radial skill trees, 7 Supply Drops, `/hq` GUI, and `259` zero-conflict keybinds.
 
 ---
 
 ## Repository Layout
 
-- `undead-realm-ballistics/` — Source code (`src/`) and build script (`build.sh`) for the custom NeoForge 1.21.1 gameplay mod.
+- `undead-realm-ballistics/` — Source code (`src/`), tests (`tests/`), and build script (`build.sh`) for the custom NeoForge 1.21.1 gameplay mod.
+- `patches/AshCompat.java` — GPL-3.0 local compatibility adapter source for AshVehicle `4.6.1-0.8.9.2` + SuperbWarfare `0.8.9.2-hotfix`.
 - `kubejs/` — Radial class skill trees (Puffish Skills 0.19.2), 8 starter kits, Enhanced Celestials overrides, and scripts.
-- `config/` — Key synced server/client gameplay configs (`undead_realm_ballistics.toml`, `undead_realm_radio_trades.json`, `sem-common.toml`, `tacz_sewv-server.toml`, `sereneseasons/`, `tacz-common.toml`, `securitycraft-server.toml`, `lootr-common.toml`, `playerrevive.json`, and `tacz_attributes_addon/`).
-- `options.txt` — Portable pre-sorted keybinds (`version:3955`, `autoJump:false`, 258 `key_*` bindings; no personal graphics/audio settings).
-- `PLAYER_GUIDE.md` & `INSTALL_README.txt` — Full player manual, commands, keybind cheat sheet, and install guide.
+- `config/` & `defaultconfigs/` — Synced gameplay configs (`goreplus-server.toml`, `lootr-common.toml`, `playerrevive.json`, `securitycraft-server.toml`, `sem-common.toml`, `sereneseasons/`, `spore-startup.toml`, `superbwarfare-server.toml`, `tacz-common.toml`, `tacz_attributes_addon/`, `tacz_sewv-server.toml`, `undead_realm_ballistics.toml`, `undead_realm_radio_trades.json`).
+- `options.txt` — Portable pre-sorted keybinds (`version:3955`, `autoJump:false`, `259` `key_*` bindings; no personal graphics/audio settings).
+- `PLAYER_GUIDE.md`, `SQUAD_ORDERS.md`, `INSTALL_README.txt`, `SERVER_INSTALL_README.txt` — Full player manual, order reference, and install guides.
